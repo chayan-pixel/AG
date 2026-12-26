@@ -1,0 +1,268 @@
+\chapter{Proper morphisms and rigidity}\label{ch:proper}
+
+An abelian variety is defined as a group variety that is complete. Almost all of its special properties (commutativity, ``every morphism is a homomorphism up to translation'', trivial global functions) come from the word \emph{complete}. This chapter isolates how.
+
+\section{What properness gives}
+
+\begin{definition}
+A morphism $f\colon X\to S$ is \emph{proper} if it is separated, of finite type and universally closed: for every $S'\to S$ the map $X\times_SS'\to S'$ is closed. A scheme that is proper over a field $k$ is called \emph{complete}.
+\end{definition}
+
+The word ``universally'' matters. The map $\A^1\to\Spec k$ is closed. But $\A^1\times\A^1\to\A^1$, $(x,y)\mapsto y$, is not: the hyperbola $xy=1$ is closed and its image $\A^1\setminus 0$ is not.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \draw[->] (-2.3,0)--(2.4,0) node[right]{$x$}; \draw[->] (0,-2.2)--(0,2.3) node[above]{$y$};
+ \draw[thick,blue!70!black,domain=0.45:2.2,samples=40] plot (\x,{1/\x});
+ \draw[thick,blue!70!black,domain=-2.2:-0.45,samples=40] plot (\x,{1/\x});
+ \draw[->] (3,0)--(4.2,0) node[midway,above]{\small project};
+ \draw[thick] (5,-2.2)--(5,-0.1); \draw[thick] (5,0.1)--(5,2.2); \draw (5,0) circle (2.4pt);
+ \node[right] at (5.1,0) {\small missing: the point escaped to $x=\infty$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proposition}[Standard facts]\label{properfacts}
+\begin{enumerate}
+\item Closed immersions are proper. Properness is stable under composition and base change and is local on the target.
+\item If $X\to S$ is proper and $Z\to S$ is separated, then every $S$-morphism $f\colon X\to Z$ is proper. In particular $f(X)$ is closed in $Z$.
+\item Finite morphisms are proper, and $\P^n_S\to S$ is proper.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) is formal, see \Hart{Cor.~II.4.8} or \GWa{Prop.~12.58}.
+
+(b) Factor $f$ through its graph:
+\[
+X\xto{\ \Gamma_f=(\id,f)\ }X\times_SZ\xto{\ p_2\ }Z .
+\]
+$\Gamma_f$ is the base change of $\Delta\colon Z\to Z\times_SZ$ along $f\times\id$, so it is a closed immersion because $Z$ is separated. And $p_2$ is a base change of $X\to S$, so it is proper. Now use (a).
+
+(c) For finite morphisms: they stay finite after base change, and finite morphisms are closed by going-up. For $\P^n$ use the valuative criterion below: given $(x_0:\dots:x_n)$ with $x_i\in K=\Frac R$, $R$ a valuation ring, multiply all $x_i$ by the inverse of the $x_j$ of smallest valuation. Then all coordinates lie in $R$ and one of them is $1$, so we get an $R$-point, and it is unique up to $R^\times$.
+\end{proof}
+
+\begin{theorem}[Valuative criterion]\label{valuative}
+Let $f\colon X\to S$ be of finite type with $S$ noetherian. Then $f$ is proper if and only if for every discrete valuation ring $R$ with fraction field $K$, every commutative square of solid arrows
+\[
+\begin{tikzcd}
+\Spec K\arrow[r]\arrow[d] & X\arrow[d,"f"]\\
+\Spec R\arrow[r]\arrow[ur,dashed] & S
+\end{tikzcd}
+\]
+has exactly one dashed arrow. ``At most one'' is equivalent to $f$ being separated.
+\end{theorem}
+\noindent Reference: \Hart{Thm.~II.4.7 and Ex.~II.4.11}, \GWa{Thm.~12.60}. In words: a punctured curve in $X$ always has a unique limit.
+
+\begin{proposition}[Global functions are constant]\label{globalfunctions}
+Let $X$ be a proper, geometrically connected and geometrically reduced $k$-scheme, $X\neq\varnothing$. Then $\Gamma(X,\OO_X)=k$.
+\end{proposition}
+\begin{proof}
+Let first $k=\kbar$. A function $h\in\Gamma(X,\OO_X)$ is a morphism $h\colon X\to\A^1$. Compose it with $\A^1\subset\P^1$. By \cref{properfacts}(b) the image is closed in $\P^1$. It does not contain $\infty$, so it is a proper closed subset of $\P^1$, that is, a finite set of closed points. As $X$ is connected, the image is one point $c\in k$. So $h$ and the constant function $c$ agree on all points of $X(k)$, and $X$ is reduced, so $h=c$ by \cref{equaliser}(c).
+
+For general $k$ we have $\Gamma(X,\OO_X)\otimes_k\kbar=\Gamma(X_{\kbar},\OO)=\kbar$. So $\Gamma(X,\OO_X)$ is one-dimensional over $k$ and contains $k$.
+\end{proof}
+
+\begin{wrong}
+Each hypothesis is needed. Not proper: $\A^1$. Not connected: two points, $\Gamma=k\times k$. Connected but not geometrically connected: $\Spec\C$ over $\R$, $\Gamma=\C$. Not reduced: $\Spec k[\eps]$.
+\end{wrong}
+
+\begin{corollary}\label{affineconst}
+Let $X$ be as in \cref{globalfunctions}. Every $k$-morphism from $X$ to an affine $k$-scheme $\Spec A$ is constant, i.e.\ factors through a $k$-point. In particular, if $X$ is also affine, then $X=\Spec k$.
+\end{corollary}
+\begin{proof}
+$\Hom_k(X,\Spec A)=\Hom_{k\text{-alg}}(A,\Gamma(X,\OO_X))=\Hom_{k\text{-alg}}(A,k)$. For the last statement apply this to $\id_X$.
+\end{proof}
+
+\begin{course}
+$\Gamma(X,\OO_X)=k$ is used in \EGM{Cor.~1.6} (global vector fields are invariant), in every seesaw argument, and for ``two isomorphisms of line bundles on $X$ differ by a constant''. ``Complete and affine implies finite'' ends the proof that abelian varieties are projective (\cref{projective}).
+\end{course}
+
+\section{The rigidity lemma}
+
+\begin{theorem}[Rigidity lemma]\label{rigidity}
+Let $X$ be a proper, geometrically connected and geometrically reduced $k$-scheme with a point $x_0\in X(k)$, let $Y$ be a variety over $k$ and $Z$ a separated $k$-scheme of finite type. Let $f\colon X\times Y\to Z$ be a morphism such that $f(X\times\{y_0\})$ is a single point $z_0\in Z(k)$ for some $y_0\in Y(k)$. Then $f$ factors through the projection $p\colon X\times Y\to Y$. Precisely, $f=g\circ p$ with $g(y)=f(x_0,y)$.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+ \draw[thick] (0,0) rectangle (4.4,2.6);
+ \node at (-0.75,1.3) {$X\times Y$};
+ \draw[very thick,blue!70!black] (1.2,0)--(1.2,2.6); \node[blue!70!black,above] at (1.2,2.6) {\small $X\times y_0$};
+ \draw[thick] (0,-0.9)--(4.4,-0.9); \node at (-0.4,-0.9) {$Y$};
+ \fill (1.2,-0.9) circle (1.6pt) node[below] {$y_0$};
+ \draw[red!70!black,thick,fill=red!12] plot[smooth cycle] coordinates {(3,0.5) (3.6,1.0) (3.4,1.9) (2.9,1.5)};
+ \node[red!70!black] at (3.3,2.85) {\small $f\inv(Z\setminus U)$}; \draw[red!70!black,thin] (3.3,2.62)--(3.35,1.95);
+ \draw[red!70!black,very thick] (2.86,-0.9)--(3.62,-0.9); \node[red!70!black,below] at (3.25,-0.95) {\small $W$ closed};
+ \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0,-1.45)--(2.8,-1.45) node[midway,below=4pt] {\small $V=Y\setminus W$: fibres map into $U$};
+ \draw[->] (5,1.3)--(6.3,1.3) node[midway,above] {$f$};
+ \draw[thick] (8.3,1.3) ellipse (1.7 and 1.25); \node at (9.7,2.6) {$Z$};
+ \draw[blue!70!black,dashed,fill=blue!6] (7.9,1.2) ellipse (0.9 and 0.7); \node[blue!70!black] at (8.25,1.55) {\small $U$};
+ \fill (7.8,1.1) circle (1.6pt) node[below] {\small $z_0$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+By \cref{equaliser}(d) the identity $f=g\circ p$ may be checked after base change to $\kbar$. So assume $k=\kbar$. (The hypotheses on $X$ and $Y$ are geometric, so they survive.)
+
+\emph{Step 1: nearby fibres stay in an affine.} Choose an affine open neighbourhood $U$ of $z_0$ in $Z$. The set $f\inv(Z\setminus U)$ is closed in $X\times Y$. Since $X$ is proper, $p$ is closed, so $W:=p\bigl(f\inv(Z\setminus U)\bigr)$ is closed in $Y$. A point $y$ lies in $W$ exactly if some point of $X\times\{y\}$ is mapped outside $U$. So $y_0\notin W$, and $V:=Y\setminus W$ is open and non-empty.
+
+\emph{Step 2: these fibres are contracted.} For $y\in V(k)$ the morphism $f(\cdot,y)$ maps $X$ into the affine scheme $U$. By \cref{affineconst} it is constant, so $f(x,y)=f(x_0,y)=g(y)$ for all $x\in X(k)$.
+
+\emph{Step 3: spreading out.} So $f$ and $g\circ p$ agree on all $k$-points of $X\times V$. The scheme $X\times Y$ is reduced (a product of reduced schemes over an algebraically closed field is reduced), so they agree on $X\times V$ by \cref{equaliser}(c). Finally $X\times V$ is dense in $X\times Y$: the projection $p$ is open (flat and of finite type), so for a non-empty open $N\subset X\times Y$ the set $p(N)$ is open and non-empty and meets $V$, as $Y$ is irreducible. By \cref{equaliser}(b), $f=g\circ p$.
+\end{proof}
+
+\begin{hyp}
+Properness of $X$ is used twice: $W$ is closed (Step 1), and maps to affines are constant (Step 2). Connectedness and reducedness of $X$ enter through \cref{affineconst}. Irreducibility of $Y$ and separatedness of $Z$ are used in Step 3. The point $x_0$ is used only to define $g$ over $k$.
+\end{hyp}
+
+\begin{wrong}
+\begin{itemize}
+\item \emph{$X$ not complete.} $f\colon\A^1\times\A^1\to\A^1$, $f(x,y)=xy$, contracts $\A^1\times\{0\}$, but does not factor through $y$.
+\item \emph{$X$ not connected.} $X=\{a,b\}$, $f(a,y)=0$, $f(b,y)=y$ on $X\times\A^1$, with $y_0=0$.
+\item \emph{$X$ not reduced.} $X=\Spec k[\eps]$ is proper over $k$! Take $f\colon X\times\A^1\to\A^1$, $f=\eps y$, with $y_0=0$.
+\item \emph{$Y$ not connected.} $f$ can be constant over one component of $Y$ and arbitrary over another.
+\end{itemize}
+That $Y$ is reduced is convenient but not essential, see \cref{ex:rigidartin}.
+\end{wrong}
+
+\section{Consequences for abelian varieties}
+
+\begin{definition}
+An \emph{abelian variety} over $k$ is a group variety that is complete.
+\end{definition}
+
+\begin{corollary}[Maps out of a product split]\label{splitproduct}
+Let $S$ be a complete variety, $T$ a variety, $s_0\in S(k)$, $t_0\in T(k)$. Let $G$ be a group variety, written multiplicatively, and $h\colon S\times T\to G$ a morphism with $h(s_0,t_0)=e$. Then
+\[
+h(s,t)=h(s,t_0)\,h(s_0,t).
+\]
+\end{corollary}
+\begin{proof}
+Put $q(s,t)=h(s,t_0)\inv\, h(s,t)\, h(s_0,t)\inv$. Then $q(s,t_0)=h(s,t_0)\inv h(s,t_0)\,e=e$, so $q$ contracts $S\times\{t_0\}$. By \cref{rigidity}, $q(s,t)=q(s_0,t)=h(s_0,t_0)\inv h(s_0,t)h(s_0,t)\inv=e$.
+\end{proof}
+
+Only \emph{one} factor has to be complete. $G$ does not have to be complete or commutative.
+
+\begin{corollary}\label{hom}
+Let $X$ be an abelian variety, $G$ a group variety and $f\colon X\to G$ a morphism with $f(0)=e$. Then $f$ is a homomorphism. So an arbitrary morphism $f$ is a homomorphism followed by a translation.
+\end{corollary}
+\begin{proof}
+Apply \cref{splitproduct} to $h=f\circ m\colon X\times X\to G$: $f(xy)=f(x)f(y)$.
+\end{proof}
+
+\begin{corollary}\label{commutative}
+An abelian variety is commutative. If $(X,e)$ is a complete variety with a point, there is at most one group law on $X$ with identity $e$.
+\end{corollary}
+\begin{proof}
+The inverse $i\colon X\to X$ fixes $e$, so it is a homomorphism, and a group in which $x\mapsto x\inv$ is a homomorphism is commutative. If $m,n$ are two group laws with identity $e$, then $\id\colon(X,m)\to(X,n)$ maps $e$ to $e$, so it is a homomorphism.
+\end{proof}
+
+\begin{wrong}
+$\GL_2$ is not commutative, and $x\mapsto x^2$ on $\Ga$ fixes $0$ but is not a homomorphism for $\operatorname{char}k\ne2$. In both cases completeness is missing.
+\end{wrong}
+
+\begin{remark}
+\Mum{Appendix to §4, p.~44} contains a striking strengthening: if $X$ is a complete variety with a morphism $m\colon X\times X\to X$ and a point $e$ with $m(x,e)=m(e,x)=x$, then $X$ is already an abelian variety. Associativity and inverses are automatic. The proof is a repeated use of \cref{rigidity} and is a good test of your understanding of it.
+\end{remark}
+
+\section{Extending rational maps}
+
+A \emph{rational map} $f\colon V\dashto Z$ from a variety to a separated scheme is a morphism on a non-empty open subset, where we identify two if they agree on a smaller non-empty open subset. By \cref{equaliser}(b) there is a largest open set $\operatorname{dom}(f)$ on which $f$ is a morphism.
+
+\begin{theorem}\label{codim2}
+Let $V$ be a normal variety and $Z$ a proper $k$-scheme. For every rational map $f\colon V\dashto Z$ the complement of $\operatorname{dom}(f)$ has codimension $\ge2$. In particular, if $V$ is a normal curve, then $f$ is a morphism.
+\end{theorem}
+\begin{proof}
+Let $\eta\in V$ be a point of codimension $1$. Since $V$ is normal, $R=\OO_{V,\eta}$ is a discrete valuation ring with fraction field $K=k(V)$. The map $f$ gives $\Spec K\to Z$, and by the valuative criterion this extends to $\Spec R\to Z$. As $Z$ is of finite type, this morphism extends to an open neighbourhood $N$ of $\eta$: its image lies in an affine open $\Spec k[z_1,\dots,z_n]$ of $Z$, and the finitely many images of the $z_i$ in $R$ are defined, and satisfy the finitely many relations, on some $N$. The morphism $N\to Z$ agrees with $f$ at the generic point, hence on a non-empty open set. So $\eta\in\operatorname{dom}(f)$.
+\end{proof}
+
+\begin{wrong}
+\begin{itemize}
+\item \emph{Codimension $2$ really occurs.} $\A^2\dashto\P^1$, $(x,y)\mapsto(x:y)$, has no value at the origin: along the line of slope $m$ the limit is $(1:m)$. This is the picture of the blow-up.
+\item \emph{$V$ not normal.} Let $C$ be the nodal cubic and $\nu\colon\P^1\to C$ its normalisation. The rational map $\nu\inv\colon C\dashto\P^1$ does not extend over the node, because the two branches have different limits.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \foreach \a in {0,30,60,90,120,150} \draw[blue!60!black] (\a:-1.4)--(\a:1.4);
+ \fill (0,0) circle (2pt); \node at (0,-1.9) {\small each line gives a different limit};
+ \begin{scope}[xshift=6.2cm]
+ \draw[thick,domain=-1.45:1.45,samples=60] plot ({\x*\x-1},{\x*(\x*\x-1)});
+ \fill (0,0) circle (2pt); \node at (0.3,-1.9) {\small the node has two branches};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{wrong}
+
+For maps to \emph{groups} the opposite phenomenon holds: the bad locus, if non-empty, has codimension exactly $1$.
+
+\begin{theorem}[Weil]\label{weil}
+Let $V$ be a smooth variety over $k=\kbar$ and $G$ a group variety. Let $f\colon V\dashto G$ be a rational map. Then $V\setminus\operatorname{dom}(f)$ is empty or has pure codimension $1$.
+\end{theorem}
+\begin{idea}
+Compare $f$ with itself: look at $\Phi(v,w)=f(v)f(w)\inv$ on $V\times V$. On the diagonal its value is $e$, so near the diagonal it can be described by \emph{functions}. Functions on a smooth variety have a polar locus of codimension $1$.
+\end{idea}
+\begin{proof}
+Let $U=\operatorname{dom}(f)$ and let $\Phi\colon V\times V\dashto G$ be the rational map $(v,w)\mapsto f(v)f(w)\inv$. It is defined on $U\times U$.
+
+\emph{Step 1. For $v\in V(k)$: $\Phi$ is defined at $(v,v)$ if and only if $f$ is defined at $v$.} One direction is clear. Suppose $\Phi$ is defined on an open neighbourhood $N$ of $(v,v)$. The set $\{w:(v,w)\in N\}$ is open in $V$ and contains $v$, so it meets the dense open $U$. Choose $w\in U(k)$ in it. Then $v'\mapsto\Phi(v',w)f(w)$ is a morphism on the neighbourhood $\{v':(v',w)\in N\}$ of $v$, and it agrees with $f$ on a non-empty open set. So $f$ is defined at $v$.
+
+\emph{Step 2. Reduction to functions.} Let $\Spec R$ be an affine open neighbourhood of $e$ in $G$, $R=k[\varphi_1,\dots,\varphi_n]$. We have $\Phi(u,u)=e$ for $u\in U$, so the open set $\Phi\inv(\Spec R)$ is non-empty and the $h_i=\varphi_i\circ\Phi$ are rational functions on $V\times V$. Let $\OO=\OO_{V\times V,(v,v)}$. If all $h_i\in\OO$, then $R\to\OO$ defines a morphism from a neighbourhood of $(v,v)$ to $G$ that agrees with $\Phi$ generically, so $\Phi$ is defined at $(v,v)$.
+
+\emph{Step 3. The polar divisor.} Let $v\in V(k)$ with $f$ not defined at $v$. By Steps 1 and 2 some $h=h_i$ is not in $\OO$. As $V\times V$ is smooth, $\OO$ is a regular local ring, hence factorial. Write $h=a/b$ with $a,b\in\OO$ without common factor, $b$ not a unit. On a small neighbourhood $N$ of $(v,v)$ the elements $a,b$ are defined and still have no common factor in the local rings. If $h$ is regular at a point $q\in N$, then $a=hb$ in $\OO_q$, so $b$ divides $a$, so $b$ is a unit at $q$. Hence $h$ is not regular at any point of $\{b=0\}\cap N$.
+
+\emph{Step 4. Restriction to the diagonal.} Let $\Delta\cong V$ be the diagonal. At a point $(u,u)$ with $u\in U$ the map $\Phi$ is defined with value $e\in\Spec R$, so $h$ is regular there. By Step 3, $b(u,u)\neq0$ if $(u,u)\in N$. So $b|_\Delta$ is not identically zero near $(v,v)$, it vanishes at $(v,v)$, and its zero set lies in $V\setminus U$. By Krull's principal ideal theorem every component of $\{b|_\Delta=0\}$ through $v$ has codimension $1$ in $V$. So through each closed point $v$ of $V\setminus U$ passes a subset of $V\setminus U$ of codimension $1$ in $V$, and $V\setminus U$ has pure codimension $1$.
+\end{proof}
+
+\begin{corollary}\label{extendAV}
+Let $V$ be a smooth variety over a field $k$ and $X$ an abelian variety. Every rational map $V\dashto X$ is a morphism.
+\end{corollary}
+\begin{proof}
+For $k=\kbar$ the complement of the domain has codimension $\ge2$ by \cref{codim2} and pure codimension $1$ by \cref{weil}, so it is empty. For general $k$: the domain of definition of $f$ commutes with extension of the base field, because a morphism on $V_{\kbar}$ which on a dense open subset is defined over $k$ satisfies the descent condition for $V_{\kbar}\to V$ (\cref{morphdescent}), as this can be tested on a dense open subset.
+\end{proof}
+
+\begin{hyp}
+Smoothness of $V$ is used to have a \emph{factorial} local ring: this makes the polar locus a single equation. Normality is not enough, see \cref{ex:cone}. The theorem is \EGM{Thm.~1.18}, where Step 4 is only sketched, and \BLR{4.4, Thm.~1}, where it is proved over a normal base scheme.
+\end{hyp}
+
+\begin{corollary}\label{nop1}
+Every morphism from $\P^1$, $\A^1$ or $\Gm$ to an abelian variety $X$ is constant.
+\end{corollary}
+\begin{proof}
+We may assume $k=\kbar$. By \cref{codim2} each such morphism extends to $h\colon\P^1\to X$. The rational map
+\[
+\P^1\times\P^1\dashto X,\qquad (x,y)\mapsto h(xy)
+\]
+extends to a morphism by \cref{extendAV}. By \cref{splitproduct}, with base point $(1,1)$ and additive notation in $X$, it splits. So on $\A^1\times\A^1$
+\[
+h(xy)+h(1)=h(x)+h(y).
+\]
+Setting $y=0$ gives $h(0)+h(1)=h(x)+h(0)$, so $h(x)=h(1)$ for all $x$.
+\end{proof}
+
+This proof uses no differential forms and works in all characteristics. (\EGM{Cor.~1.7} uses differentials, and there one has to be careful with inseparable maps. See \cref{p1diff}.)
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}\label{ex:improper}\solref{ex:improper} \src{Hartshorne, Ex.~II.4.4}
+Let $f\colon X\to Y$ be a morphism of separated schemes of finite type over a noetherian scheme $S$. Let $Z\subset X$ be a closed subscheme that is proper over $S$. Show that $f(Z)$ is closed in $Y$, and that $f(Z)$ with its image subscheme structure is proper over $S$.
+\end{exercise}
+
+\begin{exercise}\label{ex:rigidartin}\solref{ex:rigidartin}
+Let $X$ be a proper $k$-scheme, geometrically connected and geometrically reduced, $B$ a local $k$-algebra of finite dimension over $k$ with residue field $k$, and $Y=\Spec B$. Let $f\colon X\times Y\to Z$ be a morphism whose restriction to the closed fibre $X$ is constant. Show that $f$ factors through $Y$. So in the rigidity lemma nilpotents in $Y$ do no harm, while nilpotents in $X$ do.
+\end{exercise}
+
+\begin{exercise}\label{ex:pnconst}\solref{ex:pnconst}
+Show that every morphism from $\P^n$ to an abelian variety is constant. Deduce that every rational map from a smooth rational variety to an abelian variety is constant.
+\end{exercise}
+
+\begin{exercise}\label{ex:birational}\solref{ex:birational}
+Show that two abelian varieties that are birationally equivalent are isomorphic as abelian varieties. Show that the corresponding statement for smooth projective surfaces is false.
+\end{exercise}
+
+\begin{exercise}[Normal is not enough]\label{ex:cone}\solref{ex:cone}
+Let $k=\kbar$ with $\operatorname{char}k\neq2$, let $E\subset\P^2$ be the curve $y^2z=x^3-xz^2$ and let $C\subset\A^3$ be the affine cone defined by the same equation. Show that $C$ is a normal surface, and that the rational map $C\dashto E$, $(x,y,z)\mapsto(x:y:z)$, is defined exactly outside the vertex. Which step of the proof of \cref{weil} fails?
+\end{exercise}
+
+\begin{exercise}\label{ex:bilinear}\solref{ex:bilinear}
+Let $X,Y,Z$ be abelian varieties and $b\colon X\times Y\to Z$ a morphism that is additive in each variable separately. Show that $b=0$. (So there are no interesting bilinear pairings between abelian varieties. The Weil pairing lives on finite group schemes, and the Poincaré bundle takes values in line bundles.)
+\end{exercise}

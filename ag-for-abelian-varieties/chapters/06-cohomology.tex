@@ -1,0 +1,221 @@
+\chapter{Cohomology of coherent sheaves}\label{ch:coh}
+
+\section{What cohomology is for}
+
+Let $0\to\cF'\to\cF\to\cF''\to0$ be exact on $X$ and $s\in H^0(X,\cF'')$. Locally $s$ lifts to $\cF$. Two local lifts $s_i,s_j$ on $U_i,U_j$ differ by $s_i-s_j\in\cF'(U_i\cap U_j)$. These differences form a Čech $1$-cocycle, and its class
+\[
+\delta(s)\in H^1(X,\cF')
+\]
+vanishes if and only if the lifts can be corrected to agree. So $H^1$ is the group of \emph{obstructions to lifting}. In this course almost every use of $H^1$ is of this type: lifting a trivialisation of a line bundle over an infinitesimal thickening.
+
+\begin{theorem}[Affine vanishing and Čech cohomology]\label{cech}
+Let $X$ be a separated noetherian scheme and $\cF$ quasi-coherent.
+\begin{enumerate}
+\item If $X$ is affine, then $H^i(X,\cF)=0$ for $i>0$.
+\item If $\cU=(U_0,\dots,U_n)$ is an affine open cover of $X$, then $H^i(X,\cF)$ is the cohomology of the Čech complex
+\[
+C^p(\cU,\cF)=\prod_{i_0<\dots<i_p}\cF(U_{i_0}\cap\dots\cap U_{i_p}).
+\]
+In particular $H^i(X,\cF)=0$ for $i>n$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Reference and idea]
+\Hart{Thm.~III.3.5, Thm.~III.4.5}. The algebraic heart is: for $X=\Spec A$ and a cover by $D(f_i)$ the augmented complex $0\to M\to\prod M_{f_i}\to\prod M_{f_if_j}\to\cdots$ is exact. Exactness can be checked after localising at each prime $\mathfrak p$. Some $f_r\notin\mathfrak p$, so $M_{f_r}$ and $M$ have the same localisation, and then $(hc)_{i_0\dots i_{p-1}}=c_{r\,i_0\dots i_{p-1}}$ is a contracting homotopy. Part (b) uses that all intersections of the $U_i$ are affine, and this is where separatedness enters.
+\end{proof}
+
+\begin{example}[The computation behind everything]\label{p1coh}
+Cover $\P^1$ by $U_0=\Spec k[t]$, $U_1=\Spec k[t\inv]$. For $\OO(d)$ the Čech complex is
+\[
+k[t]\oplus k[t\inv]\to k[t,t\inv],\qquad (a,b)\mapsto t^d\,b-a .
+\]
+The image is spanned by $t^n$ with $n\ge0$ and by $t^n$ with $n\le d$. So $H^0(\OO(d))$ has basis $1,t,\dots,t^d$, and $H^1(\OO(d))$ has basis the $t^n$ with $d<n<0$: dimension $-d-1$ for $d\le-2$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+ \draw[->] (-7,0)--(5,0) node[right]{\small $n$};
+ \foreach \n in {-6,...,4} \draw (\n,0.08)--(\n,-0.08);
+ \node[below] at (0,-0.08) {\small $0$}; \node[below] at (-4,-0.08) {\small $d$};
+ \draw[very thick,blue!70!black] (0,0.35)--(4.6,0.35); \fill[blue!70!black] (0,0.35) circle (2.4pt); \node[blue!70!black,above] at (2.6,0.35) {\small from $U_0$};
+ \draw[very thick,teal!70!black] (-4,0.35)--(-6.8,0.35); \fill[teal!70!black] (-4,0.35) circle (2.4pt); \node[teal!70!black,above] at (-5.5,0.35) {\small from $U_1$};
+ \draw[red!70!black,decorate,decoration={brace,amplitude=4pt}] (-3.2,0.55)--(-0.8,0.55) node[midway,above=4pt] {\small gap $=H^1$};
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\begin{theorem}\label{pncoh}
+On $\P^n_k$, $n\ge1$: $H^0(\OO(d))$ is the space of homogeneous polynomials of degree $d$. $H^n(\OO(d))$ has as basis the monomials $x_0^{a_0}\cdots x_n^{a_n}$ of degree $d$ with all $a_i\le-1$. All other $H^i(\OO(d))$ vanish. In particular $\dim H^0(\OO(d))=\binom{n+d}n$ for $d\ge0$, and $\dim H^n(\OO(d))=\dim H^0(\OO(-d-n-1))$. \Hart{Thm.~III.5.1}
+\end{theorem}
+
+\section{The standard theorems}
+
+\begin{theorem}[Finiteness]\label{finiteness}
+Let $f\colon X\to S$ be proper, $S$ noetherian, $\cF$ coherent on $X$. Then all $R^if_*\cF$ are coherent. In particular $\dim_kH^i(X,\cF)<\infty$ if $X$ is proper over $k$.
+\end{theorem}
+\noindent References: \Hart{Thm.~III.5.2, III.8.8} for $f$ projective, \GWb{Thm.~23.17}, \Vak{18.9.1} in general. Idea for projective $X\subset\P^n$: write $\cF$ as a quotient of $\bigoplus\OO(-m)$ with coherent kernel $\cG$, and use descending induction on $i$: $H^i$ of the middle term is finite-dimensional by \cref{pncoh}, and $H^{i+1}(\cG)$ by induction. For proper $X$ use Chow's lemma. Properness is needed: $H^1(\A^2\setminus0,\OO)$ is infinite-dimensional (\cref{ex:h1punct}).
+
+\begin{proposition}[Tools]\label{tools}
+Let $f\colon X\to Y$ be a separated morphism of finite type of noetherian schemes, $Y$ separated, $\cF$ quasi-coherent on $X$.
+\begin{enumerate}
+\item If $f$ is affine, in particular if $f$ is finite, then $H^i(X,\cF)=H^i(Y,f_*\cF)$ for all $i$.
+\item \emph{(Projection formula.)} If $\cE$ is locally free of finite rank on $Y$, then $R^if_*(\cF\otimes f^*\cE)=R^if_*(\cF)\otimes\cE$.
+\item \emph{(Flat base change.)}\label{flatbcitem} If $u\colon Y'\to Y$ is flat, with $X'=X\times_YY'$, $f'\colon X'\to Y'$ and $u'\colon X'\to X$, then $u^*R^if_*\cF=R^if'_*(u'^*\cF)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For an affine cover $(V_i)$ of $Y$ the cover $(f\inv V_i)$ of $X$ is affine and gives the same Čech complex. (b) is local on $Y$, so we may take $\cE=\OO_Y^r$. (c) is local, so let $Y=\Spec A$, $Y'=\Spec A'$. The Čech complex of $X'$ is $C^\bullet(\cU,\cF)\otimes_AA'$, and exact functors commute with cohomology.
+\end{proof}
+
+\begin{corollary}\label{flatbc}
+For $X$ separated of finite type over $k$, and a $k$-algebra $B$: $H^i(X_B,\cF_B)=H^i(X,\cF)\otimes_kB$. In particular $\Gamma(X\times T,\OO)=\Gamma(T,\OO)$ if $X$ is a complete variety and $T$ is a $k$-scheme, and $p_{T*}\OO_{X\times T}=\OO_T$.
+\end{corollary}
+
+\section{The Künneth formula}
+
+\begin{theorem}[Künneth]\label{kunneth}
+Let $X,Y$ be separated schemes of finite type over a field $k$ and $\cF$, $\cG$ quasi-coherent on $X$, $Y$. Then
+\[
+H^n(X\times Y,\ p_1^*\cF\otimes p_2^*\cG)\cong\bigoplus_{i+j=n}H^i(X,\cF)\otimes_kH^j(Y,\cG).
+\]
+\end{theorem}
+\begin{proof}
+Let $\mathfrak U=(U_i)$, $\mathfrak V=(V_j)$ be finite affine covers. Sections of $p_1^*\cF\otimes p_2^*\cG$ on $U\times V$ are $\cF(U)\otimes_k\cG(V)$. The covers of $X\times Y$ by the $U_i\times Y$ and by the $X\times V_j$ give a Čech double complex $C^i(\mathfrak U,\cF)\otimes_kC^j(\mathfrak V,\cG)$.
+
+This double complex computes $H^\bullet(X\times Y)$: for fixed $i$, its rows compute $H^\bullet(U_{i_0\dots i_p}\times Y,\ \cdot\,)$, by \cref{cech} applied to the affine cover $(U_{i_0\dots i_p}\times V_j)_j$. So the total complex computes the abutment of the Čech spectral sequence $H^i(\mathfrak U\times Y,\mathcal H^j)\Rightarrow H^{i+j}(X\times Y)$ of the cover $(U_i\times Y)$. Finally, over a field every complex is the direct sum of its cohomology and of complexes $V\xto{\sim}V$. So the cohomology of the tensor product of two complexes is the tensor product of their cohomologies.
+\end{proof}
+
+\begin{hyp}
+The field is used in the last step. Over a ring, $\operatorname{Tor}$-terms appear. For a full treatment see \GWb{Cor.~22.110} or \Vak{24.2.3}.
+\end{hyp}
+
+\begin{corollary}\label{h1product}
+Let $X,Y$ be complete varieties with points $x_0\in X(k)$, $y_0\in Y(k)$. The restriction map to the two axes
+\[
+H^1(X\times Y,\OO)\to H^1(X,\OO_X)\oplus H^1(Y,\OO_Y),\qquad\xi\mapsto(\xi|_{X\times y_0},\ \xi|_{x_0\times Y}),
+\]
+is an isomorphism.
+\end{corollary}
+\begin{proof}
+By Künneth and $H^0=k$, the map $(a,b)\mapsto p_1^*a+p_2^*b$ is an isomorphism in the other direction. The composition with restriction sends $(a,b)$ to $(a,b)$, since $p_1\circ(\id,y_0)=\id$, and $p_2\circ(\id,y_0)$ is constant and so kills $H^1$.
+\end{proof}
+
+\begin{course}
+\Cref{h1product} is the engine of the theorem of the cube: an obstruction class in $H^1(X\times Y,\OO)$ that vanishes on both axes is zero. For $H^2$ this would be false, because of the mixed term $H^1\otimes H^1$. This mixed term is the reason why line bundles behave \emph{quadratically} and not linearly.
+\end{course}
+
+\section{Euler characteristic, degree, Riemann--Roch}
+
+For $X$ proper over $k$ and $\cF$ coherent, $\chi(\cF)=\sum_i(-1)^i\dim H^i(X,\cF)$. It is additive in exact sequences, by the long exact sequence.
+
+\begin{example}[Riemann--Roch for curves]\label{rrcurve}
+Let $C$ be a smooth complete curve over $k=\kbar$ and $g=\dim H^1(C,\OO_C)$. For a point $P$ the sequence $0\to\OO(D-P)\to\OO(D)\to k(P)\to0$ gives $\chi(\OO(D))=\chi(\OO(D-P))+1$. By induction $\chi(\OO(D))=\deg D+1-g$. Everything beyond this in the classical theorem is Serre duality.
+\end{example}
+
+\begin{theorem}[Snapper]\label{snapper}
+Let $X$ be proper over $k$, $\cF$ coherent, $L_1,\dots,L_r$ line bundles. Then $\chi(\cF\otimes L_1^{n_1}\otimes\dots\otimes L_r^{n_r})$ is a polynomial in $n_1,\dots,n_r\in\Z$ with rational coefficients, of total degree $\le\dim\Supp\cF$.
+\end{theorem}
+\begin{proof}[Proof for $X$ projective]
+We may assume $k=\kbar$, by \cref{flatbc}. For a very ample $H$ each $L_i\otimes H^m$ is very ample for $m\gg0$ (\cref{ex:ample75}). So each $L_i$ is a quotient $A_i\otimes B_i\inv$ of very ample bundles, and it is enough to prove the theorem for very ample $L_i$, with more variables. Use induction on $d=\dim\Supp\cF$. For $d=0$ nothing depends on the $n_i$. (For $\cF=0$ put $d=-1$.) The sheaf $\cF$ has finitely many associated points, and $k$ is infinite, so there is a section $s$ of $L_i$ that vanishes at none of them. Then multiplication by $s$ is injective:
+\[
+0\to\cF\otimes L_i\inv\xto{\,s\,}\cF\to\cF_i\to0,
+\]
+and $\dim\Supp\cF_i\le d-1$, since $s$ does not vanish at the generic points of $\Supp\cF$. Let $P(n_1,\dots,n_r)$ be the function in question. Its difference $P(\dots,n_i,\dots)-P(\dots,n_i-1,\dots)$ in the direction $i$ is the function belonging to $\cF_i$, hence a polynomial of total degree $\le d-1$.
+
+A function on $\Z^r$ whose differences in all directions are polynomials of degree $\leq d-1$ is a polynomial of degree $\le d$. (Choose a polynomial $Q$ of degree $\le d$ with the same difference in direction $1$. Then $P-Q$ does not depend on $n_1$ and has polynomial differences in the other directions. Continue with $n_2,\dots,n_r$.)
+\end{proof}
+\noindent For proper $X$ see \Vak{18.6.1} and \GWb{§23.15}, or \Mum{§6, p.~62--65} for a treatment by dévissage.
+
+\begin{definition}
+Let $X$ be a complete variety of dimension $g$ and $L$ a line bundle. The \emph{degree} $(L^g)$ is the integer such that
+\[
+\chi(L^n)=\frac{(L^g)}{g!}\,n^g+\text{lower order terms}.
+\]
+More generally $(L_1\cdots L_g)$ is the coefficient of $n_1\cdots n_g$ in $\chi(L_1^{n_1}\otimes\dots\otimes L_g^{n_g})$. It is symmetric and additive in each $L_i$. For smooth $X$ and divisors meeting transversally it is the number of intersection points.
+\end{definition}
+
+If $L$ is ample, then $(L^g)>0$: for $L$ very ample, with $s$ as in the proof of \cref{snapper}, the difference $\chi(L^n)-\chi(L^{n-1})$ belongs to a hyperplane section $X\cap H$ of dimension $g-1$. So by induction the leading coefficient is positive, starting with $\chi=$ (number of points with multiplicity) $>0$ in dimension $0$.
+
+\begin{theorem}[Degree under finite maps]\label{degpullback}
+Let $f\colon X\to Y$ be a finite surjective morphism of projective varieties of dimension $g$, of degree $d$. For each line bundle $L$ on $Y$
+\[
+\bigl((f^*L)^g\bigr)=d\cdot(L^g).
+\]
+\end{theorem}
+\begin{proof}
+By \cref{tools}, $\chi(X,f^*L^n)=\chi(Y,f_*\OO_X\otimes L^n)$. So we must show: \emph{if $\cF$ is a coherent sheaf on $Y$ of rank $r$ at the generic point, then the coefficient of $n^g$ in $\chi(\cF\otimes L^n)$ is $r$ times the one for $\OO_Y$.}
+
+Let $A$ be ample and $m$ so large that $\cF\otimes A^m$ is globally generated. Choose $r$ global sections which form a basis at the generic point. They give $\phi\colon\OO_Y^r\to\cF\otimes A^m$, an isomorphism at the generic point. $\Ker\phi$ is a torsion subsheaf of $\OO_Y^r$, hence $0$, and $\coker\phi$ has support of dimension $<g$. So
+\[
+\chi(\cF\otimes A^m\otimes L^n)=r\,\chi(L^n)+O(n^{g-1}).
+\]
+By \cref{snapper} $\chi(\cF\otimes A^m\otimes L^n)$ is a polynomial in $(m,n)$ of total degree $\le g$, so the coefficient of $n^g$ does not depend on $m$, and for $m=0$ it is the one we want.
+\end{proof}
+
+\begin{course}
+With $f=[n]_X$ and $f^*L\cong L^{n^2}$ this gives $\deg[n]=n^{2g}$, see \cref{degn}. This is \Mum{§6, Application 3}. Later the full Riemann--Roch theorem says $\chi(L)=(L^g)/g!$ on an abelian variety: the lower order terms vanish.
+\end{course}
+
+\section{$H^1(X,\OO_X)$ is the tangent space of the Picard group}
+
+\begin{theorem}\label{h1pic}
+Let $X$ be a scheme over $k$ with $\Gamma(X,\OO_X)=k$, and $X[\eps]=X\times\Spec k[\eps]$. There is an exact sequence
+\[
+0\to H^1(X,\OO_X)\to\Pic(X[\eps])\to\Pic(X)\to0 .
+\]
+\end{theorem}
+\begin{proof}
+$X[\eps]$ has the same topological space as $X$, and $\OO_{X[\eps]}=\OO_X\oplus\eps\OO_X$. The unit group of this sheaf sits in an exact sequence of sheaves of abelian groups
+\[
+0\to\OO_X\xto{\,a\mapsto1+\eps a\,}\OO_{X[\eps]}^\times\to\OO_X^\times\to1,
+\]
+where $(1+\eps a)(1+\eps b)=1+\eps(a+b)$ makes the first map a homomorphism. The sequence is split by the inclusion $\OO_X^\times\subset\OO_{X[\eps]}^\times$. Taking $H^1$ and using \eqref{pich1} gives the claim.
+\end{proof}
+
+Explicitly: if a line bundle $L$ has transition functions $g_{ij}$, a first-order deformation has transition functions $g_{ij}(1+\eps a_{ij})$, and the cocycle condition for them says exactly that $(a_{ij})$ is a cocycle in $\OO_X$.
+
+\begin{remark}\label{thickening}
+More generally let $X_0\subset X$ be defined by an ideal $\cI$ with $\cI^2=0$. Then $0\to\cI\to\OO_X^\times\to\OO_{X_0}^\times\to1$, $a\mapsto1+a$, is exact, and gives
+\[
+H^1(X,\cI)\to\Pic(X)\to\Pic(X_0)\to H^2(X,\cI)
+\]
+\Hart{Ex.~III.4.6}. So $H^1$ describes the different extensions of a line bundle, and $H^2$ contains the obstruction to the existence of one. For a surface $X$ in characteristic $p$ this obstruction can be non-zero for higher-order thickenings of the parameter space, and $\Pic_{X/k}$ can be non-reduced. For abelian varieties this does not happen (\cref{picsmooth}).
+\end{remark}
+
+\section{Serre duality}
+
+\begin{theorem}[Serre duality]\label{serre}
+Let $X$ be a smooth complete variety of dimension $g$ over $k$, $\omega_X=\Omega^g_{X/k}$, and $\cE$ a vector bundle. Then $H^g(X,\omega_X)\cong k$, and the cup product
+\[
+H^i(X,\cE)\times H^{g-i}(X,\cE^\vee\otimes\omega_X)\to H^g(X,\omega_X)\cong k
+\]
+is a perfect pairing.
+\end{theorem}
+\noindent Reference: \Hart{Cor.~III.7.7, III.7.12} for $X$ projective. For $\P^n$ one sees the pairing by hand in \cref{pncoh}: $x^{a}\cdot x^{b}$ with $a+b=(-1,\dots,-1)$. For projective $X\subset\P^N$ one takes $\omega=\mathcal{E}xt^{N-g}(\OO_X,\omega_{\P^N})$ and deduces the general case from $\P^N$.
+
+\begin{corollary}\label{serreAV}
+For an abelian variety $X$ of dimension $g$ and a line bundle $L$: $H^i(X,L)^\vee\cong H^{g-i}(X,L\inv)$, and $\chi(L\inv)=(-1)^g\chi(L)$. In particular $\chi(\OO_X)=0$ if $g$ is odd.
+\end{corollary}
+\begin{proof}
+$\omega_X\cong\OO_X$ by \cref{invforms}.
+\end{proof}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}\label{ex:h1punct}\solref{ex:h1punct} \src{Hartshorne, Ex.~III.4.3}
+Let $U=\A^2\setminus0$. Compute $H^1(U,\OO_U)$ with the cover $D(x),D(y)$, and show that it is infinite-dimensional.
+\end{exercise}
+
+\begin{exercise}\label{ex:affinecover}\solref{ex:affinecover} \src{cf.\ Hartshorne, Ex.~III.4.1, III.4.7}
+(a) Let $C\subset\P^2$ be a curve of degree $d$. Compute $\dim H^1(C,\OO_C)$ from $0\to\OO(-d)\to\OO\to\OO_C\to0$. (b) Compute $\dim H^i(E\times E,\OO)$ for an elliptic curve $E$, and $\chi(\OO_{E\times E})$.
+\end{exercise}
+
+\begin{exercise}\label{ex:thick}\solref{ex:thick} \src{Hartshorne, Ex.~III.4.6}
+Prove the exact sequence in \cref{thickening}. Let $X$ be affine noetherian and $X_0\subset X$ defined by a nilpotent ideal. Show that $\Pic(X)\to\Pic(X_0)$ is an isomorphism.
+\end{exercise}
+
+\begin{exercise}\label{ex:intersect}\solref{ex:intersect}
+Let $E$ be an elliptic curve, and on $E\times E$ let $F_1=\{0\}\times E$, $F_2=E\times\{0\}$ and $\Delta$ the diagonal. (a) Compute $\chi(\OO(aF_1+bF_2))$ with Künneth and deduce $(F_1^2)=(F_2^2)=0$ and $(F_1\cdot F_2)=1$. (b) Use the automorphism $(x,y)\mapsto(x,y-x)$ to show that $(\Delta^2)=0$, $(\Delta\cdot F_1)=(\Delta\cdot F_2)=1$. (c) Compute $(\cP^2)$ for $\cP=\OO(\Delta-F_1-F_2)$.
+\end{exercise}
+
+\begin{exercise}\label{ex:degcurve}\solref{ex:degcurve}
+Let $f\colon C'\to C$ be a finite morphism of smooth complete curves of degree $d$. Deduce $\deg f^*D=d\deg D$ from \cref{degpullback}, and then prove directly that a principal divisor on $C$ has degree $0$.
+\end{exercise}

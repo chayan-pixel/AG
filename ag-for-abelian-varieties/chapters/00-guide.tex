@@ -1,0 +1,85 @@
+\chapter*{How to use these notes}
+\addcontentsline{toc}{chapter}{How to use these notes}
+\markboth{HOW TO USE THESE NOTES}{HOW TO USE THESE NOTES}
+
+These notes contain the algebraic geometry that is used in the theory of abelian varieties, and the proofs in that theory where this machinery does its work. They complement \emph{Mumford} and \emph{Edixhoven--van der Geer--Moonen}. They are not a replacement for a book on schemes. We assume that you have met schemes, sheaves and cohomology before and want to understand how they are really used.
+
+\begin{itemize}
+\item \textbf{Proofs.} A proof is given in full if it is short, or can be made short, or if the course uses its method. Otherwise there is the idea and a reference.
+\item \textbf{Boxes.} The blue box says \emph{where the hypotheses are used}. The red box says \emph{what goes wrong} without them. The green boxes point to the place in the course texts, or give the idea of a long proof.
+\item \textbf{Exercises} are at the end of each chapter, with their source if they come from a book. All of them have solutions in \cref{ch:solutions}. The link after the number of an exercise leads to its solution.
+\end{itemize}
+
+\section*{How the chapters depend on each other}
+
+\begin{center}
+\begin{tikzpicture}[x=3.55cm,y=1.45cm,font=\small,>=Stealth,
+ b/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,fill=blue!5,text width=2.75cm},
+ t/.style={b,fill=orange!14}]
+ \node[b] (p) at (0,0) {\ref{ch:points}. Points, group schemes};
+ \node[b] (m) at (1,0) {\ref{ch:morphisms}. Types of morphisms};
+ \node[b] (f) at (2,0) {\ref{ch:flat}. Flatness, isogenies};
+ \node[b] (d) at (3,0) {\ref{ch:diff}. Differentials, smoothness};
+ \node[b] (r) at (0,-1.3) {\ref{ch:proper}. Properness, rigidity};
+ \node[b] (l) at (1,-1.3) {\ref{ch:lb}. Line bundles, ampleness};
+ \node[b] (c) at (2,-1.3) {\ref{ch:coh}. Cohomology};
+ \node[b] (q) at (3,-1.3) {\ref{ch:descent}. Descent, quotients};
+ \node[b] (bc) at (2,-2.6) {\ref{ch:bc}. Cohomology and base change};
+ \node[t] (cu) at (1,-2.6) {\ref{ch:cube}. Seesaw, cube, projectivity};
+ \node[t] (pi) at (1.5,-3.9) {\ref{ch:picard}. Picard functor, dual};
+ \node[t] (et) at (3,-3.9) {\ref{ch:etale}. Étale and Galois cohomology};
+ \draw[->] (p)--(r); \draw[->] (p)--(m); \draw[->] (m)--(l); \draw[->] (m)--(f); \draw[->] (f)--(d); \draw[->] (r)--(l);
+ \draw[->] (f)--(c); \draw[->] (f)--(q); \draw[->] (c)--(bc); \draw[->] (bc)--(cu); \draw[->] (l)--(cu); \draw[->] (r)--(cu);
+ \draw[->] (cu)--(pi); \draw[->] (bc)--(pi); \draw[->] ($(q.south west)!0.2!(q.south)$) -- (2.62,-3.45) -- (pi.north east); \draw[->] (q)--(et); \draw[->] (pi)--(et);
+\end{tikzpicture}
+\end{center}
+
+\noindent In the orange chapters the machinery is applied and the main theorems on abelian varieties are proved.
+
+\textbf{If time is short}, read in this order: \cref{ch:proper} (rigidity), \cref{ch:bc} (one complex, one lemma), \cref{ch:cube} (cube, projectivity, $\deg[n]=n^{2g}$), \cref{ch:picard}, and the summary in \cref{sec:exam}. Go back to the other chapters when a proof uses them. In each chapter the red boxes are the quickest way to test whether you have understood a theorem.
+
+\section*{From the course to the machinery}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+\textbf{Result in the course} & \textbf{Where} & \textbf{Machinery, and where it is here}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Group varieties are smooth, $\Omega_X$ is free & \EGM{1.5, 1.6, 3.15} & homogeneity (\ref{homog}), generic smoothness (\ref{smoothcrit}), universal translation (\ref{omegatrivial})\\\addlinespace
+Rigidity; morphisms are homomorphisms; commutativity & \EGM{1.12--1.15}, \Mum{§4} & properness (\ref{properfacts}), functions are constant (\ref{globalfunctions}); proved in \ref{rigidity}--\ref{commutative}\\\addlinespace
+Rational maps to $X$ extend; maps $\P^1\to X$ are constant & \EGM{1.18, 1.7} & valuative criterion, factorial local rings; \ref{codim2}--\ref{nop1}\\\addlinespace
+Seesaw & \EGM{2.1--2.4}, \Mum{§5, §10} & cohomology and base change (\ref{basechange}, \ref{moduleQ}); \ref{seesaw}\\\addlinespace
+Theorem of the cube & \EGM{2.5, 2.7}, \Mum{§6, §10} & seesaw, obstruction in $H^1$, Künneth (\ref{h1product}); \ref{cube}\\\addlinespace
+Theorem of the square, $[n]^*L$ & \EGM{2.9, 2.12}, \Mum{§6} & formal from the cube; \ref{square}, \ref{nstar}\\\addlinespace
+$L$ ample $\iff K(L)$ finite; $X$ is projective & \EGM{2.19--2.25}, \Mum{§6} & ample $=$ finite map (\ref{amplefinite}), rigidity; \ref{ampleKfinite}--\ref{projective}\\\addlinespace
+Isogenies; $\deg[n]=n^{2g}$; $X[n]$ & \EGM{5.2, 5.9, 5.11}, \Mum{§6} & flatness of homomorphisms (\ref{homflat}), degrees and $\chi$ (\ref{degpullback}); \ref{isogeny}, \ref{degn}\\\addlinespace
+Separable isogenies are étale & \EGM{5.6} & \ref{etalecrit}, \ref{gensmooth}; \cref{ex:sepisog}\\\addlinespace
+Cartier's theorem & \EGM{3.20}, \Mum{§11} & idea in \ref{cartier}\\\addlinespace
+Quotients by finite groups and group schemes & \EGM{4.16}, \Mum{§7, §12} & \ref{quotient}, \ref{freequotient}, \ref{gsquotient}\\\addlinespace
+$\Pic^0$, vanishing, $\varphi_L$ is surjective & \EGM{7.21}, \Mum{§8} & Künneth, base change in both directions; \ref{pic0facts}--\ref{phiLsurj}\\\addlinespace
+The dual is smooth of dimension $g$ & \EGM{6.18}, \Mum{§13} & $T_0\Pic=H^1(\OO)$ (\ref{h1pic}, \ref{tangentpic}); \ref{picsmooth}\\\addlinespace
+Dual isogeny, $\Ker f^\vee$ is dual to $\Ker f$ & \EGM{7.5}, \Mum{§7, §15} & descent of line bundles (\ref{Gsheaves}, \ref{kernelpic})\\\addlinespace
+Riemann--Roch, index & \Mum{§16} & statement and sketch in \ref{rrav}\\\addlinespace
+Weil pairing, Tate module & \Mum{§18, §20} & Kummer sequence and torsors; \ref{h1av}--\ref{ladic}\\\addlinespace
+Mordell--Weil & \Mum{App.~II} & Galois cohomology; \ref{kummerAV}, \ref{weakmw}\\
+\end{longtable}}
+
+\section*{Conventions}
+
+A \emph{variety} over $k$ is a separated, geometrically integral scheme of finite type over $k$. \emph{Complete} means proper over $k$. All schemes are locally noetherian if nothing else is said. $\kbar$ is an algebraic closure of $k$, and $X_y$ is the fibre of $X\to Y$ over $y$. $L^n$ is the $n$-th tensor power of a line bundle and $L\inv$ its dual. $D$ is a divisor, $\OO(D)$ its line bundle, and on an elliptic curve $[P]$ is the divisor of the point $P$ if there is a danger of confusion with the group law. We often prove a statement for $k=\kbar$ first and say explicitly how one descends to $k$.
+
+\section*{References}
+
+\begin{description}[style=sameline,leftmargin=5.2em,font=\normalfont,itemsep=1pt]
+\item[{[EGM]}] B.~Edixhoven, G.~van der Geer, B.~Moonen, \emph{Abelian Varieties}, preliminary version of a book.
+\item[{[Mum]}] D.~Mumford, \emph{Abelian Varieties}, second edition. Page numbers are the printed ones.
+\item[{[H]}] R.~Hartshorne, \emph{Algebraic Geometry}.
+\item[{[GW\,I, II]}] U.~Görtz, T.~Wedhorn, \emph{Algebraic Geometry I} (second edition) and \emph{II}.
+\item[{[V]}] R.~Vakil, \emph{The Rising Sea: Foundations of Algebraic Geometry}.
+\item[{[BLR]}] S.~Bosch, W.~Lütkebohmert, M.~Raynaud, \emph{Néron Models}.
+\end{description}
+
+\medskip\noindent The only other reference is J.~S.~Milne, \emph{Étale Cohomology}, for one comparison theorem in \cref{ch:etale}.

@@ -1,0 +1,177 @@
+\chapter{Flatness, fibre dimension and isogenies}\label{ch:flat}
+
+\section{Flat families}
+
+An $A$-module $M$ is \emph{flat} if $M\otimes_A-$ is exact. A morphism $f\colon X\to S$ is flat if $\OO_{X,x}$ is flat over $\OO_{S,f(x)}$ for all $x$, and a sheaf $\cF$ on $X$ is flat over $S$ if each $\cF_x$ is flat over $\OO_{S,f(x)}$. For affine schemes this just means that $B$ (or $M$) is flat over $A$. $f$ is \emph{faithfully flat} if it is flat and surjective.
+
+\begin{proposition}[Algebraic facts]\label{flatfacts}
+\begin{enumerate}
+\item Free and projective modules, localisations and filtered unions of flat modules are flat. Flatness is stable under base change and composition and is local.
+\item Over a principal ideal domain, or a Dedekind domain, flat $=$ torsion-free.
+\item A finitely generated module over a noetherian ring is flat if and only if it is locally free.
+\item If $A\to B$ is a flat local homomorphism of local rings, then it is faithfully flat: $M\otimes_AB=0$ implies $M=0$, and $\Spec B\to\Spec A$ is surjective.
+\item If $0\to M'\to M\to M''\to0$ is exact and $M''$ is flat, then the sequence stays exact after $\otimes_AN$ for every $N$, and $M'$ is flat if and only if $M$ is flat.
+\end{enumerate}
+\end{proposition}
+\noindent References: \Hart{§III.9}, \Vak{ch.~24}, \GWa{§7.18, §14.1--14.2}.
+
+\begin{example}[Three families over the $t$-line]\label{threefamilies}
+The first two pictures show a family over the $t$-line, projected to the $(x,y)$-plane or drawn as a curve. The third is a finite map.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+ \begin{scope}
+  \foreach \c in {0.25,0.6} {\draw[blue!70!black,domain=\c/1.4:1.4,samples=30] plot ({\x},{\c/\x}); \draw[blue!70!black,domain=-1.4:-\c/1.4,samples=30] plot ({\x},{\c/\x});}
+  \draw[very thick] (-1.4,0)--(1.4,0); \draw[very thick] (0,-1.4)--(0,1.4);
+  \node[align=center,font=\small,below] at (0,-1.6) {$xy=t$\\ flat, the special\\ fibre is a node};
+ \end{scope}
+ \begin{scope}[xshift=5.3cm]
+  \draw[thick,blue!70!black] (0,-1.4)--(0,1.4); \draw[thick,blue!70!black] (-1.4,0)--(1.4,0);
+  \node[align=center,font=\small,below] at (0,-1.6) {$tx=0$\\ not flat, the fibre\\ jumps to a line};
+ \end{scope}
+ \begin{scope}[xshift=10.6cm]
+  \draw[thick,domain=-1.5:1.5,samples=60] plot ({\x*\x-1},{0.8*\x*(\x*\x-1)}); \fill (0,0) circle (2.2pt);
+  \node[align=center,font=\small,below] at (0,-1.6) {$\nu\colon\tilde C\to C$, not flat:\\ $2$ points over the node,\\ $1$ elsewhere};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item $k[x,y,t]/(xy-t)\cong k[x,y]$ is torsion-free over $k[t]$, $t\mapsto xy$, hence flat.
+\item In $k[t,x]/(tx)$ the element $x$ is killed by $t$, so there is torsion.
+\item For the normalisation $\nu\colon\tilde C\to C$ the module $\nu_*\OO_{\tilde C}$ is finite. If it were flat it would be locally free, of rank $1$ since $\nu$ is birational. But the fibre at the node has dimension $2$.
+\end{itemize}
+\end{example}
+
+\begin{theorem}[Generic flatness]\label{genericflat}
+Let $f\colon X\to S$ be of finite type with $S$ integral and noetherian. There is a dense open $U\subset S$ such that $f\inv(U)\to U$ is flat.
+\end{theorem}
+\noindent Reference: \GWa{Thm.~10.84}. The idea: reduce to $S=\Spec A$, $X=\Spec B$. Over $K=\Frac A$, Noether normalisation makes $B\otimes K$ finite over a polynomial ring $K[t_1,\dots,t_d]$. Finitely many denominators occur, so after inverting one $a\in A$ the ring $B_a$ is built by finitely many steps from polynomial rings over $A_a$ and modules of smaller dimension, and induction on $d$ shows that $B_a$ can be made \emph{free} over $A_a$. Since $S$ is integral, $\Spec A_a$ is dense.
+
+\begin{theorem}[Fibre dimension]\label{fibredim}
+Let $f\colon X\to Y$ be a dominant morphism of varieties over $k$ and $e=\dim X-\dim Y$.
+\begin{enumerate}
+\item Every irreducible component of every non-empty fibre has dimension $\ge e$, and there is a dense open $U\subset Y$ over which all fibres have pure dimension $e$.
+\item The function $x\mapsto\dim_xf\inv(f(x))$ is upper semicontinuous on $X$. If $f$ is proper, $y\mapsto\dim X_y$ is upper semicontinuous on $Y$.
+\item If $f$ is flat, all non-empty fibres have pure dimension $e$.
+\item \emph{(Miracle flatness.)} Conversely, if $Y$ is smooth, $X$ is Cohen--Macaulay (for example smooth) and all non-empty fibres have dimension $e$, then $f$ is flat.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[References and idea]
+(a), (b): \Hart{Ex.~II.3.22}, \GWa{Thm.~14.112, Cor.~14.115}. (c): \Hart{Prop.~III.9.5}. (d): \Hart{Ex.~III.10.9}, \GWa{Thm.~14.128}. Idea of (d): let $t_1,\dots,t_n$ generate the maximal ideal of the regular local ring $\OO_{Y,y}$, $n=\dim\OO_{Y,y}$. The assumption on dimensions says that $\dim\OO_{X,x}/(t_1,\dots,t_n)=\dim\OO_{X,x}-n$. In a Cohen--Macaulay ring this forces $t_1,\dots,t_n$ to be a regular sequence. So the Koszul complex of the $t_i$, which resolves $k(y)$ over $\OO_{Y,y}$, stays exact after $\otimes\,\OO_{X,x}$. Hence $\operatorname{Tor}_1(\OO_{X,x},k(y))=0$, and the local criterion of flatness applies.
+\end{proof}
+
+\begin{wrong}
+\begin{itemize}
+\item The blow-up $\mathrm{Bl}_0\A^2\to\A^2$ is birational, with fibre $\P^1$ over $0$. The fibre dimension jumps, so it is not flat.
+\item In (d) $Y$ must be regular: the normalisation of the node is finite, with smooth source, and is not flat.
+\item In (d) $X$ must be Cohen--Macaulay: two planes in $\A^4$ meeting in a point, mapped isomorphically to $\A^2$ each. This is finite and not flat, see \cref{ex:twoplanes}.
+\end{itemize}
+\end{wrong}
+
+\section{Homomorphisms are flat}
+
+\begin{theorem}\label{homflat}
+Let $f\colon G\to H$ be a surjective homomorphism of group schemes of finite type over $k$, with $H$ a variety. Then $f$ is flat, and every fibre of $f_{\kbar}$ over a closed point is isomorphic to $(\Ker f)_{\kbar}$. In particular, if $G$ is a variety too, then $\dim G=\dim H+\dim\Ker f$.
+\end{theorem}
+\begin{proof}
+Flatness of $f$ follows from flatness of $f_{\kbar}$, because $k\to\kbar$ is faithfully flat. So let $k=\kbar$. By \cref{genericflat} there is a non-empty open $U\subset H$ with $f$ flat over $U$. For $g\in G(k)$ we have
+\[
+\begin{tikzcd}
+G\arrow[r,"t_g","\sim"']\arrow[d,"f"'] & G\arrow[d,"f"]\\
+H\arrow[r,"t_{f(g)}","\sim"'] & H
+\end{tikzcd}
+\]
+so $f$ is flat over $t_{f(g)}(U)$ as well. As $f$ is surjective on $k$-points, the union of these sets is translation-invariant, so it is $H$ by \cref{homog}. The same diagram identifies the fibre over $f(g)$ with the fibre over $e$, which is $\Ker f$. The dimension formula is \cref{fibredim}(c).
+\end{proof}
+
+\begin{hyp}
+$H$ is reduced: generic flatness needs an integral base. The inclusion $\{0\}\hookrightarrow\alpha_p$ is a surjective homomorphism of group schemes and is not flat, because $k$ is not a free $k[t]/(t^p)$-module.
+\end{hyp}
+
+Note that flat does not mean smooth: the Frobenius $\Ga\to\Ga$ is flat of degree $p$, and all its fibres are $\Spec k[t]/(t^p)$.
+
+\section{Degree}
+
+\begin{definition}
+Let $f\colon X\to Y$ be a dominant morphism of varieties of the same dimension. Its \emph{degree} is $\deg f=[k(X):k(Y)]$. The extension $k(X)/k(Y)$ has a separable degree and an inseparable degree, with $\deg f=\deg_sf\cdot\deg_if$. The map $f$ is \emph{separable} if $\deg_if=1$.
+\end{definition}
+
+\begin{proposition}\label{degreefibre}
+Let $f\colon X\to Y$ be a finite surjective morphism of varieties over $k=\kbar$, of degree $d$.
+\begin{enumerate}
+\item If $f$ is flat, then $f_*\OO_X$ is locally free of rank $d$, and every fibre $X_y=\Spec R_y$ has $\dim_kR_y=d$. So each fibre has $d$ points counted with the multiplicities $\dim_k\OO_{X_y,x}$.
+\item There is a dense open $U\subset Y$ such that for $y\in U(k)$ the fibre has exactly $\deg_sf$ points.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $f_*\OO_X$ is coherent and flat, hence locally free, and its rank can be computed at the generic point of $Y$, where the fibre is $k(X)$. Now restrict to $y$.
+
+(b) Let $K$ be the separable closure of $k(Y)$ in $k(X)$, and factor $f$ over a dense open as $X\to X'\to Y$ with $k(X')=K$. After shrinking $Y$, the map $X\to X'$ is given by adjoining $p$-power roots, so it is bijective on $k$-points. And $X'\to Y$ is given by one separable monic polynomial $P(T)$ of degree $\deg_sf$. Where its discriminant is non-zero, $P$ has $\deg_sf$ different roots.
+\end{proof}
+
+\begin{example}\label{degreeexamples}
+\begin{enumerate}
+\item $x\mapsto x^n$ on $\A^1$ is flat of degree $n$. Over $a\ne0$ there are $n$ points if $p\nmid n$. Over $0$ there is one point of multiplicity $n$.
+\item The quotient $\A^2\to\A^2/\{\pm1\}=\Spec k[x^2,xy,y^2]$ ($\operatorname{char}k\ne2$) is finite of degree $2$ and \emph{not} flat. The fibre over the vertex is $\Spec k[x,y]/(x^2,xy,y^2)$, of dimension $3$. The quotient is singular at the vertex, so miracle flatness does not apply.
+\end{enumerate}
+\end{example}
+
+\section{Isogenies}
+
+\begin{theorem}\label{isogeny}
+Let $f\colon X\to Y$ be a homomorphism of abelian varieties. The following are equivalent.
+\begin{enumerate}
+\item $f$ is surjective and $\Ker f$ is finite.
+\item $\dim X=\dim Y$ and $f$ is surjective.
+\item $\dim X=\dim Y$ and $\Ker f$ is finite.
+\item $f$ is finite, flat and surjective.
+\end{enumerate}
+If they hold, $f$ is called an \emph{isogeny}, and $\deg f$ is the order of $\Ker f$, i.e.\ $\dim_k\Gamma(\Ker f,\OO)$.
+\end{theorem}
+\begin{proof}
+All statements may be checked over $\kbar$. The image $f(X)$ is closed since $X$ is proper, and irreducible. With its reduced structure it is an abelian subvariety $Y'\subset Y$, and $\dim X=\dim Y'+\dim\Ker f$ by \cref{homflat} applied to $X\to Y'$. As $Y$ is irreducible, $f$ is surjective if and only if $\dim Y'=\dim Y$. So any two of ``surjective'', ``$\dim\Ker f=0$'' and ``$\dim X=\dim Y$'' imply the third, which gives (a)$\Leftrightarrow$(b)$\Leftrightarrow$(c).
+
+(a)$\Rightarrow$(d): $f$ is flat by \cref{homflat}, it is proper, and all fibres over closed points are finite, being translates of the kernel. So $f$ is finite by \cref{zmt}. (d)$\Rightarrow$(a) is clear. Finally $\deg f$ is the dimension of every fibre by \cref{degreefibre}(a), in particular of $\Ker f$.
+\end{proof}
+
+\begin{proposition}[The fibre product of an isogeny]\label{torsor}
+Let $f\colon X\to Y$ be a homomorphism of group schemes with kernel $N$. Then
+\[
+X\times N\iso X\times_YX,\qquad (x,a)\mapsto(x,xa).
+\]
+\end{proposition}
+\begin{proof}
+For $x,x'\in X(T)$ we have $f(x)=f(x')$ if and only if $x\inv x'\in N(T)$. By Yoneda this is an isomorphism of schemes.
+\end{proof}
+
+This formula says that $X\to Y$ is a ``principal bundle'' with group $N$. It is the reason why descent along an isogeny can be expressed by an action of the kernel (\cref{ch:descent}).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \foreach \y in {0,0.55,1.1,1.65} \draw[blue!70!black,thick] plot[smooth] coordinates {(0,\y) (1.2,\y+0.12) (2.6,\y-0.08) (4,\y+0.05)};
+ \draw[thick] (0,-0.9)--(4,-0.9); \node at (4.4,-0.9) {$Y$}; \node at (4.45,0.9) {$X$};
+ \foreach \y in {0.06,0.6,1.17,1.72} \fill (2,\y-0.04) circle (1.8pt);
+ \draw[dashed] (2,-0.9)--(2,1.9); \fill (2,-0.9) circle (1.8pt) node[below] {$y$};
+ \draw[->,red!70!black] (2.12,0.05) to[bend right=40] node[right] {\small $+a$, $a\in N$} (2.12,0.55);
+\end{tikzpicture}
+
+{\small A separable isogeny: $N$ permutes the points of every fibre simply transitively.}
+\end{center}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}\label{ex:twoplanes}\solref{ex:twoplanes} \src{Hartshorne, Ex.~III.9.3}
+Let $k=\kbar$. (a) Show that a finite surjective morphism of smooth varieties is flat. (b) Let $X\subset\A^4$ be the union of the planes $\{z=w=0\}$ and $\{x+z=y+w=0\}$ and $f\colon X\to\A^2$ the projection to $(x,y)$. Show that $f$ is finite and not flat.
+\end{exercise}
+
+\begin{exercise}\label{ex:kumfibre}\solref{ex:kumfibre}
+Verify the claims in \cref{degreeexamples}(b): show that $k[x,y]^{\pm1}=k[x^2,xy,y^2]$ if $\operatorname{char}k\ne2$, compute all fibres, and give a second proof of non-flatness.
+\end{exercise}
+
+\begin{exercise}\label{ex:degmult}\solref{ex:degmult}
+Let $f\colon X\to Y$ and $g\colon Y\to Z$ be isogenies. Show that $gf$ is an isogeny, that $0\to\Ker f\to\Ker gf\to\Ker g\to0$ is exact on $\kbar$-points, and that $\deg(gf)=\deg g\cdot\deg f$. If $gf$ is an isogeny and $\dim Y=\dim X$, show that both $f$ and $g$ are isogenies.
+\end{exercise}
+
+\begin{exercise}\label{ex:nojump}\solref{ex:nojump}
+Let $f\colon X\to Y$ be a morphism from an abelian variety to a variety. Show that all fibres of $f$ over points of $f(X)$ have the same dimension. (Hint: use the rigidity lemma as in \EGM{Prop.~2.20}.) So the blow-down of a curve can never have an abelian variety as its source.
+\end{exercise}

@@ -1,0 +1,225 @@
+\chapter{Points, products and group schemes}\label{ch:points}
+
+Proofs about abelian varieties are full of sentences such as ``consider the morphism $(x,y)\mapsto h(x+y)-h(x)-h(y)$'' and ``it is enough to check this on points''. This chapter explains why such sentences are legitimate, and exactly when the second one is false.
+
+\section{$T$-valued points}
+
+\begin{definition}
+Let $X$ and $T$ be schemes over $S$. A \emph{$T$-valued point} of $X$ is an $S$-morphism $T\to X$. We write $X(T)=\Hom_S(T,X)$. A morphism $u\colon T'\to T$ induces $X(T)\to X(T')$, $x\mapsto x\circ u$, so $T\mapsto X(T)$ is a contravariant functor $h_X$ from $S$-schemes to sets.
+\end{definition}
+
+If $X=\Spec k[t_1,\dots,t_n]/(f_1,\dots,f_r)$ and $T=\Spec B$, then $X(T)$ is the set of solutions of $f_1=\dots=f_r=0$ in $B^n$. So a $T$-point is a solution of the equations with coordinates that are allowed to vary with a parameter in $T$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw[thick] (0,0) rectangle (4,2.4);
+  \node at (-0.65,1.2) {$X\times T$};
+  \draw[thick,blue!70!black] plot[smooth] coordinates {(0,0.6) (1,1.5) (2,1.2) (3,1.9) (4,1.4)};
+  \node[blue!70!black,right] at (4.1,1.45) {graph of $x$};
+  \draw[thick] (0,-0.8) -- (4,-0.8);
+  \node at (-0.4,-0.8) {$T$};
+  \draw[->] (2,-0.1) -- (2,-0.65);
+  \fill (1,-0.8) circle (1.6pt) node[below] {$t$};
+  \fill[blue!70!black] (1,1.5) circle (1.6pt) node[above] {$x(t)$};
+  \draw[dashed] (1,-0.8) -- (1,1.5);
+\end{tikzpicture}
+
+\smallskip
+{\small A $T$-valued point of $X$ is the same thing as a section of $X\times T\to T$: a point of $X$ moving with $t\in T$.}
+\end{center}
+
+\begin{proposition}[Yoneda]\label{yoneda}
+The map $\Hom_S(X,Y)\to \{\text{natural transformations } h_X\to h_Y\}$ is a bijection.
+\end{proposition}
+\begin{proof}
+A natural transformation $\alpha$ sends $\id_X\in X(X)$ to an element $f\in Y(X)$, that is, a morphism $f\colon X\to Y$. For any $x\in X(T)$ we have $x=h_X(x)(\id_X)$, and naturality gives $\alpha(x)=h_Y(x)(f)=f\circ x$. So $\alpha$ is composition with $f$, and $f$ is the only morphism with this property.
+\end{proof}
+
+This is the licence for formulas. To define a morphism $X\times X\to X$ it is enough to give, for all $T$ and all $x,y\in X(T)$, an element of $X(T)$, compatibly with $T'\to T$. To prove an identity between morphisms, it is enough to prove it for elements $x,y,\dots$ of $X(T)$ with $T$ arbitrary. No reducedness and no algebraically closed field is needed, because $T$ is arbitrary.
+
+\begin{course}
+In \EGM{Prop.~1.14} the map $g(x,x')=h(x+x')-h(x')-h(x)$ is defined by this principle. In \EGM{(2.17)} the statement ``$x$ factors through $K(L)$'' is about $T$-valued points, and this is what makes $K(L)$ a group \emph{scheme} and not only a group of points.
+\end{course}
+
+\section{When is it enough to check closed points?}
+
+\begin{proposition}[Where two morphisms agree]\label{equaliser}
+Let $f,g\colon X\to Z$ be morphisms of $S$-schemes, with $Z$ separated over $S$.
+\begin{enumerate}
+\item There is a closed subscheme $\Eq(f,g)\subset X$ such that a morphism $u\colon T\to X$ satisfies $fu=gu$ if and only if $u$ factors through $\Eq(f,g)$.
+\item If $X$ is reduced and $f,g$ agree on a dense open subscheme, then $f=g$.
+\item Let $S=\Spec k$ with $k$ algebraically closed. If $X$ is reduced and of finite type and $f(x)=g(x)$ for all $x\in X(k)$, then $f=g$.
+\item Let $S=\Spec k$ with $k$ arbitrary. If $f_{\kbar}=g_{\kbar}$ as morphisms $X_{\kbar}\to Z_{\kbar}$, then $f=g$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Define $\Eq(f,g)$ by the cartesian square
+\[
+\begin{tikzcd}
+\Eq(f,g)\arrow[r]\arrow[d,hook] & Z\arrow[d,"\Delta"]\\
+X\arrow[r,"{(f,g)}"] & Z\times_S Z .
+\end{tikzcd}
+\]
+The universal property of the fibre product is the stated property. Since $Z$ is separated, $\Delta$ is a closed immersion, and closed immersions are stable under base change.
+
+(b) $\Eq(f,g)$ is a closed subscheme whose underlying set contains a dense set, so it is all of $|X|$. Its ideal sheaf then consists of nilpotent sections, and $X$ is reduced, so the ideal is $0$ and $\Eq(f,g)=X$.
+
+(c) The closed points of a scheme of finite type over a field are dense in every closed subset, and for $k=\kbar$ they are the $k$-points. So $\Eq(f,g)$ contains a dense set and we conclude as in (b).
+
+(d) Let $\cI$ be the ideal of $\Eq(f,g)$. Formation of $\Eq$ commutes with base change, so $\cI\otimes_k\kbar$ is the ideal of $\Eq(f_{\kbar},g_{\kbar})=X_{\kbar}$, which is $0$. A $k$-vector space that becomes $0$ after $\otimes_k\kbar$ is $0$.
+\end{proof}
+
+\begin{hyp}
+Separatedness of $Z$ makes the locus of agreement \emph{closed}. Reducedness of $X$ turns ``all points'' into ``the whole scheme''. The field must be algebraically closed in (c) so that there are enough $k$-points. For a variety $X$ over any field, (c) and (d) together say: \emph{check on $\kbar$-points}. (Varieties are geometrically reduced by definition, so $X_{\kbar}$ is reduced.)
+\end{hyp}
+
+\begin{wrong}
+\begin{itemize}
+\item \emph{$X$ not reduced.} On $X=\Spec k[\eps]$, with $\eps^2=0$, the maps to $\A^1=\Spec k[t]$ given by $t\mapsto 0$ and $t\mapsto\eps$ agree on the only point and are different.
+\item \emph{$Z$ not separated.} Let $Z$ be the line with two origins. The two inclusions $\A^1\to Z$ agree on the dense open $\A^1\setminus 0$ and differ at $0$.
+\item \emph{$k$ not algebraically closed.} Over $\F_p$ the maps $x\mapsto x$ and $x\mapsto x^p$ on $\A^1$ agree on all $\F_p$-points.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] (-2,0) -- (-0.12,0); \draw[thick] (0.12,0) -- (2,0);
+  \fill (0,0.16) circle (1.8pt) node[above] {$0_1$}; \fill (0,-0.16) circle (1.8pt) node[below] {$0_2$};
+  \node[right] at (2.3,0) {\small line with two origins};
+\end{tikzpicture}
+\end{center}
+\end{wrong}
+
+\section{Geometric properties}
+
+A property of a $k$-scheme $X$ holds \emph{geometrically} if it holds for $X_{\kbar}=X\times_k\kbar$. (It then holds for $X_K$ for every field $K\supseteq k$, for ``reduced'', ``irreducible'', ``connected'' and ``integral'': \GWa{Cor.~5.54}, \Hart{Ex.~II.3.15}.) In these notes a \textbf{variety} over $k$ is a separated scheme of finite type over $k$ that is geometrically integral, as in \EGM{(0.4)}.
+
+\begin{example}\label{geomex}
+\begin{enumerate}
+\item $\Spec\C$ over $\R$ is connected, and $\Spec(\C\otimes_\R\C)=\Spec\C\sqcup\Spec\C$ is not.
+\item $x^2+y^2=0$ in $\A^2_\R$ is integral. Over $\C$ it becomes the two lines $x=\pm iy$. Notice that its only real point is the point where the two lines meet.
+\item Let $k=\F_p(t)$. The curve $x^p-ty^p=0$ in $\A^2_k$ is integral. Over $\kbar$ the equation is $(x-t^{1/p}y)^p=0$, a $p$-fold line, so the curve is not geometrically reduced.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}\label{geomconn}
+Let $X$ be a connected scheme of finite type over $k$ with $X(k)\neq\varnothing$. Then $X$ is geometrically connected.
+\end{proposition}
+\begin{proof}
+First let $K/k$ be a finite extension. The projection $q\colon X_K\to X$ is finite and flat, hence closed and open. Suppose $X_K=U\sqcup V$ with $U,V$ open and non-empty. Then $q(U)$ and $q(V)$ are non-empty, open and closed, so both equal $X$. Let $x\in X(k)$. The fibre $q\inv(x)=\Spec(k\otimes_kK)=\Spec K$ is one point, and it lies in both $U$ and $V$. This is a contradiction.
+
+Now consider $\kbar$. If $X_{\kbar}$ is disconnected, there is an idempotent $e\neq0,1$ in $\Gamma(X_{\kbar},\OO)=\Gamma(X,\OO)\otimes_k\kbar$. (Global sections commute with field extension: compute them as a kernel using a finite affine cover, and use that $\kbar$ is flat over $k$.) The element $e$ involves finitely many elements of $\kbar$, so it lies in $\Gamma(X_K,\OO)$ for a finite extension $K$, and $X_K$ is disconnected. We have just excluded this.
+\end{proof}
+
+\begin{hyp}
+The rational point is what forces $U$ and $V$ to meet. $\Spec\C$ over $\R$ has no $\R$-point, and there the statement fails.
+\end{hyp}
+
+\section{Group schemes}
+
+\begin{definition}
+A \emph{group scheme} over $S$ is an $S$-scheme $G$ together with a group structure on each set $G(T)$ such that all maps $G(T)\to G(T')$ are homomorphisms. By \cref{yoneda} this is the same as giving morphisms $m\colon G\times_SG\to G$, $i\colon G\to G$ and $e\colon S\to G$ satisfying the group axioms as identities between morphisms. A \emph{homomorphism} is a morphism $f\colon G\to H$ such that $G(T)\to H(T)$ is a homomorphism for all $T$. Its \emph{kernel} is the group scheme with
+\[
+(\Ker f)(T)=\Ker\bigl(G(T)\to H(T)\bigr),\qquad \Ker f = G\times_{H,e}S .
+\]
+\end{definition}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+group & $G(\Spec B)$ & coordinate ring & $m^*$\\
+\midrule
+$\Ga$ & $(B,+)$ & $k[t]$ & $t\mapsto t\otimes1+1\otimes t$\\
+$\Gm$ & $B^\times$ & $k[t,t\inv]$ & $t\mapsto t\otimes t$\\
+$\mu_n$ & $\{b: b^n=1\}$ & $k[t]/(t^n-1)$ & $t\mapsto t\otimes t$\\
+$\alpha_p$ ($\operatorname{char}k=p$) & $\{b:b^p=0\}$ & $k[t]/(t^p)$ & $t\mapsto t\otimes1+1\otimes t$\\
+$\underline{\Gamma}$, $\Gamma$ finite & loc.\ constant $\Spec B\to\Gamma$ & $\prod_{\Gamma}k$ & dual to the group law\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}[Kernels that points do not see]\label{alphap}
+Let $\operatorname{char}k=p$. The Frobenius $F\colon\Ga\to\Ga$, $x\mapsto x^p$, is a homomorphism because $(x+y)^p=x^p+y^p$. It is a bijection on $\kbar$-points. Its kernel is $\alpha_p=\Spec k[t]/(t^p)$, which has one point but is not trivial, since $\alpha_p(k[\eps])=\{c\eps\}$ is a one-dimensional $k$-vector space. In the same way $x\mapsto x^p$ on $\Gm$ has kernel $\mu_p=\Spec k[t]/(t-1)^p$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \draw[thick] (-2,0)--(2,0); \fill (0,0) circle (2pt) node[below=2pt] {$0$};
+ \draw[blue!70!black,thick,-{Stealth}] (0,0.0)--(0.55,0);
+ \draw[blue!70!black,thick,-{Stealth}] (0,0.0)--(-0.55,0);
+ \draw[blue!70!black] (0,0) circle (0.6);
+ \node[blue!70!black,right] at (0.7,0.55) {\small $\alpha_p$: one point with infinitesimal thickness};
+\end{tikzpicture}
+\end{center}
+So over a field of characteristic $p$, ``injective on points'' does not mean ``trivial kernel''. The same happens for abelian varieties: on a supersingular elliptic curve, $E[p]$ has order $p^2$ as a group scheme and only one $\kbar$-point.
+\end{example}
+
+\begin{proposition}\label{gpsep}
+A group scheme $G$ locally of finite type over a field $k$ is separated.
+\end{proposition}
+\begin{proof}
+The point $e\in G(k)$ is a closed point (its residue field is $k$, and in a scheme locally of finite type over $k$ a point whose residue field is finite over $k$ is closed), so $e\colon\Spec k\to G$ is a closed immersion. The square
+\[
+\begin{tikzcd}
+G\arrow[r]\arrow[d,"\Delta"'] & \Spec k\arrow[d,"e"]\\
+G\times G\arrow[r,"{(x,y)\mapsto xy\inv}"] & G
+\end{tikzcd}
+\]
+is cartesian, because for $x,y\in G(T)$ we have $xy\inv=e$ if and only if $x=y$. So $\Delta$ is a base change of $e$, hence a closed immersion.
+\end{proof}
+
+\begin{proposition}\label{gpconn}
+A connected group scheme $G$ of finite type over $k$ is geometrically connected. If $G$ is also smooth over $k$, then it is a variety.
+\end{proposition}
+\begin{proof}
+The first claim is \cref{geomconn}, since $e\in G(k)$. If $G$ is smooth, then $G_{\kbar}$ is regular, so all its local rings are domains. Hence each point lies on exactly one irreducible component, so the irreducible components are disjoint. There are finitely many, so each one is open and closed. As $G_{\kbar}$ is connected there is only one. So $G_{\kbar}$ is irreducible and reduced, and $G$ is separated by \cref{gpsep}.
+\end{proof}
+
+\begin{wrong}
+For a scheme that is not a group, ``smooth and connected'' over a non-closed field gives integral, but not geometrically integral: again $\Spec\C$ over $\R$. A group scheme always has the rational point $e$, and this is why the geometry of groups is better behaved than that of torsors.
+\end{wrong}
+
+\subsection*{The homogeneity principle}
+
+Let $k=\kbar$ and let $G$ be a group scheme of finite type over $k$. For $x\in G(k)$ the \emph{translation} $t_x\colon G\to G$, $t_x(y)=yx$, is an automorphism of the scheme $G$, with inverse $t_{x\inv}$. For any two closed points $y,z$ there is a translation with $t_x(y)=z$, namely $x=y\inv z$.
+
+\begin{proposition}[Homogeneity principle]\label{homog}
+Let $U\subset G$ be a non-empty open subset with $t_x(U)=U$ for all $x\in G(k)$. Then $U=G$.
+\end{proposition}
+\begin{proof}
+$U$ contains a closed point $y$. Every closed point of $G$ is $t_x(y)$ for some $x$, so $U$ contains all closed points. The complement of $U$ is closed and contains no closed point, so it is empty.
+\end{proof}
+
+This small statement is used constantly. The set where $G$ is smooth, where a homomorphism is flat, or where it is étale is open and translation-invariant. So as soon as the property holds \emph{somewhere}, it holds \emph{everywhere}.
+
+\begin{remark}[Characteristic $0$]\label{cartier}
+\textbf{Theorem (Cartier).} \emph{A group scheme locally of finite type over a field of characteristic $0$ is smooth, in particular reduced.} Proof idea: a tangent vector at $e$ extends to an invariant derivation of $\OO_G$. In characteristic $0$ one can form its ``divided powers'' $D^n/n!$, and these show that the elements $x_1^{n_1}\cdots x_g^{n_g}$ built from a basis $x_1,\dots,x_g$ of $\m_e/\m_e^2$ are linearly independent in $\bigoplus_n\m_e^n/\m_e^{n+1}$, so that $\OO_{G,e}$ is regular. For the full proof see \Mum{p.~101} or \EGM{Thm.~3.20}. The number $n!$ is where the characteristic enters, and $\alpha_p$ and $\mu_p$ show that the theorem fails in characteristic $p$.
+\end{remark}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}[Tangent vectors as points]\label{ex:tangent}\solref{ex:tangent} \src{Hartshorne, Ex.~II.2.8}
+Let $X$ be a $k$-scheme. Show that a $k$-morphism $\Spec k[\eps]/(\eps^2)\to X$ is the same as a point $x\in X$ with $k(x)=k$ together with an element of $T_xX=\Hom_k(\m_x/\m_x^2,k)$.
+\end{exercise}
+
+\begin{exercise}\label{ex:agree}\solref{ex:agree} \src{Hartshorne, Ex.~II.4.2}
+Let $X$ be reduced, $Y$ separated over $S$, and $f,g\colon X\to Y$ two $S$-morphisms that agree on a dense open subset. Prove that $f=g$, and give examples where this fails if (i) $X$ is not reduced, (ii) $Y$ is not separated. In (i), find an example in which $f$ and $g$ agree on a dense open \emph{subscheme}.
+\end{exercise}
+
+\begin{exercise}\label{ex:homs}\solref{ex:homs}
+Let $k$ be a field.
+\begin{enumerate}
+\item Show that $\Hom(\Gm,\Ga)=0$ and $\Hom(\Ga,\Gm)=1$ as group schemes over $k$.
+\item Show that over the ring $k[\eps]$ there is a non-trivial homomorphism $\Ga\to\Gm$. Which step of your proof in (a) used that $k$ is reduced?
+\item Show that $\End(\Ga)=k$ if $\operatorname{char}k=0$. What is it if $\operatorname{char}k=p$?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}\label{ex:conprod}\solref{ex:conprod}
+Let $X$ be a connected scheme of finite type over $k$ with a rational point, and let $Y$ be a connected $k$-scheme. Show that $X\times_kY$ is connected. Give a counterexample without the rational point.
+\end{exercise}
+
+\begin{exercise}\label{ex:threegroups}\solref{ex:threegroups}
+Let $k$ be algebraically closed of characteristic $p$. Show that $\alpha_p$, $\mu_p$ and $\underline{\Z/p}$ are pairwise non-isomorphic group schemes. Which two are isomorphic as schemes?
+\end{exercise}
+
+\begin{exercise}\label{ex:mono}\solref{ex:mono}
+Let $f\colon G\to H$ be a homomorphism of group schemes over $k$. Show that $\Ker f$ is trivial if and only if $f$ is a monomorphism, i.e.\ $G(T)\to H(T)$ is injective for all $T$. Give a homomorphism that is bijective on $\kbar$-points but not a monomorphism.
+\end{exercise}

@@ -1,0 +1,172 @@
+\chapter{The Picard functor and the dual abelian variety}\label{ch:picard}
+
+On an elliptic curve the line bundles of degree $0$ are parametrised by the curve itself. In general the line bundles on $X$ are parametrised by the points of a group scheme $\Pic_{X/k}$, and for an abelian variety $X$ the connected component of $0$ is again an abelian variety, the dual $X^\vee$. This chapter explains what ``parametrised'' means and proves the main theorem over $\kbar$ on the level of points.
+
+\section{Families of line bundles}
+
+Let $X$ be a complete variety over $k$ with a rational point $x_0$. A \emph{family} of line bundles on $X$ parametrised by $T$ is a line bundle $L$ on $X\times T$. The families $L$ and $L\otimes p_T^*N$, with $N$ a line bundle on $T$, have isomorphic members for all $t$, so they should be identified.
+
+\begin{definition}
+$\Pic_{X/k}(T)=\Pic(X\times T)/p_T^*\Pic(T)$, for locally noetherian $k$-schemes $T$.
+\end{definition}
+
+A \emph{rigidification} of $L$ on $X\times T$ is an isomorphism $r\colon\OO_T\iso L|_{\{x_0\}\times T}$.
+
+\begin{proposition}\label{rigidified}
+\begin{enumerate}
+\item $\Pic_{X/k}(T)$ is the set of isomorphism classes of rigidified line bundles $(L,r)$ on $X\times T$.
+\item A rigidified line bundle has no automorphisms except the identity.
+\item $\Pic_{X/k}$ is a sheaf for faithfully flat quasi-compact covers.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Each class contains the bundle $L\otimes p_T^*(L|_{x_0\times T})\inv$, which has a canonical rigidification. If $(L,r)$, $(L',r')$ satisfy $L'\cong L\otimes p_T^*N$, then $N$ is trivial by restriction to $x_0\times T$, so $L\cong L'$, and one can change this isomorphism by a unit of $T$ such that it is compatible with $r,r'$. (b) An automorphism of $L$ is a unit in $\Gamma(X\times T,\OO)=\Gamma(T,\OO)$ (\cref{flatbc}), and compatibility with $r$ means that it is $1$. (c) Let $T'\to T$ be a cover and $(L',r')$ on $X\times T'$ with isomorphic pull-backs to $T''=T'\times_TT'$. By (b) this isomorphism is unique if compatible with $r'$, and by uniqueness it satisfies the cocycle condition on $T'\times_TT'\times_TT'$. So $L'$ descends by \cref{sheafdescent}.
+\end{proof}
+
+\begin{wrong}
+Without a rational point (c) fails. For the conic $C\colon x^2+y^2+z^2=0$ over $\R$, $C_{\C}\cong\P^1$ has the bundle $\OO(1)$. It is isomorphic to its conjugate, so it defines an element of the sheaf over $\R$. But it does not come from a line bundle on $C$, since a divisor of degree $1$ on $C$ would by Riemann--Roch give a real point. The isomorphism between $\OO(1)$ and its conjugate violates the cocycle condition by a sign, a class in the Brauer group of $\R$. In general $\Pic_{X/k}$ is \emph{defined} as the fppf-sheafification of $T\mapsto\Pic(X\times T)$ \EGM{Def.~6.1}, see \cref{ch:etale}.
+\end{wrong}
+
+\begin{theorem}[Grothendieck, Murre]\label{representable}
+Let $X$ be a complete variety over $k$ with a rational point. Then $\Pic_{X/k}$ is represented by a group scheme, locally of finite type over $k$. In particular there is a \emph{Poincaré bundle} $\cP$ on $X\times\Pic_{X/k}$, rigidified along $x_0$, such that every rigidified $L$ on $X\times T$ is $(\id\times u)^*\cP$ for a unique $u\colon T\to\Pic_{X/k}$.
+\end{theorem}
+\noindent We use this as a black box: \EGM{§6.1}, \GWb{§27.21--27.24}. Idea for projective $X$: a sufficiently positive line bundle has the form $\OO_X(D)$ with $D$ effective. Effective divisors are parametrised by an open part of the Hilbert scheme, and the Picard scheme is the quotient by linear equivalence, whose classes are projective spaces.
+
+\begin{example}
+$\Pic_{\P^n/k}=\underline\Z$, by \cref{ex:picprod}. For a smooth complete curve $C$ of genus $g$ with a rational point, $\Pic_{C/k}=\bigsqcup_{d\in\Z}\Pic^d_{C/k}$, and $\Pic^0_{C/k}$ is an abelian variety of dimension $g$, the Jacobian.
+\end{example}
+
+\section{The tangent space}
+
+\begin{theorem}\label{tangentpic}
+$T_0\Pic_{X/k}\cong H^1(X,\OO_X)$. So $\dim\Pic_{X/k}\le\dim_kH^1(X,\OO_X)$, with equality if and only if $\Pic_{X/k}$ is smooth.
+\end{theorem}
+\begin{proof}
+By \eqref{tangent}, $T_0\Pic_{X/k}=\Ker\bigl(\Pic_{X/k}(k[\eps])\to\Pic_{X/k}(k)\bigr)$. As $\Pic(\Spec k[\eps])=0$, this is $\Ker(\Pic(X[\eps])\to\Pic(X))=H^1(X,\OO_X)$ by \cref{h1pic}. For the last statement: a group scheme of finite type over $\kbar$ is smooth if and only if $\dim T_0=\dim$, by homogeneity.
+\end{proof}
+
+By Cartier's theorem $\Pic_{X/k}$ is smooth in characteristic $0$. In characteristic $p$ there are smooth projective surfaces with non-reduced Picard scheme (Igusa, see \EGM{Rem.~6.7, Example~7.31}).
+
+\section{$\Pic^0$ of an abelian variety}
+
+Let now $X$ be an abelian variety over $k=\kbar$ of dimension $g$.
+
+\begin{definition}
+$\Pic^0(X)=\{L\in\Pic(X): t_x^*L\cong L\text{ for all }x\in X(k)\}$. Equivalently, $\varphi_L=0$, or $K(L)_\red=X$.
+\end{definition}
+
+\begin{proposition}\label{pic0facts}
+\begin{enumerate}
+\item $L\in\Pic^0(X)$ if and only if $m^*L\cong p_1^*L\otimes p_2^*L$.
+\item $\varphi_L(x)=t_x^*L\otimes L\inv$ lies in $\Pic^0(X)$ for every $L\in\Pic(X)$ and $x\in X(k)$.
+\item Let $T$ be a variety, $M$ a line bundle on $X\times T$, and $M_{t_0}\in\Pic^0(X)$ for one $t_0\in T(k)$. Then $M_t\in\Pic^0(X)$ for all $t\in T(k)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) \cref{seesawprinciple} for $\Lambda(L)$. (b) By the theorem of the square $t_y^*(t_x^*L\otimes L\inv)=t_{x+y}^*L\otimes t_y^*L\inv\cong t_x^*L\otimes L\inv$. (c) Replacing $M$ by $M\otimes p_X^*M_{t_0}\inv$ we may assume that $M_{t_0}$ is trivial, and after a twist by a bundle from $T$ that $M|_{\{0\}\times T}$ is trivial. On $X\times X\times T$ consider
+\[
+\Theta=(m\times\id_T)^*M\otimes p_{13}^*M\inv\otimes p_{23}^*M\inv .
+\]
+It is trivial on $\{0\}\times X\times T$, on $X\times\{0\}\times T$ and on $X\times X\times\{t_0\}$. By the theorem of the cube it is trivial. Restricting to $X\times X\times\{t\}$ gives $m^*M_t\cong p_1^*M_t\otimes p_2^*M_t$.
+\end{proof}
+
+So $\Pic^0(X)$ is the group of $k$-points of the identity component $\Pic^0_{X/k}$: by (c) the component is contained in $\Pic^0(X)$, and the converse follows from \cref{phiLsurj}.
+
+\begin{theorem}[Vanishing]\label{pic0vanish}
+Let $L\in\Pic^0(X)$ be non-trivial. Then $H^i(X,L)=0$ for all $i\geq0$.
+\end{theorem}
+\begin{proof}
+\emph{$i=0$.} Pulling back \cref{pic0facts}(a) along $(1,-1)$ gives $[-1]^*L\cong L\inv$. If $H^0(L)\ne0$, then $H^0(L\inv)=H^0([-1]^*L)\neq0$, so $L$ is trivial by \cref{triviallb}.
+
+\emph{$i>0$.} Let $i$ be minimal with $H^i(X,L)\ne0$; so $i\geq1$. The identity of $X$ is $X\xto{(\id,0)}X\times X\xto mX$. So the identity of $H^i(X,L)$ factors through $H^i(X\times X,m^*L)$. By (a) and Künneth
+\[
+H^i(X\times X,p_1^*L\otimes p_2^*L)=\bigoplus_{a+b=i}H^a(X,L)\otimes H^b(X,L).
+\]
+In each summand $a<i$ or $b<i$, since $i\geq1$. So by minimality all summands are $0$. Hence $H^i(X,L)=0$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{phiLsurj}
+Let $L$ be an ample line bundle on $X$. Then $\varphi_L\colon X(k)\to\Pic^0(X)$ is surjective. So $\Pic^0(X)\cong X(k)/K(L)(k)$.
+\end{theorem}
+\begin{idea}
+Suppose that $M\in\Pic^0(X)$ is not in the image. Then a certain line bundle on $X\times X$ has no cohomology on the fibres in one direction. So it has no cohomology at all, and in the other direction this contradicts $H^0(X,\OO_X)=k$.
+\end{idea}
+\begin{proof}
+Suppose $M\in\Pic^0(X)$ and $M\not\cong t_x^*L\otimes L\inv$ for all $x$. On $X\times X$ let
+\[
+K=m^*L\otimes p_1^*L\inv\otimes p_2^*(L\inv\otimes M\inv).
+\]
+\emph{First projection.} $K|_{\{x\}\times X}=t_x^*L\otimes L\inv\otimes M\inv$ is in $\Pic^0(X)$, and it is not trivial by assumption. By \cref{pic0vanish} its cohomology vanishes for all $x$. By \cref{basechange}(c), $R^ip_{1*}K=0$ for all $i$, so $H^i(X\times X,K)=0$ for all $i$ by the Leray spectral sequence.
+
+\emph{Second projection.} $K|_{X\times\{y\}}=t_y^*L\otimes L\inv$ is in $\Pic^0(X)$ and is non-trivial for $y\notin K(L)$. So $R^ip_{2*}K$ is supported on $K(L)$, which is \emph{finite} as $L$ is ample. A coherent sheaf with finite support has only $H^0$. So the Leray spectral sequence for $p_2$ degenerates, and
+\[
+0=H^i(X\times X,K)=H^0(X,R^ip_{2*}K)
+\]
+for all $i$. Hence $R^ip_{2*}K=0$ for all $i$. By \cref{ex:vanish} all cohomology groups $H^i(X,K|_{X\times\{y\}})$ vanish, for \emph{all} $y$. But for $y=0$ we have $K|_{X\times\{0\}}\cong\OO_X$ and $H^0(X,\OO_X)=k\neq0$. Contradiction.
+\end{proof}
+
+\begin{hyp}
+Ampleness of $L$ is used only through finiteness of $K(L)$. This proof (\Mum{§8, Thm.~1, p.~77}) combines nearly everything in these notes: square, seesaw, Künneth, and base change in both directions.
+\end{hyp}
+
+\section{The dual abelian variety}
+
+\begin{theorem}\label{picsmooth}
+Let $X$ be an abelian variety of dimension $g$ over a field $k$. Then $\Pic^0_{X/k}$ is smooth of dimension $g$, hence an abelian variety. It is called the \emph{dual} of $X$ and denoted by $X^\vee$. In particular $\dim_kH^1(X,\OO_X)=g$. For $L$ ample, $\varphi_L\colon X\to X^\vee$ is an isogeny with kernel $K(L)$.
+\end{theorem}
+\begin{proof}[Idea and references]
+By \cref{phiLsurj} and finiteness of $K(L)$, $\dim\Pic^0_{X/k}=g$. By \cref{tangentpic} this gives $\dim H^1(X,\OO_X)\ge g$. For the converse inequality consider $H^\bullet=\bigoplus_iH^i(X,\OO_X)$. By Künneth, $m^*\colon H^\bullet\to H^\bullet\otimes H^\bullet$ makes it a graded bialgebra with $H^i=0$ for $i>g$. The structure theorem of Borel says that $H^\bullet$ is, as an algebra, a tensor product of algebras with one generator. If $x_1,\dots,x_r$ is a basis of $H^1$, then the product $x_1\cdots x_r\ne0$ lies in $H^r$, so $r\le g$ \EGM{Thm.~6.12, Cor.~6.13}. So $\dim T_0=g=\dim\Pic^0$, and $\Pic^0$ is smooth. It is proper, being the image of $X$. See \EGM{Thm.~6.18}, \Mum{§13}.
+\end{proof}
+
+\begin{corollary}
+$H^\bullet(X,\OO_X)\cong\bigwedge^\bullet H^1(X,\OO_X)$. So $\dim H^i(X,\OO_X)=\binom gi$ and $\chi(\OO_X)=0$ for $g>0$.
+\end{corollary}
+
+\begin{construction}
+In \Mum{§13} the dual is \emph{constructed} without \cref{representable}: $X^\vee:=X/K(L)$ for an ample $L$, with $K(L)$ as a group scheme. The Poincaré bundle is obtained by descending $\Lambda(L)=m^*L\otimes p_1^*L\inv\otimes p_2^*L\inv$ along $X\times X\to X\times X/K(L)$. In characteristic $0$ (\Mum{§8}) this is a quotient by a finite group and is covered by \cref{quotient,Gsheaves}.
+\end{construction}
+
+\begin{center}
+\begin{tikzcd}[column sep=large]
+X\arrow[r,"\varphi_L"]\arrow[d,two heads] & \Pic^0_{X/k}=X^\vee\\
+X/K(L)\arrow[ur,"\sim"'] &
+\end{tikzcd}
+\end{center}
+
+\section{Riemann--Roch and vanishing for abelian varieties}
+
+\begin{theorem}\label{rrav}
+Let $L$ be a line bundle on an abelian variety $X$ of dimension $g$.
+\begin{enumerate}
+\item $\chi(L)=\dfrac{(L^g)}{g!}$, and $\chi(L)^2=\deg\varphi_L$ if $K(L)$ is finite, $\chi(L)=0$ otherwise.
+\item If $K(L)$ is finite, there is exactly one $i=i(L)$ with $H^i(X,L)\ne0$. If $L$ is ample, then $i(L)=0$, so $\dim H^0(X,L)=\chi(L)>0$.
+\end{enumerate}
+\end{theorem}
+\noindent References: \Mum{§16, p.~150}, \GWb{Thm.~27.253}. Sketch for the first formula: $\chi(L^n)$ is a polynomial $P(n)$ of degree $\le g$. If $L$ is symmetric, then $[n]^*L\cong L^{n^2}$, and since $\chi(f^*L)=\deg f\cdot\chi(L)$ for an isogeny $f$, we get $P(n^2)=n^{2g}P(1)$ for all $n$. So $P(t)=P(1)t^g$ has no lower terms, and $\chi(L)=P(1)=(L^g)/g!$.
+
+\begin{example}
+For $L=\OO(d\cdot0)$ on an elliptic curve, $d>0$: $\chi(L)=d$, $K(L)=E[d]$ of order $d^2=\chi(L)^2$, and $\varphi_L=-d$ if we identify $E$ with $E^\vee$ by $P\mapsto\OO(P-0)$.
+\end{example}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}\label{ex:Edual}\solref{ex:Edual}
+Let $E$ be an elliptic curve over $k=\kbar$. Show directly that $\Pic^0(E)$ is the group of line bundles of degree $0$, and that $\varphi_{\OO(0)}(P)=\OO(0-P)$. Which bundle on $E\times E$ is the Poincaré bundle?
+\end{exercise}
+
+\begin{exercise}\label{ex:dualmor}\solref{ex:dualmor}
+Let $f\colon X\to Y$ be a homomorphism of abelian varieties over $\kbar$. Show that $f^*$ maps $\Pic^0(Y)$ to $\Pic^0(X)$, that $(f+g)^*=f^*+g^*$ on $\Pic^0(Y)$, and $\varphi_{f^*L}=f^\vee\circ\varphi_L\circ f$, where $f^\vee=f^*$ on $\Pic^0$.
+\end{exercise}
+
+\begin{exercise}[Torsion bundles are in $\Pic^0$]\label{ex:nstorsion}\solref{ex:nstorsion}
+Show that if $L^n\in\Pic^0(X)$ for some $n\ne0$, then $L\in\Pic^0(X)$. So $\NS(X)=\Pic(X)/\Pic^0(X)$ is torsion-free.
+\end{exercise}
+
+\begin{exercise}\label{ex:principal}\solref{ex:principal}
+Let $E$ be an elliptic curve, and $L=\OO(\{0\}\times E+E\times\{0\})$ on $E\times E$. Show that $K(L)=0$, so $\varphi_L$ is an isomorphism, and check \cref{rrav} for $L$ and for $\cP$.
+\end{exercise}
+
+\begin{exercise}\label{ex:chimult}\solref{ex:chimult}
+Let $f\colon X\to Y$ be a finite étale quotient map by a finite group acting freely, $X,Y$ projective of dimension $g$. Show that $\chi(\OO_X)=\deg f\cdot\chi(\OO_Y)$ if $X$ and $Y$ are curves. Conclude that a smooth complete curve with a free action of $\Z/n$ for infinitely many $n$ has genus $1$.
+\end{exercise}

@@ -1,0 +1,258 @@
+\chapter{Types of morphisms}\label{ch:morphisms}
+
+A type of morphism is a statement about a \emph{family}: $f\colon X\to S$ is the family of its fibres $X_s=X\times_S\Spec k(s)$, and an adjective such as ``finite'', ``proper'', ``flat'' or ``smooth'' says how the fibres look and how they fit together. This chapter gives the dictionary. For each type we record what it means, how to prove statements about it, and an example that separates it from its neighbours. All schemes are locally noetherian, unless we say otherwise.
+
+\section{The map of implications}
+
+\begin{center}
+\begin{tikzpicture}[x=2.75cm,y=1.35cm,every node/.style={font=\small},
+ b/.style={draw,rounded corners=2pt,inner sep=4pt,fill=blue!4},f/.style={draw,rounded corners=2pt,inner sep=4pt,fill=teal!8},
+ a/.style={-{Implies},double equal sign distance,semithick}]
+ \node[b] (ci) at (0,2) {closed immersion}; \node[b] (fin) at (1.5,2) {finite}; \node[b] (prop) at (3,2) {proper};
+ \node[b] (qf) at (1.5,1) {quasi-finite}; \node[b] (sep) at (4,2) {separated}; \node[b] (aff) at (3,3) {affine};
+ \node[b] (oi) at (0,0) {open immersion}; \node[b] (imm) at (0,1) {immersion};
+ \node[b] (ft) at (3,1) {finite type};
+ \node[f] (et) at (1.5,-1) {étale}; \node[f] (sm) at (3,-1) {smooth}; \node[f] (fl) at (4,-1) {flat}; \node[f] (un) at (1.5,0) {unramified};
+ \draw[a] (ci)--(fin); \draw[a] (fin)--(prop); \draw[a] (prop)--(sep); \draw[a] (fin)--(aff); \draw[a] (aff)--(sep);
+ \draw[a] (fin)--(qf); \draw[a] (ci)--(imm); \draw[a] (oi)--(imm); \draw[a] (imm)--(qf); \draw[a] (qf)--(ft); \draw[a] (prop)--(ft);
+ \draw[a] (oi)--(et); \draw[a] (et)--(sm); \draw[a] (sm)--(fl); \draw[a] (et)--(un);
+\end{tikzpicture}
+\end{center}
+
+\noindent (``Quasi-finite'' includes ``of finite type'' for us, as in \GWa{Def.~12.14}. In \Hart{Ex.~II.3.5} it only means finite fibres.) The blue types describe finiteness and compactness of the fibres. The green types describe how fibres \emph{vary} and whether they are smooth. The most useful converses are:
+\begin{align}
+\text{finite}&=\text{proper}+\text{affine}=\text{proper}+\text{quasi-finite},\label{fin-eq}\\
+\text{closed immersion}&=\text{proper}+\text{monomorphism},\notag\\ \text{étale}&=\text{flat}+\text{unramified}=\text{smooth of relative dimension }0.\notag
+\end{align}
+The first line is proved below, the second in \cref{ex:propermono}, and for the third see \cref{sec:etale}.
+
+\section{How to work with types: three stabilities}\label{sec:stabilities}
+
+A property $\mathbf P$ of morphisms is
+\begin{itemize}
+\item \emph{stable under composition} if $f,g\in\mathbf P$ implies $g\circ f\in\mathbf P$;
+\item \emph{stable under base change} if $f\colon X\to S$ in $\mathbf P$ implies $X\times_SS'\to S'$ in $\mathbf P$ for all $S'\to S$;
+\item \emph{local on the target} if $f$ is in $\mathbf P$ as soon as $f\inv(S_i)\to S_i$ is in $\mathbf P$ for an open cover $S=\bigcup S_i$.
+\end{itemize}
+Every type in the picture above has all three stabilities. Two formal consequences are used very often.
+
+\begin{proposition}\label{cancellation}
+Let $\mathbf P$ be stable under composition and base change.
+\begin{enumerate}
+\item If $f\colon X\to Y$ and $f'\colon X'\to Y'$ are $S$-morphisms in $\mathbf P$, then $f\times f'\colon X\times_SX'\to Y\times_SY'$ is in $\mathbf P$.
+\item \emph{(Cancellation.)} Let $X\xto fY\xto gZ$ be such that $g\circ f$ is in $\mathbf P$ and the diagonal $\Delta_g\colon Y\to Y\times_ZY$ is in $\mathbf P$. Then $f$ is in $\mathbf P$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) $f\times f'=(f\times\id)\circ(\id\times f')$, and each factor is a base change of $f$ or $f'$.
+
+(b) Factor $f$ through its graph: $X\xto{(\id,f)}X\times_ZY\xto{p_2}Y$. The first map is the base change of $\Delta_g$ along $f\times\id\colon X\times_ZY\to Y\times_ZY$. The second is the base change of $g\circ f$ along $g$. So $f$ is a composition of two morphisms in $\mathbf P$.
+\end{proof}
+
+\begin{example}\label{cancelex}
+If $g$ is separated, then $\Delta_g$ is a closed immersion, so it is proper, finite, affine and quasi-finite. Hence: \emph{if $g\circ f$ is proper (finite, affine, a closed immersion, quasi-finite) and $g$ is separated, then $f$ is proper (finite, affine, \dots).} Two typical uses: every section of a separated morphism is a closed immersion, and every morphism from a proper $k$-scheme to a separated $k$-scheme is proper. The second one is \cref{properfacts}(b).
+
+For $\mathbf P=$ ``flat'' cancellation \emph{fails} in this form, because $\Delta_g$ is almost never flat. For example $\{0\}\hookrightarrow\A^1\to\Spec k$ has flat composition, but the first map is not flat.
+\end{example}
+
+\section{Immersions and subschemes}
+
+\begin{definition}
+$i\colon Y\to X$ is an \emph{open immersion} if it is an isomorphism onto an open subscheme. It is a \emph{closed immersion} if it is a homeomorphism onto a closed subset and $\OO_X\to i_*\OO_Y$ is surjective. Over an affine open $\Spec A\subset X$ a closed immersion is $\Spec A/I\to\Spec A$. An \emph{immersion} is a closed immersion into an open subscheme.
+\end{definition}
+
+A closed subscheme is a closed set \emph{with equations}. The ideals $(x)$ and $(x^2)$ in $k[x,y]$ have the same zero set, and define a line and a doubled line.
+
+\begin{itemize}
+\item \emph{Reduced structure.} Each closed subset $Z\subset X$ carries exactly one reduced closed subscheme structure $Z_\red$. A morphism $T\to X$ from a \emph{reduced} $T$ with image in $Z$ factors through $Z_\red$ \Hart{Ex.~II.3.11}. For non-reduced $T$ this is false.
+\item \emph{Scheme-theoretic image.} For $f\colon X\to S$ quasi-compact the ideal $\Ker(\OO_S\to f_*\OO_X)$ is quasi-coherent and defines the smallest closed subscheme through which $f$ factors. Its underlying set is $\overline{f(X)}$. If $X$ is reduced it is reduced.
+\item \emph{Intersections.} $Y\cap Z:=Y\times_XZ$, with ideal $I_Y+I_Z$. The intersection of the parabola $y=x^2$ and the line $y=0$ is $\Spec k[x]/(x^2)$. The scheme structure remembers the tangency.
+\end{itemize}
+
+\begin{course}
+For group schemes the difference between a closed subscheme and its reduction is essential. $X[p]$, $K(L)$ and $\Ker f$ are defined as schemes (by equations or by a functor) and are often not reduced in characteristic $p$. The arguments with $K(L)^0_\red$ in \EGM{(2.19)--(2.22)} pass to the reduction exactly in order to get an abelian \emph{variety}.
+\end{course}
+
+\section{Finiteness conditions}
+
+\begin{definition}
+Let $f\colon X\to S$ be a morphism.
+\begin{itemize}
+\item $f$ is \emph{quasi-compact} if preimages of affine opens are quasi-compact.
+\item $f$ is \emph{locally of finite type} if $X$ and $S$ have affine covers for which $f$ is given by rings $A\to A[t_1,\dots,t_n]/I$. It is \emph{of finite type} if it is also quasi-compact.
+\item $f$ is \emph{affine} if $f\inv(\text{affine open})$ is affine. Then $f$ is $\Spec_S(f_*\OO_X)\to S$, and quasi-coherent sheaves on $X$ are the same as quasi-coherent $f_*\OO_X$-modules on $S$.
+\item $f$ is \emph{finite} if it is affine and $f_*\OO_X$ is a coherent $\OO_S$-module: $\Spec B\to\Spec A$ with $B$ a finite $A$-\emph{module}.
+\item $f$ is \emph{quasi-finite} if it is of finite type and all fibres are finite sets.
+\end{itemize}
+\end{definition}
+
+Finite type means ``finitely many coordinates'': $B$ is finitely generated as an $A$-\emph{algebra}. Finite means finitely generated as a \emph{module}, i.e.\ the coordinates satisfy \emph{monic} equations. That the equations are monic means that no solution escapes to infinity.
+
+\begin{example}[Finite or only quasi-finite]\label{qfex}
+Project each of the following curves to the $s$-line, $S=\Spec k[s]$.
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+ \begin{scope}
+  \draw[thick,blue!70!black,domain=-1.25:1.25,samples=50] plot ({\x*\x-0.7},{\x});
+  \draw (-1.2,-1.9)--(1.2,-1.9); \node at (0,-2.35) {\small $x^2=s$};
+  \node at (0,-2.85) {\small finite};
+ \end{scope}
+ \begin{scope}[xshift=4.4cm]
+  \draw[thick,blue!70!black,domain=0.42:1.5,samples=40] plot ({\x},{0.6/\x}); \draw[thick,blue!70!black,domain=-1.5:-0.42,samples=40] plot ({\x},{0.6/\x});
+  \draw (-1.5,-1.9)--(1.5,-1.9); \draw[fill=white] (0,-1.9) circle (2.2pt); \node at (0,-2.35) {\small $sx=1$};
+  \node at (0,-2.85) {\small quasi-finite, not finite};
+ \end{scope}
+ \begin{scope}[xshift=9.2cm]
+  \draw[thick,blue!70!black] (0,-1.4)--(0,1.4); \draw[thick,blue!70!black] (-1.4,0)--(1.4,0);
+  \draw (-1.4,-1.9)--(1.4,-1.9); \fill (0,-1.9) circle (1.6pt); \node at (0,-2.35) {\small $sx=0$};
+  \node at (0,-2.85) {\small affine, not quasi-finite};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+The equation $x^2=s$ is monic in $x$. In $sx=1$ the leading coefficient $s$ vanishes at $s=0$, and there the root escapes to infinity. In $sx=0$ the whole equation vanishes at $s=0$, and the fibre there is a line.
+\end{example}
+
+\begin{proposition}\label{finitefacts}
+A finite morphism is closed, has finite fibres, and stays finite after every base change. In particular it is proper.
+\end{proposition}
+\begin{proof}
+If $B$ is a finite $A$-module, then $B\otimes_AA'$ is a finite $A'$-module: this is base change. For $A'=k(s)$ the fibre is the spectrum of a finite-dimensional algebra, which is a finite set. For closedness replace $A\to B$ by $A/(I\cap A)\hookrightarrow B/I$ and use lying-over: $\Spec B\to\Spec A$ is surjective if $A\subset B$ is finite. Affine morphisms are separated, so $f$ is separated, of finite type and universally closed.
+\end{proof}
+
+\begin{theorem}\label{affineproper}
+A morphism that is affine and proper is finite.
+\end{theorem}
+\begin{proof}
+We may assume $S=\Spec A$, $X=\Spec B$ with $B$ a finitely generated $A$-algebra. It is enough to show that each $b\in B$ is integral over $A$. The element $b$ defines an $A$-morphism $X\to\A^1_A\subset\P^1_A$. Since $X$ is proper, its image $Z$ is closed in $\P^1_A$, and it does not meet the section at infinity.
+
+Near infinity use the coordinate $u=1/t$, so that infinity is $u=0$ in $\Spec A[u]$. The set $Z\cap\Spec A[u]$ is closed and is the image of $\Spec B_b$, so it is the zero set of $J=\Ker(A[u]\to B_b,\ u\mapsto1/b)$. As $Z$ does not meet $u=0$, the ideals $J$ and $(u)$ generate the unit ideal. So $1=u\,g(u)+h(u)$ with $h\in J$. Applying $u\mapsto 1/b$ gives
+\[
+1=\tfrac1b\,g(\tfrac1b)\quad\text{in }B_b .
+\]
+Multiply by a high power of $b$: for some $N$ and $n=1+\deg g$ we get $b^{N+n}=c_1b^{N+n-1}+\dots+c_{n}b^{N}$ in $B$ with $c_i\in A$. This is a monic equation for $b$.
+\end{proof}
+
+The proof is the picture ``no root escapes to infinity'' turned into algebra.
+
+\begin{theorem}[Zariski's Main Theorem, the form we need]\label{zmt}
+A proper morphism with finite fibres is finite.
+\end{theorem}
+\begin{proof}[Proof if $f$ is projective]
+Let $X\subset\P^n_S$ be closed, and $s\in S$. The fibre $X_s$ is a finite set of points of $\P^n_{k(s)}$. By prime avoidance there is a homogeneous polynomial $\bar F$ over $k(s)$ that vanishes at none of them. After multiplying by a constant, lift $\bar F$ to a homogeneous polynomial $F$ with coefficients in $\OO_S$ on an affine neighbourhood of $s$, and let $H=\{F=0\}\subset\P^n_S$. The set $X\cap H$ is closed, so its image in $S$ is closed, and it does not contain $s$. After shrinking $S$ around $s$ we have $X\cap H=\varnothing$. So $X$ is a closed subscheme of $\P^n_S\setminus H$, which is affine. Hence $X\to S$ is affine and proper, and we use \cref{affineproper}.
+\end{proof}
+\noindent For general proper $f$ see \GWa{Cor.~12.89}, \Vak{§28.5}. More generally, every separated quasi-finite morphism is an open immersion followed by a finite morphism \GWa{Cor.~12.85}. This explains the middle picture in \cref{qfex}: $\{sx=1\}\cong\A^1\setminus0\subset\A^1$.
+
+\begin{course}
+``Proper and quasi-finite implies finite'' turns the statement ``the morphism contracts no curve'' into ``the morphism is finite''. It is used for isogenies (\cref{isogeny}), for ampleness \EGM{Prop.~2.22}, and for $[n]_X$.
+\end{course}
+
+\section{Separated and proper}
+
+\begin{definition}
+$f\colon X\to S$ is \emph{separated} if $\Delta\colon X\to X\times_SX$ is a closed immersion.
+\end{definition}
+
+This is the Hausdorff condition: the diagonal of $T\times T$ is closed if and only if the topological space $T$ is Hausdorff. (The Zariski topology on $X\times X$ is not the product topology, and this is why the definition is not vacuous.) Affine morphisms are separated: $B\otimes_AB\to B$ is surjective. A useful consequence: if $X$ is separated over an affine base and $U,V\subset X$ are affine and open, then $U\cap V\cong(U\times V)\cap\Delta$ is closed in the affine scheme $U\times V$, so it is \emph{affine}. This is what makes Čech cohomology work (\cref{ch:coh}).
+
+Proper morphisms are the topic of \cref{ch:proper}. The valuative criterion (\cref{valuative}) compares the two notions: separated means that a punctured curve has at most one limit, and proper means exactly one.
+
+\begin{wrong}
+\emph{Properness cannot be seen on the fibres.} Let $X=(\A^1\setminus0)\sqcup\{0\}\to\A^1$. All fibres are single reduced points, so all fibres are proper, and the map is a bijection. But it is not proper, because $\A^1\setminus0$ is closed in $X$ and its image is not closed. The missing ingredient is how the fibres fit together. This $X\to\A^1$ is also not flat.
+\end{wrong}
+
+\section{Images}
+
+\begin{definition}
+A morphism $f\colon X\to S$ is \emph{dominant} if $f(X)$ is dense in $S$. A dominant morphism of integral schemes gives an inclusion $k(S)\subset k(X)$. It is \emph{birational} if this is an isomorphism (for varieties), and \emph{generically finite} if the extension is finite.
+\end{definition}
+
+\begin{theorem}[Chevalley]\label{chevalley}
+Let $f\colon X\to S$ be of finite type, $S$ noetherian. The image of $f$ is \emph{constructible}: a finite union of locally closed subsets. If $f$ is dominant and $S$ is irreducible, then $f(X)$ contains a non-empty open subset of $S$.
+\end{theorem}
+\noindent Reference: \Hart{Ex.~II.3.18, II.3.19}, \GWa{Thm.~10.20}. For group schemes this has a strong consequence.
+
+\begin{proposition}[Images of homomorphisms are closed]\label{closedimage}
+Let $f\colon G\to H$ be a homomorphism of group schemes of finite type over $k=\kbar$. Then $f(G)$ is closed in $H$.
+\end{proposition}
+\begin{proof}
+Work with $k$-points. Let $I=f(G(k))$ and let $\bar I$ be its closure in $H(k)$. $\bar I$ is a subgroup: for $x\in I$ we have $xI=I$, hence $x\bar I=\bar I$. So $I\bar I\subset\bar I$, that is, $Iy\subset\bar I$ for $y\in\bar I$, hence $\bar Iy\subset\bar I$. Inverses are clear. By Chevalley $I$ contains a set $U$ that is open and dense in $\bar I$. For $y\in\bar I$ the sets $yU\inv$ and $U$ are both open and dense in $\bar I$, so they meet: $yu\inv=u'$ and $y=u'u\in I$. So $I=\bar I$.
+\end{proof}
+
+\begin{wrong}
+For morphisms that are not homomorphisms the image need not even be locally closed: $\A^2\to\A^2$, $(x,y)\mapsto(x,xy)$, has image $\{x\ne0\}\cup\{(0,0)\}$.
+\end{wrong}
+
+\section{Flat, smooth, unramified, étale: a preview}\label{sec:preview}
+
+These are treated in \cref{ch:flat,ch:diff}. The local models to remember are:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+type & meaning & local model & manifolds\\
+\midrule
+flat & fibres vary continuously (dimension, degree, $\chi$ are constant) & $B$ is a flat $A$-module & --\\
+smooth & flat, and the geometric fibres are regular & étale over $\A^d_S$ & submersion\\
+unramified & fibres are reduced points, no vertical tangent vectors & closed immersion into an étale $S$-scheme & immersion\\
+étale & smooth with finite fibres $=$ flat and unramified & $A[x]/(P)$ with $P'$ invertible & local isomorphism\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Summary table}
+
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+type & typical example & near miss & why it fails\\
+\midrule
+closed immersion & $\{y=x^2\}\subset\A^2$ & $\A^1\to\{y^2=x^3\}$ & not injective on tangents\\
+finite & $x\mapsto x^n$, isogenies & $\A^1\setminus0\hookrightarrow\A^1$ & not closed\\
+quasi-finite & open immersions & $\{sx=0\}\to\A^1_s$ & one fibre is a line\\
+affine & $\GL_n\to\Spec k$ & $\A^2\setminus0\hookrightarrow\A^2$ & source is not affine\\
+proper & $\P^n$, abelian varieties & $\A^1\to\Spec k$ & $xy=1$ has non-closed image\\
+separated & all quasi-projective schemes & line with two origins & two limits\\
+flat & $\{xy=t\}\to\A^1_t$ & blow-up of $\A^2$ at $0$ & fibre dimension jumps\\
+smooth & $\A^n_S$, group varieties & $\{xy=t\}\to\A^1_t$ & fibre over $0$ is singular\\
+étale & $x\mapsto x^n$ on $\Gm$, $p\nmid n$ & $x\mapsto x^p$ in char.\ $p$ & derivative is $0$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent All these types are stable under composition and base change and local on the target, and all of them \emph{descend}: if $S'\to S$ is faithfully flat and quasi-compact and $X\times_SS'\to S'$ has the property, then so has $X\to S$ \GWa{App.~C}. In particular each of them may be checked for $X_{\kbar}\to S_{\kbar}$ if $X$ and $S$ are over $k$.
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}\label{ex:qf}\solref{ex:qf} \src{Hartshorne, Ex.~II.3.5(c)}
+Give an example of a surjective, quasi-finite morphism of finite type of affine schemes that is not finite.
+\end{exercise}
+
+\begin{exercise}[Classification practice]\label{ex:classify}\solref{ex:classify}
+Let $k=\kbar$. For each morphism decide whether it is affine, finite, quasi-finite, proper, flat, smooth, étale.
+\begin{enumerate}
+\item $\A^1\to\A^1$, $x\mapsto x^3$, with $\operatorname{char}k\neq 3$.
+\item $\Gm\to\Gm$, $x\mapsto x^3$, with $\operatorname{char}k\ne3$; and the same map if $\operatorname{char}k=3$.
+\item $\A^2\setminus0\hookrightarrow\A^2$.
+\item $\A^2\to\A^2$, $(x,y)\mapsto(x,xy)$.
+\item The normalisation $\A^1\to\{y^2=x^3+x^2\}$.
+\item The first projection $E\times E\to E$ for an elliptic curve $E$.
+\item $\Spec k\to\Spec k[\eps]$ and $\Spec k[\eps]\to\Spec k$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}\label{ex:propermono}\solref{ex:propermono}
+(a) Show that a proper monomorphism is a closed immersion. (b) Deduce: if $f\colon G\to H$ is a homomorphism of group schemes of finite type over $k$ with trivial kernel and $G$ is proper, then $f$ is a closed immersion. (c) Give a bijective homomorphism of proper group varieties that is not a closed immersion.
+\end{exercise}
+
+\begin{exercise}\label{ex:hartogsopen}\solref{ex:hartogsopen}
+Let $U=\A^2\setminus0$. Show that $\Gamma(U,\OO)=k[x,y]$ and that $U$ is not affine. Deduce that $U\hookrightarrow\A^2$ is quasi-finite and not affine.
+\end{exercise}
+
+\begin{exercise}\label{ex:sectionclosed}\solref{ex:sectionclosed}
+Let $f\colon X\to S$ be separated. Show that every section $s\colon S\to X$ of $f$ is a closed immersion. Where does the line with two origins violate this?
+\end{exercise}
+
+\begin{exercise}\label{ex:affinebase}\solref{ex:affinebase} \src{Hartshorne, Ex.~II.4.3}
+Let $X$ be separated over an affine scheme. Show that the intersection of two affine opens is affine, and give a non-separated counterexample.
+\end{exercise}
