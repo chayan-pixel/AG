@@ -1,0 +1,275 @@
+\chapter{Types of morphisms}\label{ch:morphisms}
+
+A type of morphism is a statement about a \emph{family}: $f\colon X\to S$ is the family of its fibres $X_s=X\times_S\Spec k(s)$, and an adjective such as ``finite'' or ``proper'' says how the fibres look and how they fit together. This chapter treats the types that describe \emph{finiteness and compactness}: immersions, affine, finite, quasi-finite, separated and proper morphisms. The types that describe how fibres \emph{vary} are flat (\cref{ch:flat}) and smooth, unramified, étale (\cref{ch:diff}). A picture of all implications between all types and a table with examples are in \cref{sec:allmorphisms}, after all of them have been defined.
+
+\section{Definitions}
+
+\begin{definition}\label{def:types}
+Let $f\colon X\to S$ be a morphism.
+\begin{enumerate}
+\item $f$ is \defn[affine morphism]{affine} if $f\inv(V)$ is affine for every affine open $V\subset S$.
+\item $f$ is \defn[finite morphism]{finite} if it is affine and $f_*\OO_X$ is a coherent $\OO_S$-module. Over $V=\Spec A$ it is $\Spec B\to\Spec A$ with $B$ a finitely generated $A$-\emph{module}.
+\item $f$ is \defn{quasi-finite} if it is of finite type and all its fibres are finite sets.
+\item $f$ is \defn[closed morphism]{closed} if it maps closed sets to closed sets. It is \defn{universally closed} if every base change $X\times_SS'\to S'$ is closed.
+\item $f$ is \defn{proper} if it is separated, of finite type and universally closed.
+\item $f$ is \defn[surjective]{surjective} if it is so on points. It is a \defn{monomorphism} if $X(T)\to S(T)$ is injective for all $T$. It is \defn{dominant} if $f(X)$ is dense in $S$.
+\end{enumerate}
+A scheme $X$ over a field $k$ is called \defn{complete} if $X\to\Spec k$ is proper.
+\end{definition}
+
+(In \Hart{Ex.~II.3.5} ``quasi-finite'' only means that the fibres are finite. We follow \GWa{Def.~12.14}.)
+
+\begin{definition}[Degree]\label{def:degree}
+Let $f\colon X\to Y$ be a dominant morphism of integral schemes. It maps the generic point to the generic point and gives an inclusion of function fields $k(Y)\subset k(X)$. The map $f$ is \defn{generically finite} if $k(X)/k(Y)$ is a finite extension. Then its \defn[degree of a morphism]{degree} is $\deg f=[k(X):k(Y)]$. The \defn{separable degree} $\deg_sf$ is the degree of the largest separable subextension. $f$ is \defn[separable morphism]{separable} if $\deg_sf=\deg f$, \defn[purely inseparable morphism]{purely inseparable} if $\deg_sf=1$, and for varieties \defn{birational} if $\deg f=1$.
+\end{definition}
+
+\begin{lemma}\label{finitefibre}
+Let $F$ be a scheme of finite type over a field $K$. Then $F$ is a finite set if and only if $\dim F\le0$, if and only if $F=\Spec R$ with $\dim_KR<\infty$. In particular fibres of finite morphisms are finite sets, so finite morphisms are quasi-finite.
+\end{lemma}
+\begin{proof}
+Let $F$ be a finite set and $Z$ an irreducible component. Its closed points are dense in $Z$ (\cref{ftalg}(b)) and finitely many, so $Z$ is the closure of one closed point, which is the point itself. So every component is a point and $\dim F\le0$. If $\dim F\leq0$, every affine open $U=\Spec R$ of $F$ has $\dim_KR<\infty$ by \cref{artin} and is a finite discrete set. So $F$ is a finite discrete union of points $\Spec R_i$ with $R_i$ local artinian, hence $F=\Spec\prod R_i$. The last condition implies the first by \cref{artin}. If $f$ is finite, its fibre over $s$ is $\Spec(B\otimes_Ak(s))$ with $B\otimes_A k(s)$ finite-dimensional.
+\end{proof}
+
+\section{Affine morphisms}
+
+To work with affine morphisms we need to know that it is enough to check the definition on \emph{one} affine cover of the target.
+
+\begin{lemma}\label{affinecrit}
+Let $X$ be a noetherian scheme, $A=\Gamma(X,\OO_X)$, and $f_1,\dots,f_r\in A$ elements that generate the unit ideal such that all $X_{f_i}$ are affine. Then $X$ is affine.
+\end{lemma}
+\begin{proof}
+There is a canonical morphism $\pi\colon X\to\Spec A$, and $\pi\inv(D(f_i))=X_{f_i}$. By \cref{sectionslocal} $\Gamma(X_{f_i},\OO)=A_{f_i}$, and $X_{f_i}$ is affine, so $\pi$ is an isomorphism over $D(f_i)$. As the $f_i$ generate the unit ideal, the $D(f_i)$ cover $\Spec A$. So $\pi$ is an isomorphism.
+\end{proof}
+
+\begin{proposition}\label{affinelocal}
+Let $f\colon X\to S$ be of finite type and $S=\bigcup V_i$ an affine open cover such that all $f\inv(V_i)$ are affine. Then $f$ is affine.
+\end{proposition}
+\begin{plan}
+Let $V$ be another affine open set. Cover $V$ by open sets that are basic open (of the form $D(a)$) both in $V$ and in some $V_i$. Their preimages are affine. Then use \cref{affinecrit} for $f\inv(V)$.
+\end{plan}
+\begin{proof}
+Let $V=\Spec A$ be affine open and $x\in V$. Choose $i$ with $x\in V_i=\Spec A_i$, then $a\in A$ with $x\in D(a)\subset V\cap V_i$, then $a'\in A_i$ with $x\in D(a')\subset D(a)$. The restriction of $a'$ to $D(a)$ is $b/a^n$ with $b\in A$, and $D(a')=D(ab)$ inside $V$. So $V$ is covered by finitely many sets $D(b_j)$, $b_j\in A$, each of which is a basic open set in some $V_i$. The preimage of a basic open set of $V_i$ is a basic open set of the affine scheme $f\inv(V_i)$, so it is affine. So for $X'=f\inv(V)$ and the images of $b_j$ in $\Gamma(X',\OO)$ all $X'_{b_j}$ are affine, and the $b_j$ generate the unit ideal in $A$, hence in $\Gamma(X',\OO)$. By \cref{affinecrit} $X'$ is affine.
+\end{proof}
+
+An affine morphism $f\colon X\to S$ is determined by the quasi-coherent sheaf of $\OO_S$-algebras $f_*\OO_X$. Conversely each such sheaf $\mathcal A$ gives a scheme $\Spec_S\mathcal A$, by gluing $\Spec\mathcal A(V)$ for the affine open $V$. In the same way quasi-coherent sheaves on $X$ are the same as quasi-coherent $f_*\OO_X$-modules on $S$, through $\cF\mapsto f_*\cF$, and $f_*$ is exact on quasi-coherent sheaves.
+
+\section{How to work with types: three stabilities}\label{sec:stabilities}
+
+A property $\mathbf P$ of morphisms is
+\begin{itemize}
+\item \defn{stable under composition} if $f,g\in\mathbf P$ implies $g\circ f\in\mathbf P$;
+\item \defn{stable under base change} if $f\colon X\to S$ in $\mathbf P$ implies $X\times_SS'\to S'$ in $\mathbf P$ for all $S'\to S$;
+\item \defn{local on the target} if $f$ is in $\mathbf P$ as soon as $f\inv(S_i)\to S_i$ is in $\mathbf P$ for an open cover $S=\bigcup S_i$.
+\end{itemize}
+
+\begin{proposition}\label{stable}
+Each of the following properties has all three stabilities: closed immersion, open immersion, immersion, monomorphism, surjective, finite type, affine, finite, quasi-finite, separated, universally closed, proper.
+\end{proposition}
+\begin{plan}
+Reduce to rings where possible. ``Universally closed'' is stable by its form. For ``separated'' compare the diagonals.
+\end{plan}
+\begin{proof}
+\emph{Closed immersions.} Over an affine open $\Spec A\subset S$ a closed immersion is $A\to A/I$. Composition: $A\to A/I\to A/J$. Base change: $A'\to A'\otimes_AA/I=A'/IA'$. Local on the target: being a homeomorphism onto a closed set and the surjectivity of $\OO_S\to i_*\OO_X$ are local.
+
+\emph{Open immersions, immersions, monomorphisms.} An open immersion $U\subset S$ pulls back to the preimage of $U$, and the other claims are clear. An immersion that is an open immersion followed by a closed one is also a closed one followed by an open one: if $U\subset Z$ is open and $Z\subset S$ closed, then $U=Z\cap W$ with $W\subset S$ open, and $U$ is closed in $W$. This gives composition. Monomorphisms: look at $T$-valued points.
+
+\emph{Surjective.} For base change let $s'\in S'$ map to $s$. The fibre of $X_{S'}$ over $s'$ is $X_s\times_{k(s)}k(s')$, which is non-empty if $X_s$ is, because $R\otimes_{k(s)}k(s')\ne0$ for $R\neq0$. The rest is clear.
+
+\emph{Finite type.} If $B=A[t_1,\dots,t_n]/I$, then $B\otimes_AA'=A'[t]/IA'[t]$, and a finitely generated algebra over a finitely generated algebra is finitely generated. Locality is in the definition.
+
+\emph{Affine, finite.} Composition and locality of ``affine'': the definition and \cref{affinelocal}. For base change along $S'\to S$ cover $S'$ by affine opens $\Spec A'$ that map into affine opens $\Spec A\subset S$. Over $\Spec A'$ the base change is $\Spec(B\otimes_AA')$, so the claim follows from locality. If $B$ is a finite $A$-module, $B\otimes_AA'$ is a finite $A'$-module. If also $C$ is a finite $B$-module, then $C$ is a finite $A$-module. Coherence is a local condition.
+
+\emph{Quasi-finite.} The fibre of $X_{S'}$ over $s'$ is $X_s\times_{k(s)}k(s')=\Spec(R\otimes_{k(s)}k(s'))$, and $\dim R<\infty$ by \cref{finitefibre}. For a composition $gf$ the fibre over $z$ is the union of the fibres of $f$ over the finitely many points of $g\inv(z)$.
+
+\emph{Separated.} The diagonal of $X_{S'}/S'$ is the base change of the diagonal of $X/S$ along $S'\to S$. Locality holds because $X\times_SX$ is covered by the $f\inv(S_i)\times_{S_i}f\inv(S_i)$. Composition: for $X\xto fY\xto gZ$ the diagonal of $gf$ is
+\[
+X\xto{\Delta_f}X\times_YX\xto{\ j\ }X\times_ZX ,
+\]
+and $j$ is the base change of $\Delta_g\colon Y\to Y\times_ZY$ along $f\times f$. Both are closed immersions.
+
+\emph{Universally closed, proper.} A base change of a base change is a base change. If $f$ and $g$ are universally closed, then $(gf)_{Z'}=g_{Z'}\circ f_{Y_{Z'}}$ is closed. A subset of $S$ is closed if and only if its intersections with the $S_i$ are closed in $S_i$. The claim for ``proper'' follows.
+\end{proof}
+
+Two formal consequences are used very often.
+
+\begin{proposition}\label{cancellation}
+Let $\mathbf P$ be stable under composition and base change.
+\begin{enumerate}
+\item If $f\colon X\to Y$ and $f'\colon X'\to Y'$ are $S$-morphisms in $\mathbf P$, then $f\times f'\colon X\times_SX'\to Y\times_SY'$ is in $\mathbf P$.
+\item \emph{(Cancellation.)} Let $X\xto fY\xto gZ$ be such that $g\circ f$ is in $\mathbf P$ and the diagonal $\Delta_g\colon Y\to Y\times_ZY$ is in $\mathbf P$. Then $f$ is in $\mathbf P$.
+\end{enumerate}
+\end{proposition}
+\begin{plan}
+Write each map as a composition of base changes. For (b) the trick is to factor $f$ through its graph.
+\end{plan}
+\begin{proof}
+(a) $f\times f'=(f\times\id)\circ(\id\times f')$, and each factor is a base change of $f$ or $f'$.
+
+(b) Factor $f$ through its graph: $X\xto{(\id,f)}X\times_ZY\xto{p_2}Y$. The first map is the base change of $\Delta_g$ along $f\times\id\colon X\times_ZY\to Y\times_ZY$. The second is the base change of $g\circ f$ along $g$. So $f$ is a composition of two morphisms in $\mathbf P$.
+\end{proof}
+
+\begin{example}\label{cancelex}
+Closed immersions are proper, finite, affine and quasi-finite (\cref{finitefacts} below). If $g$ is separated, then $\Delta_g$ is a closed immersion, so it is proper, finite, affine and quasi-finite. Hence: \emph{if $g\circ f$ is proper (finite, affine, a closed immersion, quasi-finite) and $g$ is separated, then $f$ is proper (finite, affine, \dots).} Two typical uses: every section of a separated morphism is a closed immersion, and every morphism from a proper $k$-scheme to a separated $k$-scheme is proper. The second one is \cref{properfacts}(b).
+\end{example}
+
+\begin{proposition}\label{sepexamples}
+\begin{enumerate}
+\item Affine morphisms, open immersions and closed immersions are separated.
+\item $\P^n_S\to S$ is separated.
+\item If $X$ is separated over an affine scheme, then the intersection of two affine open subsets of $X$ is affine.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) For $\Spec B\to\Spec A$ the diagonal is given by the surjection $B\otimes_AB\to B$, $b\otimes b'\mapsto bb'$. For a monomorphism, such as an immersion, the diagonal is an isomorphism.
+
+(b) We may assume $S=\Spec A$. With $U_i$ as in \cref{def:Pn} the products $U_i\times U_j$ cover $\P^n\times\P^n$, and $\Delta\inv(U_i\times U_j)=U_i\cap U_j$ is affine. Its ring consists of the elements of degree $0$ in $A[x_0,\dots,x_n]_{x_ix_j}$. It is generated by the $x_l/x_i$ and the $x_l/x_j$, because $x_i/x_j$ and $x_j/x_i$ are among them. So $\Gamma(U_i)\otimes_A\Gamma(U_j)\to\Gamma(U_i\cap U_j)$ is surjective, and $\Delta$ is a closed immersion over $U_i\times U_j$.
+
+(c) $U\cap V$ is the preimage of the affine scheme $U\times_SV$ under the closed immersion $\Delta\colon X\to X\times_SX$, so it is a closed subscheme of an affine scheme.
+\end{proof}
+
+\section{Closed subschemes: a set with equations}
+
+A closed subscheme is a closed set together with equations. The ideals $(x)$ and $(x^2)$ in $k[x,y]$ have the same zero set, and define a line and a doubled line. Three constructions are used all the time. The first two were defined in \cref{def:image}.
+
+\begin{itemize}
+\item \emph{Reduced structure.} A morphism $T\to X$ from a \emph{reduced} $T$ with image in a closed subset $Z$ factors through $Z_\red$. For non-reduced $T$ this is false: $\Spec k[x]/(x^2)\to\A^1$ has image $\{0\}$ and does not factor through the reduced point.
+\item \emph{Scheme-theoretic image.} It is the smallest closed subscheme through which $f$ factors, and its underlying set is $\overline{f(X)}$ (\cref{schemeimage}).
+\item \defn[scheme-theoretic intersection]{Scheme-theoretic intersection.} $Y\cap Z:=Y\times_XZ$, with ideal $\cI_Y+\cI_Z$. The intersection of the parabola $y=x^2$ and the line $y=0$ is $\Spec k[x]/(x^2)$. The scheme structure remembers the tangency.
+\end{itemize}
+
+\begin{course}
+For group schemes the difference between a closed subscheme and its reduction is essential. $X[p]$, $K(L)$ and $\Ker f$ are defined as schemes (by equations or by a functor) and are often not reduced in characteristic $p$. The arguments with $K(L)^0_\red$ in \EGM{(2.19)--(2.22)} pass to the reduction exactly in order to get an abelian \emph{variety}, by \cref{redsubgroup}.
+\end{course}
+
+\section{Finite morphisms}
+
+Finite type means ``finitely many coordinates'': $B$ is finitely generated as an $A$-\emph{algebra}. Finite means finitely generated as a \emph{module}, i.e.\ the coordinates satisfy \emph{monic} equations. That the equations are monic means that no solution escapes to infinity.
+
+\begin{example}[Finite or only quasi-finite]\label{qfex}
+Project each of the following curves to the $s$-line, $S=\Spec k[s]$.
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+ \begin{scope}
+  \draw[thick,blue!70!black,domain=-1.25:1.25,samples=50] plot ({\x*\x-0.7},{\x});
+  \draw (-1.2,-1.9)--(1.2,-1.9); \node at (0,-2.35) {\small $x^2=s$};
+  \node at (0,-2.85) {\small finite};
+ \end{scope}
+ \begin{scope}[xshift=4.4cm]
+  \draw[thick,blue!70!black,domain=0.42:1.5,samples=40] plot ({\x},{0.6/\x}); \draw[thick,blue!70!black,domain=-1.5:-0.42,samples=40] plot ({\x},{0.6/\x});
+  \draw (-1.5,-1.9)--(1.5,-1.9); \draw[fill=white] (0,-1.9) circle (2.2pt); \node at (0,-2.35) {\small $sx=1$};
+  \node at (0,-2.85) {\small quasi-finite, not finite};
+ \end{scope}
+ \begin{scope}[xshift=9.2cm]
+  \draw[thick,blue!70!black] (0,-1.4)--(0,1.4); \draw[thick,blue!70!black] (-1.4,0)--(1.4,0);
+  \draw (-1.4,-1.9)--(1.4,-1.9); \fill (0,-1.9) circle (1.6pt); \node at (0,-2.35) {\small $sx=0$};
+  \node at (0,-2.85) {\small affine, not quasi-finite};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+The equation $x^2=s$ is monic in $x$. In $sx=1$ the leading coefficient $s$ vanishes at $s=0$, and there the root escapes to infinity. In $sx=0$ the whole equation vanishes at $s=0$, and the fibre there is a line.
+\end{example}
+
+\begin{proposition}\label{finitefacts}
+A finite morphism is proper and quasi-finite. A closed immersion is finite.
+\end{proposition}
+\begin{proof}
+A closed immersion is $A\to A/I$ locally, so it is finite. Let $f$ be finite. It is quasi-finite by \cref{finitefibre}, of finite type, and separated by \cref{sepexamples}. Finite morphisms are stable under base change, so it is enough to show that $f$ is closed. This is local on the target, so let $f$ be given by $A\to B$ with $B$ finite over $A$. The image of $V(J)$ is $V(J\cap A)$, where $J\cap A$ is the preimage of $J$ in $A$: the inclusion $A/(J\cap A)\subset B/J$ is integral, and lying over holds (\cref{integral}(a)).
+\end{proof}
+
+\begin{theorem}\label{affineproper}
+A morphism that is affine and proper is finite.
+\end{theorem}
+\begin{plan}
+Let $X=\Spec B\to\Spec A$ be proper. We show that each $b\in B$ satisfies a monic equation. The function $b$ is a morphism $X\to\A^1_A\subset\P^1_A$. Its image $Z$ is closed in $\P^1_A$ because $X$ is proper, and it does not meet the section at infinity. We write down in the coordinate $1/b$ near infinity what this means.
+\end{plan}
+\begin{proof}
+By \cref{stable} both properties are local on the target, so let $S=\Spec A$ and $X=\Spec B$ with $B$ an $A$-algebra of finite type. It is enough to show that each $b\in B$ is integral over $A$. The element $b$ defines an $A$-morphism $\beta\colon X\to\A^1_A\subset\P^1_A$ with $\beta^*(t)=b$. As $\P^1_A$ is separated over $A$ (\cref{sepexamples}(b)), $\beta$ is proper by \cref{cancellation}(b) with $\mathbf P=$ ``proper''. So $Z=\beta(X)$ is closed in $\P^1_A$, and it is contained in $\A^1_A$.
+
+On the open set $\Spec A[u]\subset\P^1_A$ with $u=1/t$ the section at infinity is $V(u)$. The set $Z\cap\Spec A[u]$ is closed and is the image of $\beta\inv(D(t))=\Spec B_b\to\Spec A[u]$, $u\mapsto1/b$. By \cref{schemeimage}(a) it is $V(J)$ for $J=\Ker(A[u]\to B_b)$. As $Z$ does not meet $V(u)$, no maximal ideal contains $J$ and $u$. So $1=u\,g(u)+h(u)$ with $g\in A[u]$ and $h\in J$. Applying $u\mapsto 1/b$ gives
+\[
+1=\tfrac1b\,g(\tfrac1b)\quad\text{in }B_b .
+\]
+Let $g=\sum_{i=0}^{d}c_{i}u^i$. Multiply by $b^{d+1}$: the element $b^{d+1}-c_0b^d-\dots-c_d$ of $B$ is $0$ in $B_b$. So it is killed by $b^N$ for some $N$, and $b^{N+d+1}-c_0b^{N+d}-\dots-c_db^N=0$ in $B$. This is a monic equation for $b$ over $A$.
+\end{proof}
+
+The proof is the picture ``no root escapes to infinity'' turned into algebra. There is a second characterisation of finite morphisms, \emph{proper and quasi-finite implies finite}. It is a form of Zariski's Main Theorem. We prove it as \cref{zmt}, when cohomology is available, and use it only after that.
+
+\begin{wrong}
+\emph{Properness cannot be seen on the fibres.} Let $X=(\A^1\setminus0)\sqcup\{0\}\to\A^1$. All fibres are single reduced points, so all fibres are proper, and the map is a bijection. But it is not proper, because $\A^1\setminus0$ is closed in $X$ and its image is not closed. The missing ingredient is how the fibres fit together.
+\end{wrong}
+
+\section{Images of morphisms}
+
+\begin{definition}
+A subset of a noetherian space is \defn[constructible set]{constructible} if it is a finite union of locally closed subsets.
+\end{definition}
+
+\begin{lemma}\label{genericimage}
+Let $A$ be a noetherian domain and $A\subset B$ an algebra of finite type. Then there is an $a\neq0$ in $A$ such that $\Spec B_a\to\Spec A_a$ is surjective.
+\end{lemma}
+\begin{plan}
+Noether normalisation over $K=\Frac A$ writes $B\otimes K$ as finite over a polynomial ring. Only finitely many denominators occur, so the same is true over $A_a$ for some $a$.
+\end{plan}
+\begin{proof}
+$B\otimes_AK$ is a non-zero algebra of finite type over $K$. By \cref{ftalg}(a) it is integral over $K[t_1,\dots,t_d]$ with algebraically independent $t_i$. Multiplying by elements of $A$ we may assume that the $t_i$ are images of elements of $B$, again called $t_i$. Let $b_1,\dots,b_r$ generate $B$ as an $A$-algebra. Each $b_j$ satisfies in $B\otimes K$ a monic equation with coefficients in $K[t]$. There is $0\neq a\in A$ such that all these coefficients lie in $A_a[t]$ and the equations hold in $B_a$. So $B_a$ is integral over the image of $A_a[t_1,\dots,t_d]\to B_a$. This map is injective, because it is so after $\otimes K$ and $A_a[t]\subset K[t]$. By lying over, $\Spec B_a\to\Spec A_a[t]=\A^d_{A_a}$ is surjective, and $\A^d_{A_a}\to\Spec A_a$ is surjective.
+\end{proof}
+
+\begin{theorem}[Chevalley]\label{chevalley}
+Let $S$ be noetherian and $f\colon X\to S$ of finite type. Then $f(X)$ is constructible. If $f$ is dominant and $S$ is irreducible, then $f(X)$ contains a non-empty open subset of $S$.
+\end{theorem}
+\begin{plan}
+First the second claim, from \cref{genericimage}. Then noetherian induction: over an irreducible closed set $Z$ either the image is not dense in $Z$, or it contains an open part of $Z$. In both cases we continue with a smaller closed set.
+\end{plan}
+\begin{proof}
+\emph{Second claim.} Neither the claim nor the image changes if we replace $S$ and $X$ by $S_\red$ and $X_\red$ and then $S$ by a non-empty affine open $\Spec A$. So $A$ is a domain. $X$ is a finite union of affine opens $\Spec B_i$, and $\overline{f(X)}$ is the union of the closures of their images. As $S$ is irreducible, some $\Spec B_i\to\Spec A$ is dominant. By \cref{schemeimage}(a) $\Ker(A\to B_i)$ is nilpotent, so it is $0$. By \cref{genericimage} the image contains $D(a)$ for some $a\ne0$.
+
+\emph{First claim.} We show that $f(X)\cap Z$ is constructible for every closed $Z\subset S$. If this is false, then, as $S$ is noetherian, there is a minimal closed $Z$ for which it is false. If $Z$ is a union of two smaller closed sets, the claim holds for $Z$, so $Z$ is irreducible. Let $X_Z=f\inv(Z)$. If $f(X_Z)=f(X)\cap Z$ is not dense in $Z$, it is contained in a smaller closed $Z'$, and $f(X)\cap Z=f(X)\cap Z'$ is constructible. If it is dense, then by the second claim for $X_Z\to Z$ it contains a non-empty open $U\subset Z$. Then $f(X)\cap Z=U\cup(f(X)\cap(Z\setminus U))$ is constructible, again by minimality of $Z$. Both cases contradict the choice of $Z$.
+\end{proof}
+
+\begin{corollary}\label{surjkpoints}
+Let $k=\kbar$ and let $f\colon X\to Y$ be a morphism of schemes of finite type over $k$. Then $f$ is surjective if and only if $X(k)\to Y(k)$ is surjective.
+\end{corollary}
+\begin{proof}
+If $f$ is surjective and $y\in Y(k)$, then $X_y$ is a non-empty scheme of finite type over $k$, so it has a closed point, which is $k$-rational. Conversely, $Y\setminus f(X)$ is constructible by \cref{chevalley}. If it is non-empty, it contains a non-empty set $U\cap C$ with $U$ open and $C$ closed, and this contains a closed point of $Y$ (\cref{ftalg}(b), applied to the scheme $C\cap U$; points of $C\cap U$ that are closed in it have residue field $k$, so they are closed in $Y$). So $X(k)\to Y(k)$ is not surjective.
+\end{proof}
+
+For group schemes Chevalley's theorem has a strong consequence.
+
+\begin{proposition}[Images of homomorphisms are closed]\label{closedimage}
+Let $f\colon G\to H$ be a homomorphism of group schemes of finite type over $k=\kbar$. Then $f(G)$ is closed in $H$.
+\end{proposition}
+\begin{plan}
+The image $I$ is a subgroup of $H(k)$, and so is its closure $\bar I$. By Chevalley $I$ contains a dense open subset $U$ of $\bar I$. Two dense open subsets of $\bar I$ meet, and applying this to $U$ and $yU\inv$ shows $y\in I$ for each $y\in\bar I$.
+\end{plan}
+\begin{proof}
+Give $H(k)$ the topology induced from $H$. Closed subsets of $H$ correspond to closed subsets of $H(k)$, because closed points are dense in closed sets. Let $I=f(G(k))$, a subgroup of $H(k)$, with closure $\bar I$ in $H(k)$.
+
+\emph{$\bar I$ is a subgroup.} The inverse map is a homeomorphism that maps $I$ to $I$, so it maps $\bar I$ to $\bar I$. For $x\in I$ left translation by $x$ is a homeomorphism with $xI=I$, so $x\bar I=\bar I$. Hence $I\bar I\subset\bar I$. So for $y\in\bar I$ we have $Iy\subset\bar I$. Right translation by $y$ is a homeomorphism, so $\bar Iy=\overline{Iy}\subset\bar I$.
+
+\emph{$I$ contains a dense open subset of $\bar I$.} By \cref{chevalley} the set $f(G)$ is constructible, and by \cref{surjkpoints}, applied to $f\inv(y)$, its closed points are $I$. So $I$ is a finite union of sets $U_i\cap C_i$ that are open in the closed irreducible sets $C_i$, and we may assume that they are non-empty. Then $\bar I=\bigcup C_i$. Let $C_1,\dots,C_r$ be the maximal ones among the $C_i$, i.e.\ the irreducible components of $\bar I$. The set $U=\bigcup_{i\le r}\bigl(U_i\cap C_i\setminus\bigcup_{j\ne i,\,j\leq r}C_j\bigr)$ is open in $\bar I$, contained in $I$, and it meets every component of $\bar I$, so it is dense.
+
+\emph{Conclusion.} Let $y\in\bar I$. Then $U$ and $yU\inv$ are both open and dense in $\bar I$, so they meet: $u'=yu\inv$ with $u,u'\in U\subset I$. So $y=u'u\in I$. Hence $I=\bar I$ is closed. As $f(G)$ is constructible with set of closed points $I$, it is dense in the closed set $C$ of $H$ with $C(k)=I$, and it is contained in $C$ (each point of $f(G)$ is in the closure of the images of closed points). Also $C\setminus f(G)$ is constructible without closed points, so it is empty and $f(G)=C$.
+\end{proof}
+
+\begin{wrong}
+For morphisms that are not homomorphisms the image need not even be locally closed: $\A^2\to\A^2$, $(x,y)\mapsto(x,xy)$, has image $\{x\ne0\}\cup\{(0,0)\}$.
+\end{wrong}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}\label{ex:qf}\solref{ex:qf} \src{Hartshorne, Ex.~II.3.5(c)}
+Give an example of a surjective, quasi-finite morphism of finite type of affine schemes that is not finite.
+\end{exercise}
+
+\begin{exercise}\label{ex:hartogsopen}\solref{ex:hartogsopen}
+Let $U=\A^2\setminus0$. Show that $\Gamma(U,\OO)=k[x,y]$ and that $U$ is not affine. Deduce that $U\hookrightarrow\A^2$ is quasi-finite and not affine.
+\end{exercise}
+
+\begin{exercise}\label{ex:sectionclosed}\solref{ex:sectionclosed}
+Let $f\colon X\to S$ be separated. Show that every section $s\colon S\to X$ of $f$ is a closed immersion. Where does the line with two origins violate this?
+\end{exercise}
+
+\begin{exercise}\label{ex:affinebase}\solref{ex:affinebase} \src{Hartshorne, Ex.~II.4.3}
+Let $X$ be separated over an affine scheme. Show that the intersection of two affine opens is affine, and give a non-separated counterexample.
+\end{exercise}

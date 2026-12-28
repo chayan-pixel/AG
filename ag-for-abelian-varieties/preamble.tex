@@ -22,6 +22,11 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{quoted}[theorem]{Quoted theorem}
+\newtheorem{fact}[theorem]{Fact}
+\crefname{quoted}{Theorem}{Theorems}
+\crefname{fact}{Fact}{Facts}
+\crefname{construction}{Construction}{Constructions}
 \theoremstyle{notesdef}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
@@ -37,7 +42,14 @@
 \newenvironment{hyp}{\begin{sidebox}{blue}{Where the hypotheses are used}}{\end{sidebox}}
 \newenvironment{wrong}{\begin{sidebox}{red}{What goes wrong}}{\end{sidebox}}
 \newenvironment{idea}{\begin{sidebox}{olive}{Idea}}{\end{sidebox}}
+\newenvironment{plan}{\begin{sidebox}{gray}{Plan of the proof}}{\end{sidebox}}
+\newenvironment{notproved}{\begin{sidebox}{violet}{Not proved here}}{\end{sidebox}}
 \newenvironment{course}{\begin{sidebox}{teal}{In the course}}{\end{sidebox}}
+
+% ---------- index of definitions: \defn{term} or \defn[index entry]{term} ----------
+\usepackage{makeidx}
+\makeindex
+\NewDocumentCommand{\defn}{o m}{\emph{#2}\IfValueTF{#1}{\index{#1}}{\index{#2}}}
 
 % ---------- solutions ----------
 \newcommand{\solution}[1]{\par\medskip\noindent\phantomsection\label{sol:#1}\textbf{Solution to \cref{#1}.}\ }
@@ -77,6 +89,19 @@
 \DeclareMathOperator{\GL}{GL}
 \DeclareMathOperator{\Cl}{Cl}
 \DeclareMathOperator{\depth}{depth}
+\DeclareMathOperator{\height}{ht}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\CaCl}{CaCl}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\charp}{char}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Tot}{Tot}
 \DeclareMathOperator{\ord}{ord}
 \DeclareFontFamily{U}{wncyr}{}
 \DeclareFontShape{U}{wncyr}{m}{n}{<5><6><7><8><9><10>wncyr10 <10.95><12><14.4>wncyr10}{}
@@ -85,6 +110,14 @@
 \newcommand{\OO}{\mathcal O}
 \newcommand{\cF}{\mathcal F}
 \newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cHom}{\mathcal{H}om}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\q}{\mathfrak q}
+\newcommand{\Cc}{\check C}
+\newcommand{\Hc}{\check H}
 \newcommand{\cI}{\mathcal I}
 \newcommand{\cU}{\mathfrak U}
 \newcommand{\cP}{\mathcal P}
