@@ -2,18 +2,44 @@
 
 \section{Flat families}
 
-An $A$-module $M$ is \emph{flat} if $M\otimes_A-$ is exact. A morphism $f\colon X\to S$ is flat if $\OO_{X,x}$ is flat over $\OO_{S,f(x)}$ for all $x$, and a sheaf $\cF$ on $X$ is flat over $S$ if each $\cF_x$ is flat over $\OO_{S,f(x)}$. For affine schemes this just means that $B$ (or $M$) is flat over $A$. $f$ is \emph{faithfully flat} if it is flat and surjective.
+\begin{definition}\label{def:flat}
+Let $f\colon X\to S$ be a morphism and $\cF$ a quasi-coherent sheaf on $X$. $\cF$ is \defn[flat sheaf]{flat over $S$} at $x\in X$ if $\cF_x$ is a flat $\OO_{S,f(x)}$-module, and flat over $S$ if this holds for all $x$. The morphism $f$ is \defn[flat morphism]{flat} if $\OO_X$ is flat over $S$. It is \defn[faithfully flat morphism]{faithfully flat} if it is flat and surjective.
+\end{definition}
 
-\begin{proposition}[Algebraic facts]\label{flatfacts}
+\begin{proposition}[Working rules]\label{flatfacts}
 \begin{enumerate}
-\item Free and projective modules, localisations and filtered unions of flat modules are flat. Flatness is stable under base change and composition and is local.
-\item Over a principal ideal domain, or a Dedekind domain, flat $=$ torsion-free.
-\item A finitely generated module over a noetherian ring is flat if and only if it is locally free.
-\item If $A\to B$ is a flat local homomorphism of local rings, then it is faithfully flat: $M\otimes_AB=0$ implies $M=0$, and $\Spec B\to\Spec A$ is surjective.
-\item If $0\to M'\to M\to M''\to0$ is exact and $M''$ is flat, then the sequence stays exact after $\otimes_AN$ for every $N$, and $M'$ is flat if and only if $M$ is flat.
+\item If $S=\Spec A$, $X=\Spec B$ and $\cF=\widetilde M$, then $\cF$ is flat over $S$ if and only if $M$ is a flat $A$-module. It is enough to check flatness at the closed points of $X$. $\Spec B\to\Spec A$ is faithfully flat if and only if $B$ is a faithfully flat $A$-algebra.
+\item Flat morphisms are stable under composition and base change and local on the target. The same holds for faithfully flat morphisms.
+\item If $f\colon X\to S$ is finite, then $f$ is flat if and only if $f_*\OO_X$ is locally free.
+\item If $0\to M'\to M\to M''\to0$ is an exact sequence of $A$-modules and $M''$ is flat, then the sequence stays exact after $\otimes_AN$ for every $N$, and $M'$ is flat if and only if $M$ is flat.
+\item \emph{(Descent.)} Let $S'\to S$ be faithfully flat, $X'=X\times_SS'$, and $\cF'$ the pull-back of $\cF$ to $X'$. If $\cF'$ is flat over $S'$, then $\cF$ is flat over $S$. In particular a morphism $X\to Y$ of $k$-schemes is flat if $X_{\kbar}\to Y_{\kbar}$ is flat.
+\item \emph{(Generisations lift.)} Let $f$ be flat, $x\in X$, $y=f(x)$, and let $y'$ be a point with $y\in\overline{\{y'\}}$. Then there is $x'$ with $x\in\overline{\{x'\}}$ and $f(x')=y'$.
 \end{enumerate}
 \end{proposition}
-\noindent References: \Hart{§III.9}, \Vak{ch.~24}, \GWa{§7.18, §14.1--14.2}.
+\begin{plan}
+Everything is a translation of a fact about modules. The only idea is in (e): a map of modules is injective if it is so after a faithfully flat base change.
+\end{plan}
+\begin{proof}
+(a) Let $M$ be flat over $A$ and $\q\in\Spec B$ over $\p\in\Spec A$. For an $A_\p$-module $N$ we have $M_\q\otimes_{A_\p}N=(M\otimes_AN)_\q$, so $M_\q$ is flat over $A_\p$. Conversely let $M_\q$ be flat over $A_\p$ for all maximal ideals $\q$ of $B$, and $N'\to N$ injective. Then the kernel of $M\otimes_AN'\to M\otimes_AN$, a $B$-module, becomes $0$ at all $\q$, so it is $0$. For the last claim: a flat $A$-module $B$ is faithfully flat if and only if $B\neq\m B$ for all maximal ideals $\m$ of $A$ \GWa{B.17}, and $B\ne\m B$ means that the fibre over $\m$ is non-empty. If all fibres over closed points are non-empty, then all fibres are, because $\Spec B_\q\to\Spec A_{\m}$ is surjective by \cref{flatalg}(c) for a $\q$ over $\m$.
+
+(b) If $B$ is flat over $A$ and $C$ flat over $B$, then $C\otimes_AN=C\otimes_B(B\otimes_AN)$ is exact in $N$. If $A'$ is an $A$-algebra and $N$ an $A'$-module, then $(B\otimes_AA')\otimes_{A'}N=B\otimes_AN$ is exact in $N$. Locality is clear from the definition, and for surjectivity see \cref{stable}.
+
+(c) is \cref{flatalg}(b). (d) From the $\Tor$ sequence: $\Tor_1(M'',N)=0$ gives the first claim, and $\Tor_2(M'',N)=0$ gives $\Tor_1(M',N)\cong\Tor_1(M,N)$.
+
+(e) We may assume that all schemes are affine: $S=\Spec A$, $X=\Spec B$, $\cF=\widetilde M$, and $S'=\Spec A'$ (let $x\in X$ be a point where we want to show flatness, over $s\in S$, choose $s'\in S'$ over $s$, and replace $S$ and $S'$ by $\Spec\OO_{S,s}$ and $\Spec\OO_{S',s'}$; this is again faithfully flat by \cref{flatalg}(c), and $X$ by an affine neighbourhood of $x$ in the base change). Let $N'\to N$ be an injective map of $A$-modules and $Q$ the kernel of $M\otimes_AN'\to M\otimes_AN$. As $A'$ is flat, $Q\otimes_AA'$ is the kernel of $M'\otimes_{A'}(N'\otimes_AA')\to M'\otimes_{A'}(N\otimes_AA')$ with $M'=M\otimes_AA'$. This is $0$ as $M'$ is flat over $A'$ and $N'\otimes A'\to N\otimes A'$ is injective. As $A'$ is faithfully flat, $Q=0$.
+
+(f) $y'$ is a point of $\Spec\OO_{S,y}$, and $\Spec\OO_{X,x}\to\Spec\OO_{S,y}$ is surjective by \cref{flatalg}(c).
+\end{proof}
+
+\begin{proposition}\label{flatopen}
+A flat morphism of finite type is open.
+\end{proposition}
+\begin{plan}
+The image of an open set is constructible by Chevalley and stable under generisation by \cref{flatfacts}(f). Such a set is open.
+\end{plan}
+\begin{proof}
+An open subset of $X$ is again flat of finite type over $S$, so it is enough to show that $f(X)$ is open, and we may assume that $S$ is noetherian. Let $C=S\setminus f(X)$. It is constructible by \cref{chevalley}. By \cref{flatfacts}(f), if $y\in f(X)$ and $y\in\overline{\{y'\}}$, then $y'\in f(X)$. So if $y'\in C$, then $\overline{\{y'\}}\subset C$. Write $C=\bigcup_i(U_i\cap C_i)$, a finite union of non-empty sets with $U_i$ open and $C_i$ closed and irreducible. $U_i\cap C_i$ contains the generic point of $C_i$, so $C_i\subset C$. Hence $C=\bigcup C_i$ is closed.
+\end{proof}
 
 \begin{example}[Three families over the $t$-line]\label{threefamilies}
 The first two pictures show a family over the $t$-line, projected to the $(x,y)$-plane or drawn as a curve. The third is a finite map.
@@ -35,77 +61,115 @@ The first two pictures show a family over the $t$-line, projected to the $(x,y)$
 \end{tikzpicture}
 \end{center}
 \begin{itemize}
-\item $k[x,y,t]/(xy-t)\cong k[x,y]$ is torsion-free over $k[t]$, $t\mapsto xy$, hence flat.
-\item In $k[t,x]/(tx)$ the element $x$ is killed by $t$, so there is torsion.
+\item $k[x,y,t]/(xy-t)\cong k[x,y]$ is torsion-free over $k[t]$, $t\mapsto xy$, hence flat (\cref{flatalg}(f)).
+\item In $k[t,x]/(tx)$ the element $x$ is killed by $t$, so there is torsion, and the family is not flat.
 \item For the normalisation $\nu\colon\tilde C\to C$ the module $\nu_*\OO_{\tilde C}$ is finite. If it were flat it would be locally free, of rank $1$ since $\nu$ is birational. But the fibre at the node has dimension $2$.
 \end{itemize}
 \end{example}
 
+\section{Generic flatness}
+
+\begin{lemma}[Generic freeness]\label{genfree}
+Let $A$ be a noetherian domain, $B$ an $A$-algebra of finite type and $M$ a finitely generated $B$-module. There is $0\neq a\in A$ such that $M_a$ is a free $A_a$-module.
+\end{lemma}
+\begin{plan}
+Use induction on the dimension $d$ of the support of $M$ over $K=\Frac A$. First reduce to $M=B$ a domain. By Noether normalisation $B$ is, after inverting one element, finite over a polynomial ring $P=A[t_1,\dots,t_d]$, and it contains a free module $P^r$ with a quotient $T$ of smaller dimension. $P^r$ is free over $A$, and the induction hypothesis applies to $T$.
+\end{plan}
+\begin{proof}
+If $0\to M'\to M\to M''\to0$ is exact and $M'_a$ and $M''_{a}$ are free over $A_a$, so is $M_a$. Let $M_K=M\otimes_AK$, a finitely generated $B_K$-module, and $d(M)=\dim\Supp M_K$, with $d(M)=-1$ if $M_K=0$. We use induction on $d(M)$. If $d(M)=-1$, then each of the finitely many generators of $M$ over $B$ is killed by a non-zero element of $A$, so $M_a=0$ for some $a\ne0$.
+
+Let $d=d(M)\ge0$. As $B$ is noetherian, $M$ has a finite filtration by submodules whose quotients are of the form $B/\q$ with prime ideals $\q$ (take $\q\in\Ass M$, so $B/\q\subset M$, and continue with the quotient, \cref{primes}(b)). The supports of the quotients are contained in the support of $M$. So we may assume that $M=B$ is a domain with $\dim B_K=d$. (Quotients with smaller $d$ are covered by the induction.) As $B_K\neq0$, $A\to B$ is injective. As in the proof of \cref{genericimage}, after replacing $A$ by some $A_a$, there are elements $t_1,\dots,t_d\in B$, algebraically independent over $K$, such that $B$ is finite over $P=A[t_1,\dots,t_d]$. Let $r$ be the maximal number of $P$-linearly independent elements of $B$. We get an exact sequence $0\to P^r\to B\to T\to0$ of finitely generated $P$-modules, where every element of $T$ is killed by a non-zero element of $P$. So $T_K$ is a finitely generated torsion module over $P_K=K[t_1,\dots,t_d]$, and $\dim\Supp T_K<d$. By induction, applied to the $P$-module $T$, $T_a$ is free over $A_a$ for some $a\neq0$. And $P^r$ is free over $A$ with basis the monomials. So $B_a$ is free over $A_a$.
+\end{proof}
+
 \begin{theorem}[Generic flatness]\label{genericflat}
-Let $f\colon X\to S$ be of finite type with $S$ integral and noetherian. There is a dense open $U\subset S$ such that $f\inv(U)\to U$ is flat.
+Let $f\colon X\to S$ be of finite type with $S$ integral and noetherian. There is a dense open $U\subset S$ such that $f\inv(U)\to U$ is flat. More generally, for a coherent sheaf $\cF$ on $X$ there is a dense open $U$ such that $\cF|_{f\inv(U)}$ is flat over $U$.
 \end{theorem}
-\noindent Reference: \GWa{Thm.~10.84}. The idea: reduce to $S=\Spec A$, $X=\Spec B$. Over $K=\Frac A$, Noether normalisation makes $B\otimes K$ finite over a polynomial ring $K[t_1,\dots,t_d]$. Finitely many denominators occur, so after inverting one $a\in A$ the ring $B_a$ is built by finitely many steps from polynomial rings over $A_a$ and modules of smaller dimension, and induction on $d$ shows that $B_a$ can be made \emph{free} over $A_a$. Since $S$ is integral, $\Spec A_a$ is dense.
+\begin{proof}
+We may assume that $S=\Spec A$. Cover $X$ by finitely many affine open sets $\Spec B_i$ and apply \cref{genfree} to the $B_i$-modules $\cF(\Spec B_i)$. Take for $U$ the set $D(a)$ where $a$ is the product of the elements found for each $i$. It is dense because $S$ is irreducible.
+\end{proof}
+
+\section{Fibre dimension}
 
 \begin{theorem}[Fibre dimension]\label{fibredim}
-Let $f\colon X\to Y$ be a dominant morphism of varieties over $k$ and $e=\dim X-\dim Y$.
+Let $k$ be a field and $f\colon X\to Y$ a dominant morphism of integral schemes of finite type over $k$. Let $e=\dim X-\dim Y$.
 \begin{enumerate}
-\item Every irreducible component of every non-empty fibre has dimension $\ge e$, and there is a dense open $U\subset Y$ over which all fibres have pure dimension $e$.
-\item The function $x\mapsto\dim_xf\inv(f(x))$ is upper semicontinuous on $X$. If $f$ is proper, $y\mapsto\dim X_y$ is upper semicontinuous on $Y$.
-\item If $f$ is flat, all non-empty fibres have pure dimension $e$.
-\item \emph{(Miracle flatness.)} Conversely, if $Y$ is smooth, $X$ is Cohen--Macaulay (for example smooth) and all non-empty fibres have dimension $e$, then $f$ is flat.
+\item Every irreducible component of every non-empty fibre has dimension $\ge e$. If $f$ is flat, all these components have dimension $e$.
+\item There is a dense open $U\subset Y$ such that all non-empty fibres over $U$ have pure dimension $e$.
+\item For each $n$ the set $X_n=\{x\in X:\dim_xX_{f(x)}\geq n\}$ is closed. If $f$ is proper, $\{y\in Y:\dim X_y\ge n\}$ is closed.
+\item \emph{(Miracle flatness.)} If $Y$ is regular, $X$ is Cohen--Macaulay (for example regular) and all non-empty fibres have dimension $e$, then $f$ is flat.
 \end{enumerate}
 \end{theorem}
-\begin{proof}[References and idea]
-(a), (b): \Hart{Ex.~II.3.22}, \GWa{Thm.~14.112, Cor.~14.115}. (c): \Hart{Prop.~III.9.5}. (d): \Hart{Ex.~III.10.9}, \GWa{Thm.~14.128}. Idea of (d): let $t_1,\dots,t_n$ generate the maximal ideal of the regular local ring $\OO_{Y,y}$, $n=\dim\OO_{Y,y}$. The assumption on dimensions says that $\dim\OO_{X,x}/(t_1,\dots,t_n)=\dim\OO_{X,x}-n$. In a Cohen--Macaulay ring this forces $t_1,\dots,t_n$ to be a regular sequence. So the Koszul complex of the $t_i$, which resolves $k(y)$ over $\OO_{Y,y}$, stays exact after $\otimes\,\OO_{X,x}$. Hence $\operatorname{Tor}_1(\OO_{X,x},k(y))=0$, and the local criterion of flatness applies.
+\begin{plan}
+(a) is the inequality $\dim B\le\dim A+\dim B/\m B$ for local homomorphisms, with equality in the flat case, applied at a well chosen point. (b) follows with generic flatness. (c) is an induction on $\dim X$, since by (b) the dimension can jump only over a smaller closed subset. (d) The condition on the dimension says that a regular system of parameters at $y$ becomes a regular sequence at $x$. So the Koszul resolution of $k(y)$ stays exact after tensoring with $\OO_{X,x}$, and the local criterion of flatness applies.
+\end{plan}
+\begin{proof}
+\emph{A formula.} Let $x\in X$ with $y=f(x)$, and let $x$ be closed in $X_y$. Then $k(x)/k(y)$ is finite, so $\trdeg_kk(x)=\trdeg_kk(y)$. By \cref{ftalg}(c) $\dim\OO_{X,x}=\dim X-\trdeg_kk(x)$ and $\dim\OO_{Y,y}=\dim Y-\trdeg_kk(y)$. So
+\begin{equation}\label{fibformula}
+\dim\OO_{X,x}-\dim\OO_{Y,y}=e .
+\end{equation}
+
+(a) Let $Z$ be an irreducible component of $X_y$ and $x\in Z$ a closed point of $X_y$ that lies on no other component. Then $\dim Z=\dim\OO_{X_y,x}$, and $\OO_{X_y,x}=\OO_{X,x}/\m_y\OO_{X,x}$. By \cref{dimension}(c) and \eqref{fibformula} $\dim Z\geq\dim\OO_{X,x}-\dim\OO_{Y,y}=e$, with equality if $f$ is flat.
+
+(b) By \cref{genericflat} $f$ is flat over a dense open $U$. Apply (a).
+
+(c) We use induction on $\dim X$. For $n\le e$ we have $X_n=X$ by (a). Let $n>e$ and let $U$ be as in (b), $C=Y\setminus U$. Then $X_n\subset f\inv(C)$. Let $X_1',\dots,X_r'$ be the irreducible components of $f\inv(C)$ with reduced structure, and $Y'_i=\overline{f(X'_i)}$. For $x\in f\inv(C)$ the fibre $X_{f(x)}$ is the union of the fibres of those $X'_i\to Y'_i$, so $\dim_xX_{f(x)}=\max_{i:x\in X'_i}\dim_x(X'_i)_{f(x)}$. So $X_n=\bigcup_i(X_i')_n$, and these sets are closed by induction, since $\dim X_i'<\dim X$. If $f$ is proper, then $\{y:\dim X_y\geq n\}=f(X_n)$ is closed.
+
+(d) By \cref{flatfacts}(a) it is enough to consider a closed point $x$ of $X$. Then $y=f(x)$ is closed (its residue field is contained in the finite extension $k(x)$ of $k$). Let $A=\OO_{Y,y}$, $B=\OO_{X,x}$ and $n=\dim A$. As $A$ is regular, $\m_A=(t_1,\dots,t_n)$. We have $B/(t_1,\dots,t_n)B=\OO_{X_y,x}$, of dimension $\le e=\dim B-n$. So $t_1,\dots,t_n$ can be extended by $\dim B-n$ elements to a system of parameters of $B$. As $B$ is Cohen--Macaulay, $t_1,\dots,t_n$ is a $B$-regular sequence (\cref{regular}(d)). By \cref{koszul} the Koszul complex $K_\bullet(t_1,\dots,t_n)$ over $A$ is a free resolution of $k(y)=A/\m_A$, and $K_\bullet\otimes_AB$ is the Koszul complex over $B$, which is a resolution of $B/\m_AB$. So $\Tor_1^A(k(y),B)=H_1(K_\bullet\otimes_AB)=0$. By the local criterion (\cref{flatalg}(d)) $B$ is flat over $A$.
 \end{proof}
 
 \begin{wrong}
 \begin{itemize}
-\item The blow-up $\mathrm{Bl}_0\A^2\to\A^2$ is birational, with fibre $\P^1$ over $0$. The fibre dimension jumps, so it is not flat.
-\item In (d) $Y$ must be regular: the normalisation of the node is finite, with smooth source, and is not flat.
-\item In (d) $X$ must be Cohen--Macaulay: two planes in $\A^4$ meeting in a point, mapped isomorphically to $\A^2$ each. This is finite and not flat, see \cref{ex:twoplanes}.
+\item The blow-up of the origin, $\{((x,y),(u:v)):xv=yu\}\subset\A^2\times\P^1$ with its projection to $\A^2$, is birational with fibre $\P^1$ over $0$. The fibre dimension jumps, so it is not flat.
+\item In (d) $Y$ must be regular: the normalisation of the node is finite, with regular source, and is not flat.
+\item In (d) $X$ must be Cohen--Macaulay: take two planes in $\A^4$ meeting in a point, each mapped isomorphically to $\A^2$. This is finite and not flat, see \cref{ex:twoplanes}.
 \end{itemize}
 \end{wrong}
 
 \section{Homomorphisms are flat}
 
 \begin{theorem}\label{homflat}
-Let $f\colon G\to H$ be a surjective homomorphism of group schemes of finite type over $k$, with $H$ a variety. Then $f$ is flat, and every fibre of $f_{\kbar}$ over a closed point is isomorphic to $(\Ker f)_{\kbar}$. In particular, if $G$ is a variety too, then $\dim G=\dim H+\dim\Ker f$.
+Let $f\colon G\to H$ be a surjective homomorphism of group schemes of finite type over $k$, with $H$ a variety. Then $f$ is flat, and every fibre of $f_{\kbar}$ over a closed point is isomorphic to $(\Ker f)_{\kbar}$. If $G$ is a variety too, then $\dim G=\dim H+\dim\Ker f$, and $\Ker f$ has pure dimension.
 \end{theorem}
+\begin{plan}
+$f$ is flat over a non-empty open set by generic flatness. Translate this open set by elements of $G$.
+\end{plan}
 \begin{proof}
-Flatness of $f$ follows from flatness of $f_{\kbar}$, because $k\to\kbar$ is faithfully flat. So let $k=\kbar$. By \cref{genericflat} there is a non-empty open $U\subset H$ with $f$ flat over $U$. For $g\in G(k)$ we have
+By \cref{flatfacts}(e) we may assume $k=\kbar$. By \cref{genericflat} there is a non-empty open $U\subset H$ with $f$ flat over $U$. For $g\in G(k)$ we have a commutative diagram
 \[
 \begin{tikzcd}
 G\arrow[r,"t_g","\sim"']\arrow[d,"f"'] & G\arrow[d,"f"]\\
-H\arrow[r,"t_{f(g)}","\sim"'] & H
+H\arrow[r,"t_{f(g)}","\sim"'] & H ,
 \end{tikzcd}
 \]
-so $f$ is flat over $t_{f(g)}(U)$ as well. As $f$ is surjective on $k$-points, the union of these sets is translation-invariant, so it is $H$ by \cref{homog}. The same diagram identifies the fibre over $f(g)$ with the fibre over $e$, which is $\Ker f$. The dimension formula is \cref{fibredim}(c).
+so $f$ is flat over $t_{f(g)}(U)$ as well. By \cref{surjkpoints} $f$ is surjective on $k$-points. So the union of these open sets is invariant under all translations of $H$, and it is $H$ by \cref{homog}. The same diagram identifies the fibre over $f(g)$ with the fibre over $e$, which is $\Ker f$. The dimension formula is \cref{fibredim}(a).
 \end{proof}
 
 \begin{hyp}
 $H$ is reduced: generic flatness needs an integral base. The inclusion $\{0\}\hookrightarrow\alpha_p$ is a surjective homomorphism of group schemes and is not flat, because $k$ is not a free $k[t]/(t^p)$-module.
 \end{hyp}
 
-Note that flat does not mean smooth: the Frobenius $\Ga\to\Ga$ is flat of degree $p$, and all its fibres are $\Spec k[t]/(t^p)$.
+Flat does not mean ``without ramification'': the Frobenius $\Ga\to\Ga$ is flat of degree $p$, and all its fibres over $\kbar$-points are $\Spec\kbar[t]/(t^p)$.
 
 \section{Degree}
 
-\begin{definition}
-Let $f\colon X\to Y$ be a dominant morphism of varieties of the same dimension. Its \emph{degree} is $\deg f=[k(X):k(Y)]$. The extension $k(X)/k(Y)$ has a separable degree and an inseparable degree, with $\deg f=\deg_sf\cdot\deg_if$. The map $f$ is \emph{separable} if $\deg_if=1$.
-\end{definition}
+The degree of a generically finite morphism, its separable degree, and ``separable'' were defined in \cref{def:degree}.
 
 \begin{proposition}\label{degreefibre}
-Let $f\colon X\to Y$ be a finite surjective morphism of varieties over $k=\kbar$, of degree $d$.
+Let $f\colon X\to Y$ be a finite surjective morphism of varieties over $k$, of degree $d$.
 \begin{enumerate}
-\item If $f$ is flat, then $f_*\OO_X$ is locally free of rank $d$, and every fibre $X_y=\Spec R_y$ has $\dim_kR_y=d$. So each fibre has $d$ points counted with the multiplicities $\dim_k\OO_{X_y,x}$.
-\item There is a dense open $U\subset Y$ such that for $y\in U(k)$ the fibre has exactly $\deg_sf$ points.
+\item If $f$ is flat, then $f_*\OO_X$ is locally free of rank $d$, and every fibre $X_y=\Spec R_y$ has $\dim_{k(y)}R_y=d$. So for $k=\kbar$ each fibre over a closed point has $d$ points counted with the multiplicities $\dim_k\OO_{X_y,x}$.
+\item Let $k=\kbar$. There is a dense open $U\subset Y$ such that for $y\in U(k)$ the fibre has exactly $\deg_sf$ points.
 \end{enumerate}
 \end{proposition}
+\begin{plan}
+(a) A finite flat module is locally free, and its rank is seen at the generic point. (b) After shrinking $Y$ the map factors as $X\to X'\to Y$, where $X'\to Y$ is given by one separable polynomial with invertible discriminant, and $X\to X'$ by extracting $p$-power roots.
+\end{plan}
 \begin{proof}
-(a) $f_*\OO_X$ is coherent and flat, hence locally free, and its rank can be computed at the generic point of $Y$, where the fibre is $k(X)$. Now restrict to $y$.
+(a) $f_*\OO_X$ is locally free by \cref{flatfacts}(c). Its rank is its dimension at the generic point, where the fibre is $k(X)$ (see the proof of \cref{degpullback}). Now restrict to $y$.
 
-(b) Let $K$ be the separable closure of $k(Y)$ in $k(X)$, and factor $f$ over a dense open as $X\to X'\to Y$ with $k(X')=K$. After shrinking $Y$, the map $X\to X'$ is given by adjoining $p$-power roots, so it is bijective on $k$-points. And $X'\to Y$ is given by one separable monic polynomial $P(T)$ of degree $\deg_sf$. Where its discriminant is non-zero, $P$ has $\deg_sf$ different roots.
+(b) We may assume $Y=\Spec A$, $X=\Spec B$. Let $F=k(Y)$ and let $K$ be the separable closure of $F$ in $k(X)$, $m=[K:F]=\deg_sf$. By \cref{fields}(a) $K=F(\theta)$, and $\theta$ is a root of an irreducible separable monic polynomial $P\in F[T]$ of degree $m$. We have $k(X)=B\otimes_AF$. So after replacing $A$ by $A_a$ for some $a\neq0$ we may assume: $\theta\in B$; $P\in A[T]$; the discriminant of $P$, a non-zero element of $F$, is a unit in $A$. Then $A[\theta]\cong A[T]/(P)$, because $A[T]/(P)$ is free over $A$ and embeds into $F[T]/(P)=K$. Let $b_1,\dots,b_r$ generate $B$ as an $A$-algebra. As $k(X)/K$ is purely inseparable, there is a power $q$ of the characteristic (with $q=1$ in characteristic $0$) such that $b_j^q\in K$ for all $j$. After inverting another element of $A$ we have $b_j^q\in A[\theta]$.
+
+Let $y\in Y(k)$. The points of $\Spec A[\theta]$ over $y$ are the roots of the polynomial $\bar P\in k[T]$ obtained by reducing $P$ modulo $\m_y$. Its discriminant is non-zero, so there are exactly $m$. Over each of these points there is a point of $\Spec B$, because $B$ is integral over $A[\theta]$. There is only one: a $k$-point of $\Spec B$ is determined by the values of $b_1,\dots,b_r$, and the $q$-th powers of these values are determined by the point of $\Spec A[\theta]$. In a field of characteristic $p$ $q$-th roots are unique.
 \end{proof}
 
 \begin{example}\label{degreeexamples}
@@ -125,22 +189,25 @@ Let $f\colon X\to Y$ be a homomorphism of abelian varieties. The following are e
 \item $\dim X=\dim Y$ and $\Ker f$ is finite.
 \item $f$ is finite, flat and surjective.
 \end{enumerate}
-If they hold, $f$ is called an \emph{isogeny}, and $\deg f$ is the order of $\Ker f$, i.e.\ $\dim_k\Gamma(\Ker f,\OO)$.
+If they hold, $f$ is called an \defn{isogeny}. Then $\deg f=\dim_k\Gamma(\Ker f,\OO)$ is the order of $\Ker f$.
 \end{theorem}
+\begin{plan}
+The image of $f$ is an abelian subvariety $Y'$, and $X\to Y'$ is flat, so $\dim X=\dim Y'+\dim\Ker f$. This gives (a)--(c). For (d) use that a proper morphism with finite fibres is finite.
+\end{plan}
 \begin{proof}
-All statements may be checked over $\kbar$. The image $f(X)$ is closed since $X$ is proper, and irreducible. With its reduced structure it is an abelian subvariety $Y'\subset Y$, and $\dim X=\dim Y'+\dim\Ker f$ by \cref{homflat} applied to $X\to Y'$. As $Y$ is irreducible, $f$ is surjective if and only if $\dim Y'=\dim Y$. So any two of ``surjective'', ``$\dim\Ker f=0$'' and ``$\dim X=\dim Y$'' imply the third, which gives (a)$\Leftrightarrow$(b)$\Leftrightarrow$(c).
+By \cref{imageAV} the image of $f$ is an abelian subvariety $Y'\subset Y$ with underlying set $f(X)$, and $X\to Y'$ is a surjective homomorphism. By \cref{homflat} $\dim X=\dim Y'+\dim\Ker f$. As $Y$ is irreducible, $f$ is surjective if and only if $\dim Y'=\dim Y$. And $\Ker f$ is finite if and only if $\dim\Ker f=0$ (\cref{finitefibre}). So any two of ``$f$ is surjective'', ``$\Ker f$ is finite'' and ``$\dim X=\dim Y$'' imply the third, which gives (a)$\Leftrightarrow$(b)$\Leftrightarrow$(c).
 
-(a)$\Rightarrow$(d): $f$ is flat by \cref{homflat}, it is proper, and all fibres over closed points are finite, being translates of the kernel. So $f$ is finite by \cref{zmt}. (d)$\Rightarrow$(a) is clear. Finally $\deg f$ is the dimension of every fibre by \cref{degreefibre}(a), in particular of $\Ker f$.
+(a)$\Rightarrow$(d): $f$ is flat by \cref{homflat}, and it is proper by \cref{properfacts}(b). The fibres of $f_{\kbar}$ over closed points are isomorphic to $(\Ker f)_{\kbar}$, so they are finite. By \cref{closedfibres} all fibres of $f_{\kbar}$ are finite, and then also those of $f$, since $X_{\kbar}\to X$ is surjective. So $f$ is finite by \cref{zmt}. (d)$\Rightarrow$(a): the kernel is a fibre of a finite morphism. Finally, by \cref{degreefibre}(a) $\deg f$ is the dimension of the coordinate ring of every fibre, in particular of $\Ker f=X_0$.
 \end{proof}
 
-\begin{proposition}[The fibre product of an isogeny]\label{torsor}
-Let $f\colon X\to Y$ be a homomorphism of group schemes with kernel $N$. Then
+\begin{proposition}[The fibre product of a homomorphism]\label{torsor}
+Let $f\colon X\to Y$ be a homomorphism of group schemes over $S$ with kernel $N$. Then
 \[
-X\times N\iso X\times_YX,\qquad (x,a)\mapsto(x,xa).
+X\times_S N\iso X\times_YX,\qquad (x,a)\mapsto(x,xa).
 \]
 \end{proposition}
 \begin{proof}
-For $x,x'\in X(T)$ we have $f(x)=f(x')$ if and only if $x\inv x'\in N(T)$. By Yoneda this is an isomorphism of schemes.
+For $x,x'\in X(T)$ we have $f(x)=f(x')$ if and only if $a=x\inv x'\in N(T)$. So the map is bijective on $T$-valued points for all $T$, and it is an isomorphism by \cref{yoneda}.
 \end{proof}
 
 This formula says that $X\to Y$ is a ``principal bundle'' with group $N$. It is the reason why descent along an isogeny can be expressed by an action of the kernel (\cref{ch:descent}).

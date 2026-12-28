@@ -1,27 +1,124 @@
 \chapter{Cohomology of coherent sheaves}\label{ch:coh}
 
-\section{What cohomology is for}
+\section{Definition, and what cohomology is for}
 
-Let $0\to\cF'\to\cF\to\cF''\to0$ be exact on $X$ and $s\in H^0(X,\cF'')$. Locally $s$ lifts to $\cF$. Two local lifts $s_i,s_j$ on $U_i,U_j$ differ by $s_i-s_j\in\cF'(U_i\cap U_j)$. These differences form a Čech $1$-cocycle, and its class
+\begin{definition}\label{def:coh}
+Let $X$ be a topological space and $\cF$ a sheaf of abelian groups on $X$. The \defn[cohomology of a sheaf]{cohomology groups} $H^i(X,\cF)$, $i\geq0$, are the values at $\cF$ of the right derived functors of $\Gamma(X,-)$: choose an exact sequence $0\to\cF\to I^0\to I^1\to\cdots$ with injective sheaves $I^j$ (\cref{acyclic}), then $H^i(X,\cF)=H^i(\Gamma(X,I^\bullet))$. For a continuous map $f\colon X\to Y$ the \defn{higher direct images} $R^if_*\cF$ are the values of the right derived functors of $f_*$, i.e.\ the cohomology sheaves of $f_*I^\bullet$.
+\end{definition}
+
+So $H^0(X,\cF)=\Gamma(X,\cF)$, and a short exact sequence $0\to\cF'\to\cF\to\cF''\to0$ gives a long exact sequence
 \[
-\delta(s)\in H^1(X,\cF')
+0\to H^0(X,\cF')\to H^0(X,\cF)\to H^0(X,\cF'')\xto{\delta}H^1(X,\cF')\to H^1(X,\cF)\to\cdots.
 \]
-vanishes if and only if the lifts can be corrected to agree. So $H^1$ is the group of \emph{obstructions to lifting}. In this course almost every use of $H^1$ is of this type: lifting a trivialisation of a line bundle over an infinitesimal thickening.
+If $X$ is a scheme and $\cF$ an $\OO_X$-module, then $H^i(X,\cF)$ is a $\Gamma(X,\OO_X)$-module. We need three general remarks.
 
-\begin{theorem}[Affine vanishing and Čech cohomology]\label{cech}
-Let $X$ be a separated noetherian scheme and $\cF$ quasi-coherent.
+\begin{lemma}\label{localvanish}
 \begin{enumerate}
-\item If $X$ is affine, then $H^i(X,\cF)=0$ for $i>0$.
-\item If $\cU=(U_0,\dots,U_n)$ is an affine open cover of $X$, then $H^i(X,\cF)$ is the cohomology of the Čech complex
-\[
-C^p(\cU,\cF)=\prod_{i_0<\dots<i_p}\cF(U_{i_0}\cap\dots\cap U_{i_p}).
-\]
-In particular $H^i(X,\cF)=0$ for $i>n$.
+\item Let $i\ge1$, $c\in H^i(X,\cF)$ and $x\in X$. There is an open neighbourhood $U$ of $x$ with $c|_U=0$ in $H^i(U,\cF)$.
+\item $R^if_*\cF$ is the sheaf associated with $V\mapsto H^i(f\inv(V),\cF)$.
+\item There is a spectral sequence $H^p(Y,R^qf_*\cF)\Rightarrow H^{p+q}(X,\cF)$, so \cref{leray} applies to $G=f_*$, $F=\Gamma(Y,-)$, $FG=\Gamma(X,-)$. In particular, if $R^qf_*\cF=0$ for all $q\geq1$, then $H^p(X,\cF)=H^p(Y,f_*\cF)$.
 \end{enumerate}
-\end{theorem}
-\begin{proof}[Reference and idea]
-\Hart{Thm.~III.3.5, Thm.~III.4.5}. The algebraic heart is: for $X=\Spec A$ and a cover by $D(f_i)$ the augmented complex $0\to M\to\prod M_{f_i}\to\prod M_{f_if_j}\to\cdots$ is exact. Exactness can be checked after localising at each prime $\mathfrak p$. Some $f_r\notin\mathfrak p$, so $M_{f_r}$ and $M$ have the same localisation, and then $(hc)_{i_0\dots i_{p-1}}=c_{r\,i_0\dots i_{p-1}}$ is a contracting homotopy. Part (b) uses that all intersections of the $U_i$ are affine, and this is where separatedness enters.
+\end{lemma}
+\begin{proof}
+(a) The restriction of an injective sheaf to an open set $U$ is injective \Hart{Lemma III.6.1}, so $H^i(U,\cF)=H^i(\Gamma(U,I^\bullet))$. $c$ is represented by $z\in\Gamma(X,I^i)$ with $dz=0$. As $I^{i-1}\to I^i\to I^{i+1}$ is an exact sequence of sheaves, $z=dy$ on a neighbourhood $U$ of $x$. (b) The $i$-th cohomology sheaf of $f_*I^\bullet$ is associated with $V\mapsto H^i(\Gamma(f\inv V,I^\bullet))$. (c) $f_*$ takes injective sheaves to injective sheaves, because it has the exact left adjoint $f\inv$.
 \end{proof}
+
+\paragraph{What $H^1$ measures.} Let $0\to\cF'\to\cF\to\cF''\to0$ be exact and $s\in H^0(X,\cF'')$. Locally $s$ lifts to $\cF$. Two local lifts $s_i,s_j$ on $U_i,U_j$ differ by $s_j-s_i\in\cF'(U_i\cap U_j)$. The lifts can be corrected by elements of $\cF'(U_i)$ to agree if and only if $\delta(s)\in H^1(X,\cF')$ is $0$. So $H^1$ is the group of \emph{obstructions to lifting}. In this course almost every use of $H^1$ is of this type: lifting a trivialisation of a line bundle over an infinitesimal thickening.
+
+\section{Affine schemes and Čech cohomology}
+
+\begin{theorem}[Vanishing on affine schemes]\label{affinevanish}
+Let $X=\Spec A$ be a noetherian affine scheme and $\cF$ quasi-coherent. Then $H^i(X,\cF)=0$ for all $i\ge1$.
+\end{theorem}
+\begin{plan}
+Let $c\in H^i(X,\cF)$. It vanishes on the members of a cover by basic open sets $D(f_l)$. Embed $\cF$ in the sum $\cG$ of the sheaves $j_{l*}(\cF|_{D(f_l)})$. This is a quasi-coherent sheaf in which $c$ dies. The quotient $\cG/\cF$ is quasi-coherent, and $\Gamma$ is exact on quasi-coherent sheaves on an affine scheme. So induction on $i$ shows that $H^i(X,\cF)\to H^i(X,\cG)$ is injective.
+\end{plan}
+\begin{proof}
+We use induction on $i\ge1$, and assume that $H^q(X',\cF')=0$ for all noetherian affine $X'$, all quasi-coherent $\cF'$ and $1\le q<i$. Let $\cF=\widetilde M$ and $c\in H^i(X,\cF)$. By \cref{localvanish}(a) there are $f_1,\dots,f_r\in A$ generating the unit ideal such that $c|_{D(f_l)}=0$ for all $l$. Let $j_l\colon D(f_l)\to X$ be the inclusion and $\cG=\bigoplus_lj_{l*}(\cF|_{D(f_l)})$. This is the quasi-coherent sheaf associated with $\bigoplus_lM_{f_l}$. The map $\cF\to\cG$ is injective, since the $D(f_l)$ cover $X$. Let $\mathcal Q$ be its cokernel, a quasi-coherent sheaf. In the exact sequence
+\[
+H^{i-1}(X,\cG)\to H^{i-1}(X,\mathcal Q)\to H^i(X,\cF)\to H^i(X,\cG)
+\]
+the first map is surjective: for $i=1$ because $\bigoplus M_{f_l}\to\Gamma(X,\mathcal Q)=(\bigoplus M_{f_l})/M$ is surjective, and for $i>1$ because $H^{i-1}(X,\mathcal Q)=0$ by induction. So $H^i(X,\cF)\to H^i(X,\cG)=\bigoplus_lH^i(X,j_{l*}(\cF|_{D(f_l)}))$ is injective, and we have to show that $c$ maps to $0$ on the right.
+
+Let $j=j_l$ and $D=D(f_l)$. For $1\le q<i$ we have $R^qj_*(\cF|_D)=0$: by \cref{localvanish}(b) it is associated with $V\mapsto H^q(D\cap V,\cF)$, and for $V=D(g)$ the scheme $D\cap V=D(f_lg)$ is affine, so this is $0$ by induction. So by \cref{leray}(c) the map $H^i(X,j_*(\cF|_D))\to H^i(D,\cF)$ is injective. The image of $c$ in $H^i(D,\cF)$ is $c|_D=0$. So $c$ maps to $0$ in $H^i(X,j_*(\cF|_D))$.
+\end{proof}
+
+\begin{definition}
+Let $\cU=(U_0,\dots,U_n)$ be a finite open cover of $X$ and $\cF$ a sheaf of abelian groups. For $I=\{i_0<\dots<i_p\}$ let $U_I=U_{i_0}\cap\dots\cap U_{i_p}$. The \defn{Čech complex} $C^\bullet(\cU,\cF)$ is
+\[
+C^p(\cU,\cF)=\prod_{i_0<\dots<i_p}\cF(U_{i_0\dots i_p}),\qquad (dc)_{i_0\dots i_{p+1}}=\sum_{j=0}^{p+1}(-1)^jc_{i_0\dots\widehat{i_j}\dots i_{p+1}}|_{U_{i_0\dots i_{p+1}}} .
+\]
+One checks $d^2=0$. The cohomology of this complex is denoted by $\Hc^p(\cU,\cF)$. We extend the notation to all sequences of indices by $c_{\sigma(i_0)\dots\sigma(i_p)}=\operatorname{sgn}(\sigma)c_{i_0\dots i_p}$, and $c_{i_0\dots i_p}=0$ if two indices are equal.
+\end{definition}
+
+\begin{theorem}[Čech cohomology]\label{cech}
+Let $X$ be a separated noetherian scheme, $\cF$ quasi-coherent and $\cU=(U_0,\dots,U_n)$ an affine open cover. Then $H^i(X,\cF)\cong\Hc^i(\cU,\cF)$ for all $i$, functorially in $\cF$. In particular $H^i(X,\cF)=0$ for $i>n$.
+\end{theorem}
+\begin{plan}
+Make the Čech complex into a complex of sheaves $\mathcal C^p$. We show that $0\to\cF\to\mathcal C^0\to\mathcal C^1\to\cdots$ is exact, by an explicit homotopy, and that the $\mathcal C^p$ are acyclic, by the vanishing theorem. Then \cref{acyclic} says that the global sections of $\mathcal C^\bullet$ compute $H^i(X,\cF)$.
+\end{plan}
+\begin{proof}
+For an index set $I$ let $j_I\colon U_I\to X$ be the inclusion. Let $\mathcal C^p=\prod_{|I|=p+1}j_{I*}(\cF|_{U_I})$ with the differential given by the formula above. Then $\Gamma(X,\mathcal C^\bullet)=C^\bullet(\cU,\cF)$.
+
+\emph{Exactness.} Let $x\in X$ and choose $r$ with $x\in U_r$. Let $V\subset U_r$ be an open neighbourhood of $x$. For $c\in\mathcal C^p(V)$, $p\ge1$, put $(hc)_{i_0\dots i_{p-1}}=c_{r\,i_0\dots i_{p-1}}$. This makes sense because $V\cap U_{ri_0\dots i_{p-1}}=V\cap U_{i_0\dots i_{p-1}}$. We compute
+\[
+(dhc)_{i_0\dots i_p}=\sum_j(-1)^jc_{r\,i_0\dots\widehat{i_j}\dots i_p},\qquad
+(hdc)_{i_0\dots i_p}=(dc)_{r\,i_0\dots i_p}=c_{i_0\dots i_p}-\sum_j(-1)^jc_{r\,i_0\dots\widehat{i_j}\dots i_p}.
+\]
+So $dh+hd=\id$ on $\mathcal C^p(V)$ for $p\geq1$, and $dc=0$ implies $c=d(hc)$. For $p=0$, $dc=0$ says that the $c_i$ agree on overlaps, so $c$ comes from a unique section of $\cF$. So the sequence $0\to\cF\to\mathcal C^0\to\cdots$ is exact on stalks.
+
+\emph{Acyclicity.} Let $j=j_I$. As $X$ is separated, $U_I\cap V$ is affine for every affine open $V\subset X$ (\cref{sepexamples}(c)). By \cref{localvanish}(b) and \cref{affinevanish} $R^qj_*(\cF|_{U_I})=0$ for $q\geq1$. By \cref{localvanish}(c) $H^i(X,j_*(\cF|_{U_I}))=H^i(U_I,\cF)=0$ for $i\ge1$.
+
+Now \cref{acyclic} gives $H^i(X,\cF)=H^i(\Gamma(X,\mathcal C^\bullet))$.
+\end{proof}
+
+\begin{hyp}
+Quasi-coherence makes the sheaves acyclic on affines. Separatedness makes the intersections $U_I$ affine. Without it one can still compute with covers, but the $U_I$ have cohomology of their own.
+\end{hyp}
+
+\begin{theorem}[Serre's criterion]\label{serreaffine}
+Let $X$ be a noetherian scheme with $H^1(X,\cI)=0$ for all coherent ideal sheaves $\cI\subset\OO_X$. Then $X$ is affine.
+\end{theorem}
+\begin{plan}
+Use $H^1=0$ to construct global functions $f_i$ such that the sets $X_{f_i}$ are affine and cover $X$. Use $H^1=0$ again to see that the $f_i$ generate the unit ideal of $\Gamma(X,\OO_X)$. Then \cref{affinecrit} applies.
+\end{plan}
+\begin{proof}
+\emph{Step 1.} Let $x$ be a closed point, $U$ an affine open neighbourhood, $Y=X\setminus U$. Let $\cI$ and $\cI'$ be the ideal sheaves of the reduced closed subschemes $Y$ and $Y\cup\{x\}$. Then $\cI/\cI'$ is the skyscraper sheaf $k(x)$ at $x$. As $H^1(X,\cI')=0$, there is $f\in\Gamma(X,\cI)\subset\Gamma(X,\OO_X)$ with $f(x)=1$. As $f$ vanishes on $Y$, $X_f\subset U$, and $X_f=U_f$ is affine.
+
+Every non-empty closed subset of a noetherian scheme contains a closed point of $X$. So the $X_f$ cover $X$, and finitely many $X_{f_1},\dots,X_{f_r}$ suffice.
+
+\emph{Step 2.} The map $\OO_X^r\to\OO_X$, $(a_i)\mapsto\sum a_if_i$, is surjective, since at every point some $f_i$ is a unit. Let $\mathcal K$ be its kernel, and filter it by $\mathcal K_j=\mathcal K\cap\OO_X^j$, where $\OO_X^j\subset\OO_X^r$ is given by the first $j$ coordinates. Then $\mathcal K_j/\mathcal K_{j-1}\subset\OO_X^j/\OO_X^{j-1}=\OO_X$ is a coherent ideal sheaf. By induction on $j$, $H^1(X,\mathcal K_j)=0$, so $H^1(X,\mathcal K)=0$ and $\Gamma(X,\OO_X)^r\to\Gamma(X,\OO_X)$ is surjective. So the $f_i$ generate the unit ideal, and $X$ is affine by \cref{affinecrit}.
+\end{proof}
+
+\begin{proposition}[Tools]\label{tools}
+Let $f\colon X\to Y$ be a separated morphism of finite type of noetherian schemes and $\cF$ quasi-coherent on $X$.
+\begin{enumerate}
+\item If $Y=\Spec A$, then $R^if_*\cF$ is the quasi-coherent sheaf associated with the $A$-module $H^i(X,\cF)$. So for general $Y$ all $R^if_*\cF$ are quasi-coherent.
+\item If $f$ is affine, in particular if $f$ is finite, then $R^if_*\cF=0$ for $i\ge1$ and $H^i(X,\cF)=H^i(Y,f_*\cF)$ for all $i$.
+\item \emph{(Projection formula.)} If $\cE$ is locally free of finite rank on $Y$, then $R^if_*(\cF\otimes f^*\cE)\cong R^if_*(\cF)\otimes\cE$.
+\item \emph{(Flat base change.)} Let $u\colon Y'\to Y$ be flat with $Y'$ noetherian, $X'=X\times_YY'$, $f'\colon X'\to Y'$ and $u'\colon X'\to X$ the projections. Then $u^*R^if_*\cF\cong R^if'_*(u'^*\cF)$.
+\end{enumerate}
+\end{proposition}
+\begin{plan}
+Compute everything with the Čech complex of a finite affine cover. Localisation and flat base change are exact, so they commute with the cohomology of complexes.
+\end{plan}
+\begin{proof}
+Let $Y=\Spec A$ and let $\cU$ be a finite affine cover of $X$. If $A\to A'$ is a flat homomorphism of noetherian rings and $X'=X_{A'}$, then the $(U_i)_{A'}$ form an affine cover of $X'$, and $\cF(U_I)\otimes_AA'$ are the sections of $u'^*\cF$ on $(U_I)_{A'}$. So the Čech complex of $u'^*\cF$ is $C^\bullet(\cU,\cF)\otimes_AA'$, and as $A'$ is flat,
+\begin{equation}\label{fbc}
+H^i(X_{A'},u'^*\cF)=H^i(X,\cF)\otimes_AA'.
+\end{equation}
+
+(a) By \cref{localvanish}(b) $R^if_*\cF$ is associated with $D(a)\mapsto H^i(X_a,\cF)=H^i(X,\cF)\otimes_AA_a$, by \eqref{fbc} with $A'=A_a$. (d) is local on $Y$ and $Y'$, so it follows from \eqref{fbc} and (a). (b) For $V\subset Y$ affine, $H^i(f\inv(V),\cF)=0$ for $i\geq1$ by \cref{affinevanish}, so $R^if_*\cF=0$ by \cref{localvanish}(b). Then use \cref{localvanish}(c). (c) There is a natural map from right to left: a section $e\in\cE(V)$ defines $\cF\to\cF\otimes f^*\cE$ on $f\inv(V)$, hence a map on $R^if_*$. That it is an isomorphism is a local question on $Y$, so we may take $\cE=\OO_Y^r$, where it is clear.
+\end{proof}
+
+\begin{corollary}\label{flatbc}
+Let $X$ be separated of finite type over $k$, $\cF$ quasi-coherent on $X$ and $B$ a noetherian $k$-algebra. Then $H^i(X_B,\cF_B)=H^i(X,\cF)\otimes_kB$. If $X$ is a complete variety and $T$ is a noetherian $k$-scheme with projection $p_T\colon X\times T\to T$, then $p_{T*}\OO_{X\times T}=\OO_T$ and $\Gamma(X\times T,\OO)=\Gamma(T,\OO)$.
+\end{corollary}
+\begin{proof}
+Every $k$-algebra is flat over $k$, so the first claim is \eqref{fbc}. For the second let $\Spec B\subset T$ be affine open. Then $\Gamma(X\times\Spec B,\OO)=\Gamma(X,\OO_X)\otimes_kB=B$ by \cref{globalfunctions}.
+\end{proof}
+
+\section{Projective space}
 
 \begin{example}[The computation behind everything]\label{p1coh}
 Cover $\P^1$ by $U_0=\Spec k[t]$, $U_1=\Spec k[t\inv]$. For $\OO(d)$ the Čech complex is
@@ -42,31 +139,189 @@ The image is spanned by $t^n$ with $n\ge0$ and by $t^n$ with $n\le d$. So $H^0(\
 \end{example}
 
 \begin{theorem}\label{pncoh}
-On $\P^n_k$, $n\ge1$: $H^0(\OO(d))$ is the space of homogeneous polynomials of degree $d$. $H^n(\OO(d))$ has as basis the monomials $x_0^{a_0}\cdots x_n^{a_n}$ of degree $d$ with all $a_i\le-1$. All other $H^i(\OO(d))$ vanish. In particular $\dim H^0(\OO(d))=\binom{n+d}n$ for $d\ge0$, and $\dim H^n(\OO(d))=\dim H^0(\OO(-d-n-1))$. \Hart{Thm.~III.5.1}
-\end{theorem}
-
-\section{The standard theorems}
-
-\begin{theorem}[Finiteness]\label{finiteness}
-Let $f\colon X\to S$ be proper, $S$ noetherian, $\cF$ coherent on $X$. Then all $R^if_*\cF$ are coherent. In particular $\dim_kH^i(X,\cF)<\infty$ if $X$ is proper over $k$.
-\end{theorem}
-\noindent References: \Hart{Thm.~III.5.2, III.8.8} for $f$ projective, \GWb{Thm.~23.17}, \Vak{18.9.1} in general. Idea for projective $X\subset\P^n$: write $\cF$ as a quotient of $\bigoplus\OO(-m)$ with coherent kernel $\cG$, and use descending induction on $i$: $H^i$ of the middle term is finite-dimensional by \cref{pncoh}, and $H^{i+1}(\cG)$ by induction. For proper $X$ use Chow's lemma. Properness is needed: $H^1(\A^2\setminus0,\OO)$ is infinite-dimensional (\cref{ex:h1punct}).
-
-\begin{proposition}[Tools]\label{tools}
-Let $f\colon X\to Y$ be a separated morphism of finite type of noetherian schemes, $Y$ separated, $\cF$ quasi-coherent on $X$.
+Let $A$ be a noetherian ring, $n\ge1$, $P=A[x_0,\dots,x_n]$ and $d\in\Z$.
 \begin{enumerate}
-\item If $f$ is affine, in particular if $f$ is finite, then $H^i(X,\cF)=H^i(Y,f_*\cF)$ for all $i$.
-\item \emph{(Projection formula.)} If $\cE$ is locally free of finite rank on $Y$, then $R^if_*(\cF\otimes f^*\cE)=R^if_*(\cF)\otimes\cE$.
-\item \emph{(Flat base change.)}\label{flatbcitem} If $u\colon Y'\to Y$ is flat, with $X'=X\times_YY'$, $f'\colon X'\to Y'$ and $u'\colon X'\to X$, then $u^*R^if_*\cF=R^if'_*(u'^*\cF)$.
+\item $H^0(\P^n_A,\OO(d))=P_d$, the forms of degree $d$.
+\item $H^n(\P^n_A,\OO(d))$ is a free $A$-module with basis the monomials $x_0^{a_0}\cdots x_n^{a_n}$ with $\sum a_i=d$ and all $a_i\le-1$.
+\item $H^i(\P^n_A,\OO(d))=0$ for $i\neq0,n$.
 \end{enumerate}
-\end{proposition}
+In particular, over a field, $\dim H^0(\OO(d))=\binom{n+d}n$ for $d\ge0$, and $\dim H^n(\OO(d))=\dim H^0(\OO(-d-n-1))$.
+\end{theorem}
+\begin{plan}
+Take the Čech complex for the standard cover and all $d$ at once. It is graded by monomials. For each monomial $x^a$ the complex depends only on the set $N$ of indices with $a_i<0$, and it is the complex of a simplex.
+\end{plan}
 \begin{proof}
-(a) For an affine cover $(V_i)$ of $Y$ the cover $(f\inv V_i)$ of $X$ is affine and gives the same Čech complex. (b) is local on $Y$, so we may take $\cE=\OO_Y^r$. (c) is local, so let $Y=\Spec A$, $Y'=\Spec A'$. The Čech complex of $X'$ is $C^\bullet(\cU,\cF)\otimes_AA'$, and exact functors commute with cohomology.
+For $I\subset\{0,\dots,n\}$ non-empty let $x_I=\prod_{i\in I}x_i$. Then $\Gamma(U_I,\OO(d))$ is the part of degree $d$ of $P_{x_I}$. So the Čech complex of $\bigoplus_d\OO(d)$ for the cover $(U_0,\dots,U_n)$ is
+\[
+C^p=\bigoplus_{|I|=p+1}P_{x_I},
+\]
+with restriction maps the inclusions. (On a noetherian space, cohomology of the finite cover commutes with the direct sum over $d$.) $C^p$ is the direct sum of its parts of multidegree $a=(a_0,\dots,a_n)\in\Z^{n+1}$, and $d$ respects this decomposition. Fix $a$ and let $N=\{i:a_i<0\}$. The monomial $x^a$ lies in $P_{x_I}$ if and only if $N\subset I$. So the part of multidegree $a$ is the complex $C_a$ with
+\[
+C_a^p=\bigoplus_{|I|=p+1,\ I\supset N}A .
+\]
+
+\emph{$N=\{0,\dots,n\}$.} Only $I=N$ occurs, and $C_a$ is $A$ in degree $n$.
+
+\emph{$\varnothing\ne N\neq\{0,\dots,n\}$.} Choose $r\notin N$. For $c\in C^p_a$ put $(hc)_{i_0\dots i_{p-1}}=c_{r\,i_0\dots i_{p-1}}$. If $I=\{i_0,\dots,i_{p-1}\}\supset N$, this is defined, and as $N\neq\varnothing$ no term with $I=\varnothing$ is needed. As in the proof of \cref{cech}, $dh+hd=\id$, now in all degrees $p\ge0$ (for $p=0$: $N\subset\{i_0\}$, $hc=c_r=0$, because $\{r\}\not\supset N$, and $hdc=c$). So $C_a$ is exact.
+
+\emph{$N=\varnothing$.} Add a term $A$ in degree $-1$ for $I=\varnothing$. The same homotopy, with any $r$, shows that the enlarged complex is exact. So $H^p(C_a)=0$ for $p>0$ and $H^0(C_a)=A$, embedded diagonally.
+
+Now take the sum over all $a$ with $\sum a_i=d$. $H^0$ has as basis the $x^a$ with all $a_i\geq0$, $H^n$ has as basis the $x^a$ with all $a_i\le-1$, and the rest vanishes. The dimension formulas count monomials: $a_i\mapsto-1-a_i$ is a bijection between the two sets of monomials.
 \end{proof}
 
-\begin{corollary}\label{flatbc}
-For $X$ separated of finite type over $k$, and a $k$-algebra $B$: $H^i(X_B,\cF_B)=H^i(X,\cF)\otimes_kB$. In particular $\Gamma(X\times T,\OO)=\Gamma(T,\OO)$ if $X$ is a complete variety and $T$ is a $k$-scheme, and $p_{T*}\OO_{X\times T}=\OO_T$.
+\section{Finiteness}
+
+Let $A$ be a noetherian ring and $X\subset\P^N_A$ closed. We write $\cF(n)=\cF\otimes\OO(n)|_X$.
+
+\begin{theorem}[Serre]\label{serreproj}
+Let $A$ be noetherian, $X\subset\P^N_A$ a closed subscheme and $\cF$ a coherent sheaf on $X$.
+\begin{enumerate}
+\item There is $n_0$ such that $\cF(n)$ is globally generated for $n\geq n_0$.
+\item $H^i(X,\cF)$ is a finitely generated $A$-module for all $i$.
+\item There is $n_0$ such that $H^i(X,\cF(n))=0$ for all $i\geq1$ and $n\geq n_0$.
+\end{enumerate}
+\end{theorem}
+\begin{plan}
+(a) is \cref{sectionslocal}. For (b) and (c) reduce to $X=\P^N$. By (a) each $\cF$ is a quotient of a sum of sheaves $\OO(-m)$, for which we know everything. Then use descending induction on $i$, starting with $i>N$, where the cohomology is $0$.
+\end{plan}
+\begin{proof}
+(a) The first part of the proof of \cref{ampleeq} works over $A$.
+
+(b), (c) Let $\iota\colon X\to\P^N_A$ be the inclusion. By \cref{tools}(b),(c) we have $H^i(X,\cF(n))=H^i(\P^N_A,(\iota_*\cF)(n))$, and $\iota_*\cF$ is coherent. So let $X=\P^N_A$. For $i>N$ all groups are $0$ by \cref{cech}. Let $i\ge0$ and assume (b), (c) for $i+1$ and all coherent sheaves. By (a) there are $m$ and $r$ and a surjection $\OO^r\to\cF(m)$ (finitely many sections suffice as $\P^N_A$ is quasi-compact), hence an exact sequence
+\[
+0\to\cG\to\OO(-m)^r\to\cF\to0
+\]
+with $\cG$ coherent. After twisting with $\OO(n)$ we get an exact sequence
+\[
+H^i(\OO(n-m))^r\to H^i(\cF(n))\to H^{i+1}(\cG(n)).
+\]
+For $n=0$ the left and the right term are finitely generated, by \cref{pncoh} and by induction, so $H^i(\cF)$ is finitely generated, as $A$ is noetherian. For $i\ge1$ and $n\gg0$ both are $0$, so $H^i(\cF(n))=0$. There are only finitely many $i$, so one $n_0$ works for all.
+\end{proof}
+
+For proper morphisms that are not projective we need one geometric result that we do not prove.
+
+\begin{quoted}[Chow's lemma]\label{chow}
+Let $S$ be noetherian and $X\to S$ proper with $X$ integral. Then there is a closed immersion $X'\hookrightarrow\P^N_S$ with $X'$ integral, and a surjective $S$-morphism $\pi\colon X'\to X$ that is an isomorphism over a non-empty open subset $U\subset X$. \textup{Proof: \GWa{Thm.~13.100}, \Hart{Ex.~II.4.10}.}
+\end{quoted}
+
+\begin{theorem}[Finiteness]\label{finiteness}
+Let $f\colon X\to S$ be proper, $S$ noetherian, $\cF$ coherent on $X$. Then all $R^if_*\cF$ are coherent. In particular $\dim_kH^i(X,\cF)<\infty$ if $X$ is proper over $k$, and $f_*\cF$ is coherent.
+\end{theorem}
+\begin{plan}
+Let $S=\Spec A$. If $\cF$ is a counterexample whose support is as small as possible, then the statement is true for all sheaves with smaller support. So we may change $\cF$ on a smaller closed set. This reduces the theorem to $X$ integral and to \emph{one} sheaf of the same generic rank. Such a sheaf is $\pi_*$ of a twisted sheaf on the projective scheme $X'$ of Chow's lemma.
+\end{plan}
+\begin{proof}
+By \cref{tools}(a) we may assume $S=\Spec A$ and have to show that all $H^i(X,\cF)$ are finitely generated. Call a coherent sheaf \emph{good} if this is true. In an exact sequence $0\to\cF'\to\cF\to\cF''\to0$, if two of the sheaves are good, so is the third.
+
+Suppose that not all coherent sheaves are good. As $X$ is noetherian, there is a closed set $Z$ that is minimal among the supports of coherent sheaves that are not good. So every coherent sheaf with support strictly contained in $Z$ is good. We will show that every coherent $\cF$ with support $Z$ is good, a contradiction.
+
+\emph{Observation.} If $\varphi\colon\cF\to\cG$ is a homomorphism between coherent sheaves with support in $Z$, and $\Ker\varphi$ and $\coker\varphi$ have support strictly smaller than $Z$, then $\cF$ is good if and only if $\cG$ is good. This follows from the exact sequences with $\Ker\varphi$, $\im\varphi$ and $\coker\varphi$.
+
+\emph{Step 1: we may assume that $\cF$ is a sheaf on $Z$ with its reduced structure.} Let $\cI$ be the ideal sheaf of $Z$. On $\Spec B$, $\cF$ is a finitely generated module $M$ with $\Supp M\subset V(I)$, so $I\subset\sqrt{\Ann M}$ and $I^nM=0$ for some $n$. So $\cI^n\cF=0$ for some $n$, and $\cF$ has a finite filtration with quotients $\cI^j\cF/\cI^{j+1}\cF$, which are $\OO_Z$-modules.
+
+\emph{Step 2: we may assume that $Z$ is irreducible.} If $Z=Z_1\cup Z_2$ with smaller closed subsets $Z_i$, then the kernel and cokernel of $\cF\to\cF|_{Z_1}\oplus\cF|_{Z_2}$ have support in $Z_1\cap Z_2$. The right side is good, so $\cF$ is good.
+
+\emph{Step 3: $\cF$ and $\cG$ coherent on the integral scheme $Z$ with $\cF|_U\cong\cG|_U$ for a non-empty open $U$. Then $\cF$ is good if and only if $\cG$ is good.} Let $\varphi\colon\cF|_U\to\cG|_U$ be the isomorphism, $j\colon U\to Z$ the inclusion, and $\cE$ the kernel of $\cF\oplus\cG\to j_*(\cG|_U)$, $(s,t)\mapsto\varphi(s|_U)-t|_U$. It is a quasi-coherent subsheaf of a coherent sheaf, so it is coherent. On $U$ it is the graph of $\varphi$. So the projections $\cE\to\cF$ and $\cE\to\cG$ are isomorphisms on $U$. Apply the observation twice.
+
+\emph{Step 4: conclusion.} $Z$ is integral and proper over $A$. Take $\pi\colon Z'\to Z$ and $Z'\subset\P^N_A$ as in \cref{chow}. As $Z\to\Spec A$ is separated, $Z'\to Z\times_A\P^N_A=\P^N_Z$ is a closed immersion (\cref{cancelex}). Let $\cG=\pi^*\cF$. By \cref{serreproj}(c), applied over the members of a finite affine cover of $Z$, there is $n$ with $R^i\pi_*(\cG(n))=0$ for all $i\ge1$. Then $\cH=\pi_*(\cG(n))$ is coherent by \cref{serreproj}(b), and by \cref{localvanish}(c) $H^i(Z,\cH)=H^i(Z',\cG(n))$. This is finitely generated by \cref{serreproj}(b), so $\cH$ is good. On a smaller non-empty open $U$ the morphism $\pi$ is an isomorphism and $\OO(n)$ is trivial, so $\cH|_U\cong\cF|_U$. By Step 3 $\cF$ is good.
+\end{proof}
+
+\begin{wrong}
+Properness is needed: $H^0(\A^1,\OO)=k[t]$, and $H^1(\A^2\setminus0,\OO)$ is infinite-dimensional (\cref{ex:h1punct}).
+\end{wrong}
+
+\begin{proposition}\label{vanishdim}
+Let $X$ be a projective scheme of dimension $d$ over a field $k$. Then $H^i(X,\cF)=0$ for all quasi-coherent $\cF$ and $i>d$.
+\end{proposition}
+\begin{proof}
+By \cref{flatbc} we may assume $k=\kbar$. Let $X\subset\P^N$. Choose hyperplanes $H_0,\dots,H_d$ one after the other such that $H_j$ contains no irreducible component of $X\cap H_0\cap\dots\cap H_{j-1}$. This is possible, because $k$ is infinite and a finite-dimensional vector space over $k$ is not a finite union of smaller subspaces. Each step lowers the dimension of every component by at least $1$, so $X\cap H_0\cap\dots\cap H_d=\varnothing$. So the $d+1$ affine schemes $X\setminus H_j$ cover $X$, and \cref{cech} gives the claim.
+\end{proof}
+
+\section{Proper with finite fibres implies finite}
+
+\begin{theorem}[Zariski's Main Theorem, the form we need]\label{zmt}
+A proper morphism $f\colon X\to Y$ of noetherian schemes whose fibres are finite sets is finite.
+\end{theorem}
+\begin{plan}
+We show that $X$ is affine if $Y$ is. By Serre's criterion it is enough that $H^i(X,\cF)=0$ for $i\geq1$. This can be checked over the local rings of $Y$. There $\cF/\m\cF$ lives on a finite set of points and has no higher cohomology. So $H^i(X,\cF)=\m H^i(X,\cF)$, and Nakayama finishes the proof, since $H^i(X,\cF)$ is finitely generated because $X$ is proper.
+\end{plan}
+\begin{proof}
+\emph{Step 1. Let $A$ be a noetherian local ring with maximal ideal $\m$ and $X\to\Spec A$ proper with finite closed fibre $X_0=X\times_A\Spec A/\m$. Then $H^i(X,\cF)=0$ for all $i\ge1$ and all coherent $\cF$.} This is true for large $i$ by \cref{cech}. We use descending induction, so let $i\geq1$ and assume it for $i+1$. Let $\m=(a_1,\dots,a_r)$. The map $\cF^r\to\m\cF$, $(s_j)\mapsto\sum a_js_j$, is surjective with coherent kernel $\cG$, and $H^{i+1}(X,\cG)=0$. So $H^i(X,\cF)^r\to H^i(X,\m\cF)$ is surjective. The sheaf $\cF/\m\cF$ is a coherent sheaf on the closed subscheme $X_0$, which is affine (\cref{finitefibre}), so $H^i(X,\cF/\m\cF)=0$ and $H^i(X,\m\cF)\to H^i(X,\cF)$ is surjective. Together $H^i(X,\cF)^r\to H^i(X,\cF)$, $(c_j)\mapsto\sum a_jc_j$, is surjective. This says $H^i(X,\cF)=\m H^i(X,\cF)$. By \cref{finiteness} and Nakayama $H^i(X,\cF)=0$.
+
+\emph{Step 2.} Finiteness is local on $Y$, so let $Y=\Spec A$. For $\p\in Y$ we have $H^i(X,\cF)_\p=H^i(X\times_A\Spec A_\p,\cF)$ by \cref{tools}(d), and this is $0$ for $i\geq1$ by Step 1. So $H^i(X,\cF)=0$ for all $i\ge1$ and all coherent $\cF$. By \cref{serreaffine} $X$ is affine. So $f$ is affine: it is a morphism between affine schemes. By \cref{affineproper} $f$ is finite.
+\end{proof}
+
+So we have the dictionary
+\begin{equation}\label{fin-eq}
+\text{finite}=\text{proper}+\text{affine}=\text{proper}+\text{quasi-finite}.
+\end{equation}
+
+\begin{course}
+``Proper with finite fibres implies finite'' turns the statement ``the morphism contracts no curve'' into ``the morphism is finite''. It is used for isogenies (\cref{isogeny}), for ampleness \EGM{Prop.~2.22}, and for $[n]_X$.
+\end{course}
+
+\begin{lemma}\label{closedfibres}
+Let $k=\kbar$ and let $f\colon X\to Y$ be a morphism of schemes of finite type over $k$ whose fibres over all closed points are finite. Then all fibres of $f$ are finite.
+\end{lemma}
+\begin{plan}
+If the fibre over a non-closed point $y$ has a component $Z$ of positive dimension, then the closure of $Z$ is a family of positive-dimensional schemes over the closure of $y$. A dimension count at a closed point of $\overline{\{y\}}$ gives a contradiction.
+\end{plan}
+\begin{proof}
+Suppose $X_y$ is infinite. By \cref{finitefibre} it has an irreducible component $Z$ of dimension $e\geq1$. Let $z$ be its generic point, $\overline Z=\overline{\{z\}}\subset X$ and $T=\overline{\{y\}}\subset Y$, with reduced structures. Then $\overline Z\to T$ is dominant, and by \cref{ftalg}(c) $\dim\overline Z=\trdeg_kk(z)=\trdeg_kk(y)+\trdeg_{k(y)}k(z)=\dim T+e$. By \cref{chevalley} the image of $\overline Z$ contains a non-empty open subset of $T$, so it contains a closed point $q$ of $Y$. Let $x\in\overline Z$ be a closed point over $q$ and $F$ the fibre of $\overline Z\to T$ over $q$. By \cref{dimension}(c)
+\[
+\dim T+e=\dim\OO_{\overline Z,x}\le\dim\OO_{T,q}+\dim\OO_{F,x}=\dim T+\dim\OO_{F,x}.
+\]
+So $\dim F\geq e\ge1$ and $X_q\supset F$ is infinite, a contradiction.
+\end{proof}
+
+\begin{theorem}[Criterion for closed immersions]\label{closedimm}
+Let $k=\kbar$, $X$ a proper $k$-scheme, $P$ a separated $k$-scheme of finite type and $\varphi\colon X\to P$ a $k$-morphism. If $\varphi$ is injective on $k$-points and $T_xX\to T_{\varphi(x)}P$ is injective for all $x\in X(k)$, then $\varphi$ is a closed immersion.
+\end{theorem}
+\begin{plan}
+$\varphi$ is proper with finite fibres, so it is finite, and the question becomes whether a finite ring extension $A\to B$ is surjective. By Nakayama this can be checked on the fibres $B/\m B$. The two hypotheses say that $B/\m B$ is $k$ or $0$.
+\end{plan}
+\begin{proof}
+$\varphi$ is proper by \cref{properfacts}(b). The fibre over a closed point has at most one closed point, because $\varphi$ is injective on $k$-points, so it is finite. By \cref{closedfibres} all fibres are finite, and $\varphi$ is finite by \cref{zmt}.
+
+So we may assume $P=\Spec A$ and $X=\Spec B$ with $B$ a finite $A$-module, and we must show that $A\to B$ is surjective. By Nakayama we may check that $A/\m\to B/\m B$ is surjective for each maximal ideal $\m$ of $A$ (\cref{localglobal,nak}). We have $A/\m=k$. If $\m$ is not in the image of $X$, then $B/\m B=0$. Otherwise there is exactly one maximal ideal $\n$ of $B$ above $\m$, and $B/\m B$ is a local ring with maximal ideal $\n/\m B$ and residue field $k$. The map on tangent spaces is dual to $\m/\m^2\to\n/\n^2$ (cotangent spaces at $\varphi(x)$ and $x$). So this map is surjective, i.e.\ $\n B_\n=\m B_\n+\n^2B_\n$, and by Nakayama $\n B_\n=\m B_\n$. Hence $B/\m B=B_\n/\n B_\n=k$, and $A/\m\to B/\m B$ is an isomorphism.
+\end{proof}
+
+\begin{wrong}
+The normalisation $\A^1\to\{y^2=x^3\}$, $t\mapsto(t^2,t^3)$, is injective on points but is $0$ on the tangent space at $t=0$, and it is not an immersion. The Frobenius $\P^1\to\P^1$, $(x:y)\mapsto(x^p:y^p)$, is bijective on points with zero derivative everywhere.
+\end{wrong}
+
+\section{Cohomology and ampleness}
+
+\begin{theorem}[Cohomological criterion]\label{amplecoh}
+Let $X$ be proper over a field $k$ and $L$ a line bundle. Then $L$ is ample if and only if for each coherent sheaf $\cF$ there is an $n_0$ with $H^i(X,\cF\otimes L^n)=0$ for all $i\geq1$ and $n\ge n_0$.
+\end{theorem}
+\begin{plan}
+``Only if'' is \cref{serreproj}(c) after passing to a very ample power. For ``if'' let $x$ be a closed point with ideal $\cI_x$. The vanishing of $H^1(\cI_x\cF\otimes L^n)$ says that sections of $\cF\otimes L^n$ generate the fibre at $x$. The only difficulty is to find a neighbourhood of $x$ that does not depend on $n$.
+\end{plan}
+\begin{proof}
+\emph{Only if.} By \cref{ampleeq} $M=L^m$ is very ample for some $m\geq1$. Apply \cref{serreproj}(c) to the sheaves $\cF\otimes L^r$, $0\le r<m$, and $\OO(1)|_X=M$.
+
+\emph{If.} Let $\cF$ be coherent and $x$ a closed point with ideal sheaf $\cI_x$. For all $n\geq n_x$ we have $H^1(X,\cI_x\cF\otimes L^n)=0$, so $H^0(X,\cF\otimes L^n)\to H^0(X,(\cF/\cI_x\cF)\otimes L^n)$ is surjective. The right side is the fibre of $\cF\otimes L^n$ at $x$. By Nakayama the global sections of $\cF\otimes L^n$ generate it on a neighbourhood $U_n$ of $x$. For $\cF=\OO_X$ this gives an $m\geq1$ and a neighbourhood $V$ of $x$ on which $L^m$ is globally generated. Let $U(x)=V\cap U_{n_x}\cap U_{n_x+1}\cap\dots\cap U_{n_x+m-1}$. Every $n\geq n_x$ is $n_x+r+qm$ with $0\le r<m$ and $q\geq0$. So $\cF\otimes L^n=(\cF\otimes L^{n_x+r})\otimes(L^m)^q$ is globally generated on $U(x)$. The sets $U(x)$ cover $X$, because every non-empty closed subset contains a closed point. Finitely many of them suffice, and the largest of the corresponding $n_x$ is the $n_0$ in the definition of ``ample''.
+\end{proof}
+
+\begin{corollary}\label{amplefield}
+Let $X$ be proper over $k$, $L$ a line bundle and $k'/k$ a field extension. Then $L$ is ample if and only if $L_{k'}$ is ample on $X_{k'}$.
 \end{corollary}
+\begin{proof}
+If $L^m$ is very ample, so is $L_{k'}^m$, because closed immersions are stable under base change. Conversely, let $L_{k'}$ be ample and $\cF$ coherent on $X$. Then $H^i(X,\cF\otimes L^n)\otimes_kk'=H^i(X_{k'},\cF_{k'}\otimes L_{k'}^n)=0$ for $i\ge1$, $n\gg0$ (\cref{flatbc}). So $L$ is ample by \cref{amplecoh}.
+\end{proof}
+
+\begin{proposition}[Ample $=$ finite map]\label{amplefinite}
+Let $X$ be proper over $k$ and $L$ a line bundle generated by sections $s_0,\dots,s_N$, with associated morphism $\varphi\colon X\to\P^N$. Then $L$ is ample if and only if $\varphi$ is finite, if and only if $\varphi$ has finite fibres over $\kbar$-points.
+\end{proposition}
+\begin{plan}
+Finite implies ample since $L=\varphi^*\OO(1)$. Conversely, on a fibre $F$ of $\varphi$ the bundle $L$ is trivial, and it is ample. So $\OO_F$ is ample, and as $F$ has only constant functions, $F$ is a point.
+\end{plan}
+\begin{proof}
+If $\varphi$ is finite, then $L=\varphi^*\OO(1)$ is ample by \cref{amplerules}(c), and the fibres are finite by \cref{finitefibre}. If $\varphi$ has finite fibres over $\kbar$-points, then $\varphi_{\kbar}$ has finite fibres over all points by \cref{closedfibres}. The fibres of $\varphi$ are then finite too, because $X_{\kbar}\to X$ is surjective, and $\varphi$ is finite by \cref{zmt}.
+
+Let $L$ be ample. By \cref{amplefield} we may take $k=\kbar$. Let $F$ be a connected component of a fibre of $\varphi$ over a closed point, with reduced structure. Then $L|_F=\varphi^*\OO(1)|_F$ is trivial, and it is ample by \cref{amplerules}(c). So $\OO_F$ is ample, and some power of $\OO_F$, which is $\OO_F$, is very ample. So there is a closed immersion $F\to\P^M$ given by sections of $\OO_F$. These sections are constants by \cref{globalfunctions}, so the immersion is a constant map, and $F$ is a point. So fibres over closed points are finite.
+\end{proof}
 
 \section{The Künneth formula}
 
@@ -76,14 +331,23 @@ Let $X,Y$ be separated schemes of finite type over a field $k$ and $\cF$, $\cG$ 
 H^n(X\times Y,\ p_1^*\cF\otimes p_2^*\cG)\cong\bigoplus_{i+j=n}H^i(X,\cF)\otimes_kH^j(Y,\cG).
 \]
 \end{theorem}
+\begin{plan}
+Take affine covers of $X$ and $Y$ and the tensor product of the two Čech complexes. The corresponding double complex of sheaves is an acyclic resolution of $p_1^*\cF\otimes p_2^*\cG$. Over a field the cohomology of a tensor product of complexes is the tensor product of the cohomologies.
+\end{plan}
 \begin{proof}
-Let $\mathfrak U=(U_i)$, $\mathfrak V=(V_j)$ be finite affine covers. Sections of $p_1^*\cF\otimes p_2^*\cG$ on $U\times V$ are $\cF(U)\otimes_k\cG(V)$. The covers of $X\times Y$ by the $U_i\times Y$ and by the $X\times V_j$ give a Čech double complex $C^i(\mathfrak U,\cF)\otimes_kC^j(\mathfrak V,\cG)$.
+Let $\cU=(U_i)$, $\mathfrak V=(V_j)$ be finite affine covers and $\cH=p_1^*\cF\otimes p_2^*\cG$. For affine open $U\subset X$, $V\subset Y$ we have $\cH(U\times V)=\cF(U)\otimes_k\cG(V)$. For index sets $I,J$ let $j_{IJ}\colon U_I\times V_J\to X\times Y$ be the inclusion, an affine morphism, and let
+\[
+\mathcal C^{pq}=\prod_{|I|=p+1,|J|=q+1}(j_{IJ})_*(\cH|_{U_I\times V_J}).
+\]
+With the two Čech differentials this is a double complex of quasi-coherent sheaves.
 
-This double complex computes $H^\bullet(X\times Y)$: for fixed $i$, its rows compute $H^\bullet(U_{i_0\dots i_p}\times Y,\ \cdot\,)$, by \cref{cech} applied to the affine cover $(U_{i_0\dots i_p}\times V_j)_j$. So the total complex computes the abutment of the Čech spectral sequence $H^i(\mathfrak U\times Y,\mathcal H^j)\Rightarrow H^{i+j}(X\times Y)$ of the cover $(U_i\times Y)$. Finally, over a field every complex is the direct sum of its cohomology and of complexes $V\xto{\sim}V$. So the cohomology of the tensor product of two complexes is the tensor product of their cohomologies.
+\emph{Resolution.} On an affine open $U\times V$ its sections are $\mathcal C^{pq}(U\times V)=\mathcal C^p(U)\otimes_k\mathcal D^q(V)$, where $\mathcal C^\bullet$ and $\mathcal D^\bullet$ are the sheaf Čech complexes of $\cF$ and $\cG$ in the proof of \cref{cech}. The complexes $0\to\cF(U)\to\mathcal C^\bullet(U)$ and $0\to\cG(V)\to\mathcal D^\bullet(V)$ are exact, because $U$ and $V$ are affine and all sheaves are quasi-coherent. So by \cref{doublecomplex}, applied first to the rows and then to $\cF(U)\otimes\mathcal D^\bullet(V)$, the total complex of $\mathcal C^\bullet(U)\otimes\mathcal D^\bullet(V)$ has cohomology $\cF(U)\otimes\cG(V)$ in degree $0$ and $0$ otherwise. Tensor products over $k$ preserve exactness. So $\Tot(\mathcal C^{\bullet\bullet})$ is a resolution of $\cH$. All its terms are $\Gamma$-acyclic by \cref{tools}(b) and \cref{affinevanish}.
+
+So $H^n(X\times Y,\cH)$ is the $n$-th cohomology of $\Tot(C^\bullet(\cU,\cF)\otimes_kC^\bullet(\mathfrak V,\cG))$. A complex $C$ of $k$-vector spaces is the direct sum of the complex $H^\bullet(C)$ with zero differential and of complexes of the form $V\xto{\id}V$ in two neighbouring degrees. The tensor product of a complex of the second type with any complex is exact (use the homotopy of the first factor). So the cohomology of the tensor product is $H^\bullet(\cU,\cF)\otimes H^\bullet(\mathfrak V,\cG)$.
 \end{proof}
 
 \begin{hyp}
-The field is used in the last step. Over a ring, $\operatorname{Tor}$-terms appear. For a full treatment see \GWb{Cor.~22.110} or \Vak{24.2.3}.
+The field is used twice: tensor products are exact, and every complex splits. Over a ring, $\Tor$-terms appear.
 \end{hyp}
 
 \begin{corollary}\label{h1product}
@@ -94,44 +358,74 @@ H^1(X\times Y,\OO)\to H^1(X,\OO_X)\oplus H^1(Y,\OO_Y),\qquad\xi\mapsto(\xi|_{X\t
 is an isomorphism.
 \end{corollary}
 \begin{proof}
-By Künneth and $H^0=k$, the map $(a,b)\mapsto p_1^*a+p_2^*b$ is an isomorphism in the other direction. The composition with restriction sends $(a,b)$ to $(a,b)$, since $p_1\circ(\id,y_0)=\id$, and $p_2\circ(\id,y_0)$ is constant and so kills $H^1$.
+The Künneth isomorphism is induced by $a\otimes b\mapsto p_1^*a\cdot p_2^*b$ on Čech cochains. As $H^0(X,\OO)=H^0(Y,\OO)=k$, it says that $(a,b)\mapsto p_1^*a+p_2^*b$ is an isomorphism $H^1(X,\OO)\oplus H^1(Y,\OO)\to H^1(X\times Y,\OO)$. Let $\iota\colon X\to X\times Y$, $x\mapsto(x,y_0)$. Then $p_1\iota=\id$, so $\iota^*p_1^*a=a$. And $p_2\iota$ factors through $\Spec k$, which has no $H^1$, so $\iota^*p_2^*b=0$. In the same way the restriction to $x_0\times Y$ is $b$. So the restriction map is the inverse of $(a,b)\mapsto p_1^*a+p_2^*b$.
 \end{proof}
 
 \begin{course}
 \Cref{h1product} is the engine of the theorem of the cube: an obstruction class in $H^1(X\times Y,\OO)$ that vanishes on both axes is zero. For $H^2$ this would be false, because of the mixed term $H^1\otimes H^1$. This mixed term is the reason why line bundles behave \emph{quadratically} and not linearly.
 \end{course}
 
-\section{Euler characteristic, degree, Riemann--Roch}
-
-For $X$ proper over $k$ and $\cF$ coherent, $\chi(\cF)=\sum_i(-1)^i\dim H^i(X,\cF)$. It is additive in exact sequences, by the long exact sequence.
-
-\begin{example}[Riemann--Roch for curves]\label{rrcurve}
-Let $C$ be a smooth complete curve over $k=\kbar$ and $g=\dim H^1(C,\OO_C)$. For a point $P$ the sequence $0\to\OO(D-P)\to\OO(D)\to k(P)\to0$ gives $\chi(\OO(D))=\chi(\OO(D-P))+1$. By induction $\chi(\OO(D))=\deg D+1-g$. Everything beyond this in the classical theorem is Serre duality.
-\end{example}
-
-\begin{theorem}[Snapper]\label{snapper}
-Let $X$ be proper over $k$, $\cF$ coherent, $L_1,\dots,L_r$ line bundles. Then $\chi(\cF\otimes L_1^{n_1}\otimes\dots\otimes L_r^{n_r})$ is a polynomial in $n_1,\dots,n_r\in\Z$ with rational coefficients, of total degree $\le\dim\Supp\cF$.
-\end{theorem}
-\begin{proof}[Proof for $X$ projective]
-We may assume $k=\kbar$, by \cref{flatbc}. For a very ample $H$ each $L_i\otimes H^m$ is very ample for $m\gg0$ (\cref{ex:ample75}). So each $L_i$ is a quotient $A_i\otimes B_i\inv$ of very ample bundles, and it is enough to prove the theorem for very ample $L_i$, with more variables. Use induction on $d=\dim\Supp\cF$. For $d=0$ nothing depends on the $n_i$. (For $\cF=0$ put $d=-1$.) The sheaf $\cF$ has finitely many associated points, and $k$ is infinite, so there is a section $s$ of $L_i$ that vanishes at none of them. Then multiplication by $s$ is injective:
-\[
-0\to\cF\otimes L_i\inv\xto{\,s\,}\cF\to\cF_i\to0,
-\]
-and $\dim\Supp\cF_i\le d-1$, since $s$ does not vanish at the generic points of $\Supp\cF$. Let $P(n_1,\dots,n_r)$ be the function in question. Its difference $P(\dots,n_i,\dots)-P(\dots,n_i-1,\dots)$ in the direction $i$ is the function belonging to $\cF_i$, hence a polynomial of total degree $\le d-1$.
-
-A function on $\Z^r$ whose differences in all directions are polynomials of degree $\leq d-1$ is a polynomial of degree $\le d$. (Choose a polynomial $Q$ of degree $\le d$ with the same difference in direction $1$. Then $P-Q$ does not depend on $n_1$ and has polynomial differences in the other directions. Continue with $n_2,\dots,n_r$.)
-\end{proof}
-\noindent For proper $X$ see \Vak{18.6.1} and \GWb{§23.15}, or \Mum{§6, p.~62--65} for a treatment by dévissage.
+\section{Euler characteristic and intersection numbers}
 
 \begin{definition}
-Let $X$ be a complete variety of dimension $g$ and $L$ a line bundle. The \emph{degree} $(L^g)$ is the integer such that
-\[
-\chi(L^n)=\frac{(L^g)}{g!}\,n^g+\text{lower order terms}.
-\]
-More generally $(L_1\cdots L_g)$ is the coefficient of $n_1\cdots n_g$ in $\chi(L_1^{n_1}\otimes\dots\otimes L_g^{n_g})$. It is symmetric and additive in each $L_i$. For smooth $X$ and divisors meeting transversally it is the number of intersection points.
+Let $X$ be proper over $k$ and $\cF$ coherent. The \defn{Euler characteristic} is $\chi(\cF)=\chi(X,\cF)=\sum_i(-1)^i\dim_kH^i(X,\cF)$. The sum is finite by \cref{finiteness,cech}.
 \end{definition}
 
-If $L$ is ample, then $(L^g)>0$: for $L$ very ample, with $s$ as in the proof of \cref{snapper}, the difference $\chi(L^n)-\chi(L^{n-1})$ belongs to a hyperplane section $X\cap H$ of dimension $g-1$. So by induction the leading coefficient is positive, starting with $\chi=$ (number of points with multiplicity) $>0$ in dimension $0$.
+If $0\to\cF'\to\cF\to\cF''\to0$ is exact, then $\chi(\cF)=\chi(\cF')+\chi(\cF'')$, by the long exact sequence. By \cref{flatbc}, $\chi$ does not change under extension of the base field.
+
+\begin{theorem}[Snapper]\label{snapper}
+Let $X$ be a projective scheme over $k$, $\cF$ coherent, $L_1,\dots,L_r$ line bundles. Then $\chi(\cF\otimes L_1^{n_1}\otimes\dots\otimes L_r^{n_r})$ is a polynomial in $n_1,\dots,n_r\in\Z$ with rational coefficients, of total degree $\le\dim\Supp\cF$.
+\end{theorem}
+\begin{plan}
+Reduce to very ample $L_i$. Then use induction on $\dim\Supp\cF$: a general section $s$ of $L_i$ gives an exact sequence $0\to\cF\otimes L_i\inv\to\cF\to\cF_i\to0$ in which $\cF_i$ has smaller support. So the differences of the function are polynomials, hence so is the function.
+\end{plan}
+\begin{proof}
+We may assume $k=\kbar$. Let $H$ be very ample. For $m\gg0$ the bundles $H^m$ and $L_i\otimes H^m$ are very ample for all $i$: by (a) and (b) in \cref{ex:ample75} (whose solution uses only \cref{ch:lb}). So $L_i=A_i\otimes B_i\inv$ with $A_i,B_i$ very ample. If the theorem holds for $A_1,B_1,\dots,A_r,B_r$, we get it for the $L_i$ by substituting $(n_i,-n_i)$ for the exponents of $A_i,B_i$. So let all $L_i$ be very ample.
+
+We use induction on $d=\dim\Supp\cF$, with $d=-1$ for $\cF=0$, where the claim is trivial. Let $d\geq0$. $\cF$ has finitely many associated points, i.e.\ points $x$ such that $\m_x$ is an associated prime of $\cF_x$ (\cref{primes}(b)). For such a point $x$ the sections $s\in H^0(X,L_i)$ with $s(x)=0$ form a subspace different from $H^0(X,L_i)$, because $L_i$ is globally generated. As $k$ is infinite, $H^0(X,L_i)$ is not a finite union of smaller subspaces, so there is $s\in H^0(X,L_i)$ that vanishes at no associated point of $\cF$. Then multiplication by $s$ is injective on $\cF$ (\cref{primes}(b)), and we have an exact sequence
+\[
+0\to\cF\otimes L_i\inv\xto{\ s\ }\cF\to\cF_i\to0 .
+\]
+$\cF_i$ is supported on $\Supp\cF\cap\{s=0\}$. The generic points of $\Supp\cF$ are associated points, so $\dim\Supp\cF_i\leq d-1$. Let $P(n_1,\dots,n_r)$ be the function in the theorem. Tensor the sequence with $\bigotimes L_j^{n_j}$: the difference $P(\dots,n_i,\dots)-P(\dots,n_i-1,\dots)$ is the function belonging to $\cF_i$. By induction it is a polynomial of total degree $\le d-1$ (zero if $d=0$).
+
+It remains to show: \emph{a function $P\colon\Z^r\to\Q$ whose differences $\Delta_iP$ in all directions are polynomials of total degree $\le d-1$ is a polynomial of total degree $\le d$.} For each polynomial $R$ of degree $\leq d-1$ there is a polynomial $Q$ of degree $\le d$ with $\Delta_1Q=R$, because $\Delta_1\binom{n_1+j}{j}=\binom{n_1+j-1}{j-1}$ and the $\binom{n_1+j}j$, $j\ge0$, are a basis of $\Q[n_1]$. Choose $Q$ with $\Delta_1Q=\Delta_1P$. Then $P-Q$ does not depend on $n_1$, and its other differences are polynomials of degree $\le d-1$. Continue with $n_2,\dots,n_r$. After $r$ steps the difference is constant.
+\end{proof}
+
+\begin{definition}\label{def:intersection}
+Let $X$ be a projective scheme of dimension $g$ over $k$, and $L_1,\dots,L_g$ line bundles. The \defn{intersection number} $(L_1\cdots L_g)$ is the coefficient of $n_1n_2\cdots n_g$ in the polynomial $\chi(L_1^{n_1}\otimes\dots\otimes L_g^{n_g})$. We write $(L^g)$ for $(L\cdots L)$ and call it the \defn[degree of a line bundle]{degree} of $L$. For divisors we write $(D_1\cdots D_g)=(\OO(D_1)\cdots\OO(D_g))$.
+\end{definition}
+
+\begin{proposition}\label{intprops}
+Let $X$ be as in the definition.
+\begin{enumerate}
+\item $(L_1\cdots L_g)$ is symmetric and additive in each $L_i$.
+\item $\chi(L^n)=\dfrac{(L^g)}{g!}n^g+$ terms of lower degree in $n$. In particular $((L^m)^g)=m^g(L^g)$.
+\item If $L$ is ample, then $(L^g)>0$.
+\end{enumerate}
+\end{proposition}
+\begin{plan}
+(a) and (b) compare coefficients of polynomials of total degree $\leq g$. For (c) prove a more general statement by induction, cutting with a general section as in the proof of \cref{snapper}.
+\end{plan}
+\begin{proof}
+(a) Symmetry is clear. Let $L_1=M\otimes M'$ and consider $\chi(M^{a}\otimes M'^{b}\otimes L_2^{n_2}\otimes\dots\otimes L_g^{n_g})$, a polynomial of total degree $\le g$. Let $\alpha$ and $\beta$ be its coefficients of $an_2\cdots n_g$ and $bn_2\cdots n_g$. Setting $b=0$ or $a=0$ shows $\alpha=(M\cdot L_2\cdots L_g)$, $\beta=(M'\cdot L_2\cdots L_g)$. Setting $a=b=n_1$ gives the polynomial for $L_1,\dots,L_g$. The only monomials that contribute to $n_1n_2\cdots n_g$ are those two, so $(L_1\cdots L_g)=\alpha+\beta$.
+
+(b) Let $\chi(L^n)=cn^g+\cdots$. Then $\chi(L^{n_1}\otimes\dots\otimes L^{n_g})=c(n_1+\dots+n_g)^g+\cdots$, and the coefficient of $n_1\cdots n_g$ is $c\,g!$.
+
+(c) By (b) we may replace $L$ by a power and assume that it is very ample, and we may assume $k=\kbar$. We show: \emph{if $\cF\neq0$ is coherent and $d=\dim\Supp\cF$, then $\chi(\cF\otimes L^n)$ has degree $d$ in $n$ with positive leading coefficient.} For $\cF=\OO_X$ this is the claim. For $d=0$, $\cF$ lives on a finite set of points, $L$ is trivial there, and $\chi(\cF\otimes L^n)=\dim H^0(\cF)>0$. For $d\ge1$ choose $s\in H^0(X,L)$ as in the proof of \cref{snapper}, with $\cF_1=\cF/s(\cF\otimes L\inv)$. $\Supp\cF_1=\Supp\cF\cap\{s=0\}$ by Nakayama. A component $Z$ of $\Supp\cF$ of dimension $d\ge1$ meets the hyperplane $\{s=0\}$, because $Z\setminus\{s=0\}$ is affine, and $Z$ is complete and not finite. By Krull $\dim(Z\cap\{s=0\})=d-1$. So $\dim\Supp\cF_1=d-1$. By induction $\chi(\cF\otimes L^n)-\chi(\cF\otimes L^{n-1})$ has degree $d-1$ with leading coefficient $c>0$, so $\chi(\cF\otimes L^n)$ has degree $d$ and leading coefficient $c/d>0$.
+\end{proof}
+
+\begin{example}[Degree and Riemann--Roch on curves]\label{rrcurve}
+A \defn[curve]{curve} is a variety of dimension $1$. Let $C$ be a projective curve over $k$. For a line bundle $L$ the \emph{degree} is $\deg L=(L)$. So $\chi(L^n)=n\deg L+\chi(\OO_C)$, and $\deg$ is a homomorphism $\Pic(C)\to\Z$. For $n=1$ we get
+\[
+\chi(L)=\deg L+\chi(\OO_C).
+\]
+Let $C$ be smooth and $D=\sum n_PP$ a divisor. Then $\deg\OO_C(D)=\sum n_P[k(P):k]$. Indeed, for a closed point $P$ the sequence $0\to\OO(D-P)\to\OO(D)\to k(P)\to0$ gives $\chi(\OO(D))=\chi(\OO(D-P))+[k(P):k]$. We define $\deg D=\deg\OO_C(D)$. In particular \emph{a principal divisor has degree $0$}.
+
+By \cref{globalfunctions} $H^0(C,\OO_C)=k$. The number $\dim H^1(C,\OO_C)$ is the \defn{genus} of $C$. So $\chi(\OO(D))=\deg D+1-\text{genus}$. If $\deg L<0$, then $H^0(C,L)=0$, because a non-zero section would have an effective divisor. The classical theorem adds Serre duality (\cref{serre}): $\dim H^1(C,L)=\dim H^0(C,\Omega^1_C\otimes L\inv)$. For an elliptic curve $\Omega^1\cong\OO$ (\cref{invforms}), so the genus is $1$, and
+\begin{equation}\label{rrell}
+\dim H^0(E,L)=\deg L\quad\text{if }\deg L>0 .
+\end{equation}
+\end{example}
 
 \begin{theorem}[Degree under finite maps]\label{degpullback}
 Let $f\colon X\to Y$ be a finite surjective morphism of projective varieties of dimension $g$, of degree $d$. For each line bundle $L$ on $Y$
@@ -139,63 +433,50 @@ Let $f\colon X\to Y$ be a finite surjective morphism of projective varieties of 
 \bigl((f^*L)^g\bigr)=d\cdot(L^g).
 \]
 \end{theorem}
+\begin{plan}
+By the projection formula $\chi(X,f^*L^n)=\chi(Y,f_*\OO_X\otimes L^n)$. The sheaf $f_*\OO_X$ has rank $d$ at the generic point. We show that only the generic rank matters for the leading coefficient, by comparing with $\OO_Y^d$ after a twist by an ample bundle.
+\end{plan}
 \begin{proof}
-By \cref{tools}, $\chi(X,f^*L^n)=\chi(Y,f_*\OO_X\otimes L^n)$. So we must show: \emph{if $\cF$ is a coherent sheaf on $Y$ of rank $r$ at the generic point, then the coefficient of $n^g$ in $\chi(\cF\otimes L^n)$ is $r$ times the one for $\OO_Y$.}
+By \cref{tools}(b),(c) $\chi(X,f^*L^n)=\chi(Y,f_*\OO_X\otimes L^n)$. Over an affine open $\Spec A\subset Y$ we have $X=\Spec B$ with $A\subset B$ finite domains. So $B\otimes_A\Frac A$ is a domain, finite over $\Frac A$, hence a field, and it is $\Frac B=k(X)$. So the stalk of $f_*\OO_X$ at the generic point $\eta$ of $Y$ has dimension $d$. So we must show: \emph{if $\cF$ is a coherent sheaf on $Y$ with $\dim_{k(Y)}\cF_\eta=r$, then the coefficient of $n^g$ in $\chi(\cF\otimes L^n)$ is $r$ times the one in $\chi(L^n)$.}
 
-Let $A$ be ample and $m$ so large that $\cF\otimes A^m$ is globally generated. Choose $r$ global sections which form a basis at the generic point. They give $\phi\colon\OO_Y^r\to\cF\otimes A^m$, an isomorphism at the generic point. $\Ker\phi$ is a torsion subsheaf of $\OO_Y^r$, hence $0$, and $\coker\phi$ has support of dimension $<g$. So
+Let $A$ be an ample line bundle on $Y$ and let $m$ be so large that $\cF\otimes A^m$ is globally generated. Choose $r$ global sections that form a basis of the stalk at $\eta$. They give $\phi\colon\OO_Y^r\to\cF\otimes A^m$, an isomorphism at $\eta$. $\Ker\phi\subset\OO_Y^r$ is $0$ at $\eta$, and $\OO_Y^r$ has no non-zero sections that vanish at $\eta$, so $\Ker\phi=0$. The support of $\coker\phi$ does not contain $\eta$, so it has dimension $<g$. By \cref{snapper}
 \[
-\chi(\cF\otimes A^m\otimes L^n)=r\,\chi(L^n)+O(n^{g-1}).
+\chi(\cF\otimes A^m\otimes L^n)=r\,\chi(L^n)+(\text{a polynomial in $n$ of degree}<g).
 \]
-By \cref{snapper} $\chi(\cF\otimes A^m\otimes L^n)$ is a polynomial in $(m,n)$ of total degree $\le g$, so the coefficient of $n^g$ does not depend on $m$, and for $m=0$ it is the one we want.
+Now $\chi(\cF\otimes A^m\otimes L^n)$ is a polynomial in $(m,n)$ of total degree $\le g$, so the coefficient of $n^g$ does not depend on $m$. For $m=0$ it is the one we want, and for $m$ large it is $r$ times the one in $\chi(L^n)$.
 \end{proof}
 
 \begin{course}
-With $f=[n]_X$ and $f^*L\cong L^{n^2}$ this gives $\deg[n]=n^{2g}$, see \cref{degn}. This is \Mum{§6, Application 3}. Later the full Riemann--Roch theorem says $\chi(L)=(L^g)/g!$ on an abelian variety: the lower order terms vanish.
+With $f=[n]_X$ and $f^*L\cong L^{n^2}$ this gives $\deg[n]=n^{2g}$, see \cref{degn}. This is \Mum{§6, Application 3}. The full Riemann--Roch theorem says $\chi(L)=(L^g)/g!$ on an abelian variety: the lower order terms vanish (\cref{rrav}).
 \end{course}
 
-\section{$H^1(X,\OO_X)$ is the tangent space of the Picard group}
+\section{Line bundles on infinitesimal thickenings}
 
 \begin{theorem}\label{h1pic}
-Let $X$ be a scheme over $k$ with $\Gamma(X,\OO_X)=k$, and $X[\eps]=X\times\Spec k[\eps]$. There is an exact sequence
+Let $X$ be a separated noetherian scheme over $k$, and $X[\eps]=X\times\Spec k[\eps]$ with $\eps^2=0$. There is a split exact sequence
 \[
-0\to H^1(X,\OO_X)\to\Pic(X[\eps])\to\Pic(X)\to0 .
+0\to H^1(X,\OO_X)\to\Pic(X[\eps])\to\Pic(X)\to0 ,
 \]
+where the last map is restriction to $X$. Explicitly, let $L_0$ be a line bundle on $X$ with cocycle $(g_{ij})$. The line bundles on $X[\eps]$ that restrict to $L_0$ are those with cocycles $g_{ij}(1+\eps a_{ij})$, where $(a_{ij})$ is a Čech cocycle of $\OO_X$, and the class of $(a_{ij})$ in $H^1(X,\OO_X)$ determines the bundle.
 \end{theorem}
+\begin{plan}
+$X[\eps]$ has the same underlying space as $X$. Write down its units: they are $u(1+\eps a)$. So a cocycle for $\OO_{X[\eps]}^\times$ is a pair of a cocycle for $\OO_X^\times$ and one for $\OO_X$.
+\end{plan}
 \begin{proof}
-$X[\eps]$ has the same topological space as $X$, and $\OO_{X[\eps]}=\OO_X\oplus\eps\OO_X$. The unit group of this sheaf sits in an exact sequence of sheaves of abelian groups
-\[
-0\to\OO_X\xto{\,a\mapsto1+\eps a\,}\OO_{X[\eps]}^\times\to\OO_X^\times\to1,
-\]
-where $(1+\eps a)(1+\eps b)=1+\eps(a+b)$ makes the first map a homomorphism. The sequence is split by the inclusion $\OO_X^\times\subset\OO_{X[\eps]}^\times$. Taking $H^1$ and using \eqref{pich1} gives the claim.
+$X[\eps]$ has the same topological space as $X$, and $\OO_{X[\eps]}=\OO_X\oplus\eps\OO_X$. An element $u+\eps b$ is a unit if and only if $u$ is, and then $u+\eps b=u(1+\eps a)$ with $a=u\inv b$. Since $(1+\eps a)(1+\eps b)=1+\eps(a+b)$, the map $(u,a)\mapsto u(1+\eps a)$ is an isomorphism of sheaves of groups $\OO_X^\times\times\OO_X\cong\OO_{X[\eps]}^\times$, compatible with the projection to $\OO_X^\times$. So $\Hc^1(\cU,\OO_{X[\eps]}^\times)=\Hc^1(\cU,\OO_X^\times)\times\Hc^1(\cU,\OO_X)$ for each cover $\cU$. Take the limit over all covers and use \eqref{pich1}. Finite affine covers are cofinal among all covers, and for them $\Hc^1(\cU,\OO_X)=H^1(X,\OO_X)$ by \cref{cech}.
 \end{proof}
 
-Explicitly: if a line bundle $L$ has transition functions $g_{ij}$, a first-order deformation has transition functions $g_{ij}(1+\eps a_{ij})$, and the cocycle condition for them says exactly that $(a_{ij})$ is a cocycle in $\OO_X$.
-
-\begin{remark}\label{thickening}
-More generally let $X_0\subset X$ be defined by an ideal $\cI$ with $\cI^2=0$. Then $0\to\cI\to\OO_X^\times\to\OO_{X_0}^\times\to1$, $a\mapsto1+a$, is exact, and gives
+\begin{proposition}\label{thickening}
+Let $X$ be a noetherian scheme and $X_0\subset X$ a closed subscheme defined by an ideal sheaf $\cI$ with $\cI^2=0$. There is an exact sequence
 \[
-H^1(X,\cI)\to\Pic(X)\to\Pic(X_0)\to H^2(X,\cI)
+H^1(X,\cI)\to\Pic(X)\to\Pic(X_0)\to H^2(X,\cI).
 \]
-\Hart{Ex.~III.4.6}. So $H^1$ describes the different extensions of a line bundle, and $H^2$ contains the obstruction to the existence of one. For a surface $X$ in characteristic $p$ this obstruction can be non-zero for higher-order thickenings of the parameter space, and $\Pic_{X/k}$ can be non-reduced. For abelian varieties this does not happen (\cref{picsmooth}).
-\end{remark}
-
-\section{Serre duality}
-
-\begin{theorem}[Serre duality]\label{serre}
-Let $X$ be a smooth complete variety of dimension $g$ over $k$, $\omega_X=\Omega^g_{X/k}$, and $\cE$ a vector bundle. Then $H^g(X,\omega_X)\cong k$, and the cup product
-\[
-H^i(X,\cE)\times H^{g-i}(X,\cE^\vee\otimes\omega_X)\to H^g(X,\omega_X)\cong k
-\]
-is a perfect pairing.
-\end{theorem}
-\noindent Reference: \Hart{Cor.~III.7.7, III.7.12} for $X$ projective. For $\P^n$ one sees the pairing by hand in \cref{pncoh}: $x^{a}\cdot x^{b}$ with $a+b=(-1,\dots,-1)$. For projective $X\subset\P^N$ one takes $\omega=\mathcal{E}xt^{N-g}(\OO_X,\omega_{\P^N})$ and deduces the general case from $\P^N$.
-
-\begin{corollary}\label{serreAV}
-For an abelian variety $X$ of dimension $g$ and a line bundle $L$: $H^i(X,L)^\vee\cong H^{g-i}(X,L\inv)$, and $\chi(L\inv)=(-1)^g\chi(L)$. In particular $\chi(\OO_X)=0$ if $g$ is odd.
-\end{corollary}
+\end{proposition}
 \begin{proof}
-$\omega_X\cong\OO_X$ by \cref{invforms}.
+$X$ and $X_0$ have the same underlying space. The sequence of sheaves of abelian groups $0\to\cI\to\OO_X^\times\to\OO_{X_0}^\times\to1$ with first map $a\mapsto1+a$ is exact: $(1+a)(1+b)=1+a+b$ because $\cI^2=0$, and a function on $X$ is a unit if its restriction to $X_0$ is one, since $\cI$ is nilpotent. Now take the long exact sequence, and use $\Pic(X)=H^1(X,\OO_X^\times)$. (For any sheaf of abelian groups $H^1$ agrees with $\varinjlim\Hc^1(\cU,-)$, proof: \Hart{Ex.~III.4.4}, \GWb{Cor.~21.81}. So this is \eqref{pich1}.)
 \end{proof}
+
+So $H^1$ describes the different extensions of a line bundle, and $H^2$ contains the obstruction to the existence of one.
 
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
@@ -206,6 +487,10 @@ Let $U=\A^2\setminus0$. Compute $H^1(U,\OO_U)$ with the cover $D(x),D(y)$, and s
 
 \begin{exercise}\label{ex:affinecover}\solref{ex:affinecover} \src{cf.\ Hartshorne, Ex.~III.4.1, III.4.7}
 (a) Let $C\subset\P^2$ be a curve of degree $d$. Compute $\dim H^1(C,\OO_C)$ from $0\to\OO(-d)\to\OO\to\OO_C\to0$. (b) Compute $\dim H^i(E\times E,\OO)$ for an elliptic curve $E$, and $\chi(\OO_{E\times E})$.
+\end{exercise}
+
+\begin{exercise}\label{ex:propermono}\solref{ex:propermono}
+(a) Show that a proper monomorphism is a closed immersion. (b) Deduce: if $f\colon G\to H$ is a homomorphism of group schemes of finite type over $k$ with trivial kernel and $G$ is proper, then $f$ is a closed immersion. (c) Give a bijective homomorphism of proper group varieties that is not a closed immersion.
 \end{exercise}
 
 \begin{exercise}\label{ex:thick}\solref{ex:thick} \src{Hartshorne, Ex.~III.4.6}
