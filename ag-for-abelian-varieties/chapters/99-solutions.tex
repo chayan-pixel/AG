@@ -1,0 +1,389 @@
+\chapter{Solutions to the exercises}\label{ch:solutions}
+
+Try each exercise first, at least long enough to know where you are stuck. References such as \cref{rigidity} are links.
+
+\section*{Chapter \ref{ch:points}: Points, products and group schemes}
+\addcontentsline{toc}{section}{Solutions to Chapter \ref{ch:points}}
+
+\solution{ex:tangent}
+$\Spec k[\eps]$ has one point, so a morphism $v$ to $X$ consists of a point $x\in X$ and a local $k$-homomorphism $\phi\colon\OO_{X,x}\to k[\eps]$. It induces $k$-homomorphisms $k\to k(x)\to k[\eps]/(\eps)=k$, whose composition is the identity. So $k(x)=k$, and $\OO_{X,x}=k\oplus\m_x$ as a vector space. As $\phi$ is local, $\phi(\m_x)\subset k\eps$, and so $\phi(\m_x^2)=0$. So $\phi$ gives a linear map $\ell\colon\m_x/\m_x^2\to k$ with $\phi(c+m)=c+\ell(m)\eps$. Conversely, for every linear $\ell$ this formula defines a ring homomorphism:
+\[
+(c+\ell(m)\eps)(c'+\ell(m')\eps)=cc'+\bigl(c\,\ell(m')+c'\ell(m)\bigr)\eps=\phi\bigl((c+m)(c'+m')\bigr),
+\]
+since $\ell(mm')=0$.
+
+\solution{ex:agree}
+This is \cref{equaliser}(b) for a dense open subset with its open subscheme structure. The argument is: $\Eq(f,g)$ is a closed subscheme of $X$ that contains a dense set. So its underlying space is $X$, and its ideal sheaf consists of nilpotent sections. As $X$ is reduced, the ideal is $0$, so $\Eq(f,g)=X$ and $f=g$.
+
+(i) Let $X=\Spec k[x,y]/(xy,y^2)$, a line with an embedded point at the origin, and $f,g\colon X\to\A^1$ given by $t\mapsto0$ and $t\mapsto y$. On the dense open subscheme $D(x)$ we have $y=0$, because $xy=0$ and $x$ is invertible. So $f=g$ on $D(x)$, but $y\ne0$ in the ring. (On $\Spec k[\eps]$ the maps agree only at the point, not on an open sub\emph{scheme}.) (ii) The two inclusions of $\A^1$ into the line with two origins.
+
+\solution{ex:homs}
+(a) A homomorphism $\Gm\to\Ga$ is an element $f=\sum a_nt^n\in k[t,t\inv]$ with $f(st)=f(s)+f(t)$, that is, $\sum a_ns^nt^n=\sum a_ns^n+\sum a_nt^n$. Comparing coefficients of $s^nt^n$ gives $a_n=0$ for $n\ne0$ and $a_0=2a_0$, so $f=0$. A homomorphism $\Ga\to\Gm$ is a unit $u\in k[t]$ with $u(s+t)=u(s)u(t)$. The units of $k[t]$ are constants, and $u(0)=1$, so $u=1$.
+
+(b) $u=1+\eps t$ is a unit in $k[\eps][t]$, with inverse $1-\eps t$, and $(1+\eps s)(1+\eps t)=1+\eps(s+t)$. The step that fails is ``units of $R[t]$ are constant'', which is true exactly for reduced $R$.
+
+(c) $f=\sum a_nt^n$ is additive if and only if $a_0=0$ and $a_n\binom ni=0$ for all $0<i<n$. In characteristic $0$ this leaves $f=a_1t$, so $\End(\Ga)=k$. In characteristic $p$ all $\binom ni$ with $0<i<n$ are divisible by $p$ if and only if $n$ is a power of $p$. So $f=\sum b_it^{p^i}$, and $\End(\Ga)=k\{F\}$ is the non-commutative polynomial ring in the Frobenius $F$, with $Fb=b^pF$.
+
+\solution{ex:conprod}
+$X$ is geometrically connected by \cref{geomconn}, so $X_{k(y)}$ is connected for each $y\in Y$. It is the fibre over $y$ of $p\colon X\times_kY\to Y$, and $p$ is open, by \cref{flatopen}, since it is a base change of the flat morphism of finite type $X\to\Spec k$. (\cref{flatopen} is proved later, but it does not depend on this exercise.) If $X\times_kY=U\sqcup V$ with $U,V$ open, then each fibre lies in one of them, so $p(U)\cap p(V)=\varnothing$. So $Y=p(U)\sqcup p(V)$ is a decomposition into open sets. As $Y$ is connected, $U$ or $V$ is empty. Counterexample without a rational point: $\Spec\C\times_\R\Spec\C$ is two points.
+
+\solution{ex:threegroups}
+\emph{Plan.} Distinguish the schemes by reducedness, and $\alpha_p$ from $\mu_p$ by homomorphisms to $\Gm$.
+
+$\underline{\Z/p}$ is $p$ reduced points. $\alpha_p$ and $\mu_p$ have one point and are not reduced. As schemes they are isomorphic, by $k[t]/(t^p)\cong k[t]/(t-1)^p=k[t]/(t^p-1)$. They are not isomorphic as group schemes: $\Hom(\mu_p,\Gm)$ contains the inclusion, and we show $\Hom(\alpha_p,\Gm)=1$. Let $u=\sum_{i<p}c_it^i\in k[t]/(t^p)$ with $c_0=1$ and $u(s+t)=u(s)u(t)$ in $k[s,t]/(s^p,t^p)$. Compare coefficients of $s^it^j$: we get $c_ic_j=\binom{i+j}ic_{i+j}$ if $i+j<p$ and $c_ic_j=0$ if $i+j\geq p$. The first gives $c_i=c_1^i/i!$. The second, for $i=1$, $j=p-1$, gives $c_1^p/(p-1)!=0$. So $c_1=0$ and $u=1$.
+
+\solution{ex:mono}
+$G(T)\to H(T)$ is a homomorphism of groups with kernel $(\Ker f)(T)$. So it is injective for all $T$ if and only if $(\Ker f)(T)=1$ for all $T$, i.e.\ $\Ker f=\Spec k$ by Yoneda. The Frobenius $\Ga\to\Ga$ in characteristic $p$ is bijective on $\kbar$-points, with kernel $\alpha_p$.
+
+\section*{Chapter \ref{ch:morphisms}: Types of morphisms}
+\addcontentsline{toc}{section}{Solutions to Chapter \ref{ch:morphisms}}
+
+\solution{ex:qf}
+$(\A^1\setminus0)\sqcup(\A^1\setminus1)\to\A^1$. The source is affine, being a disjoint union of two affine schemes, the map is surjective with fibres of at most $2$ points, and it is not closed: $\A^1\setminus0$ is closed in the source, and its image is not closed. So it is not finite.
+
+\solution{ex:hartogsopen}
+$U=D(x)\cup D(y)$, so $\Gamma(U,\OO)=k[x,y]_x\cap k[x,y]_y$ inside $k(x,y)$. If $a/x^m=b/y^n$ in lowest terms, then $ay^n=bx^m$, and unique factorisation gives $m=n=0$. So $\Gamma(U,\OO)=k[x,y]$. If $U$ were affine, then $U\to\A^2$ would be an isomorphism, because it induces an isomorphism on global functions. But it is not surjective. Open immersions are quasi-finite, and an affine morphism to $\A^2$ would have an affine source.
+
+\solution{ex:sectionclosed}
+The square
+\[
+\begin{tikzcd}
+S\arrow[r,"s"]\arrow[d,"s"'] & X\arrow[d,"{(\id,\,sf)}"]\\
+X\arrow[r,"\Delta"] & X\times_SX
+\end{tikzcd}
+\]
+is cartesian, since a point $x\in X(T)$ satisfies $x=s(f(x))$ if and only if it is in the image of $s$. So $s$ is a base change of $\Delta$, hence a closed immersion. For the line $Z$ with two origins, $Z\to\A^1$ has the section through $0_1$. Its image is $Z\setminus\{0_2\}$, which is not closed.
+
+\solution{ex:affinebase}
+Let $X\to\Spec A$ be separated and $U,V\subset X$ open and affine. Then $U\cap V$ is the preimage of $U\times_AV$ under the closed immersion $\Delta\colon X\to X\times_AX$. So $U\cap V$ is a closed subscheme of the affine scheme $U\times_AV$, hence affine. Counterexample: glue two copies of $\A^2$ along $\A^2\setminus0$. The intersection of the two copies is $\A^2\setminus0$, which is not affine.
+
+\section*{Chapter \ref{ch:proper}: Proper morphisms and rigidity}
+\addcontentsline{toc}{section}{Solutions to Chapter \ref{ch:proper}}
+
+\solution{ex:improper}
+$Z\to Y$ is proper by \cref{properfacts}(b), so $f(Z)$ is closed. Let $W\subset Y$ be the scheme-theoretic image of $Z$. Its underlying set is $f(Z)$. $W\to S$ is separated and of finite type, because $Y\to S$ is. For $S'\to S$ let $C\subset W_{S'}$ be closed. The map $q\colon Z_{S'}\to W_{S'}$ is surjective, since surjectivity is stable under base change. So the image of $C$ in $S'$ equals the image of the closed set $q\inv(C)\subset Z_{S'}$, which is closed because $Z\to S$ is proper. So $W\to S$ is universally closed. (In short: images of complete varieties are complete.)
+
+\solution{ex:rigidartin}
+The underlying space of $X\times Y$ is that of $X$. So $f$ maps all points to one point $z_0\in Z(k)$. Let $U=\Spec R$ be an affine open neighbourhood of $z_0$. Then $f$ factors through $U$ (this is a condition on points), so it is given by a homomorphism $R\to\Gamma(X\times Y,\OO)$. Now $\Gamma(X\times Y,\OO)=\Gamma(X,\OO_X)\otimes_kB=B$ by \cref{flatbc,globalfunctions}. So $R\to\Gamma(X\times Y,\OO)$ factors through $B=\Gamma(Y,\OO_Y)$, which means that $f$ factors through $Y$. If instead $X$ is not reduced, $\Gamma(X,\OO_X)$ is bigger than $k$, and the argument stops at this point.
+
+\solution{ex:pnconst}
+Let $k=\kbar$ and $h\colon\P^n\to X$. Two points of $\P^n$ lie on a line $\cong\P^1$, and $h$ is constant on lines by \cref{nop1}. So $h$ is constant. Let $V$ be smooth and birational to $\P^n$, and $f\colon V\dashto X$ a rational map. The composition $\P^n\dashto V\dashto X$ extends to a morphism by \cref{extendAV}, so it is constant. So $f$ is constant on a dense open subset.
+
+\solution{ex:birational}
+Let $f\colon X\dashto Y$ be birational with inverse $g$. By \cref{extendAV} both are morphisms. The compositions $gf$ and $fg$ are the identity on dense open subsets, hence everywhere by \cref{equaliser}(b). So $f$ is an isomorphism of varieties, and $x\mapsto f(x)-f(0)$ is an isomorphism of abelian varieties by \cref{hom}. For surfaces: $\P^2$ and its blow-up in a point are smooth, projective and birational. They are not isomorphic, since $\Pic(\P^2)=\Z$ and the blow-up has Picard group $\Z^2$. (The blow-up is not a counterexample to \cref{extendAV}, because the target must be an abelian variety.)
+
+\solution{ex:cone}
+\emph{Plan.} $C$ is a hypersurface with one singular point, so it is normal. The map is constant on the rulings, with different values, so it cannot extend to the vertex.
+
+Let $F=y^2z-x^3+xz^2$. By Euler's formula and smoothness of $E$, the partial derivatives of $F$ vanish simultaneously only at the vertex $0$. So $C$ is a hypersurface that is singular only in codimension $2$. Hypersurfaces are Cohen--Macaulay, so $C$ is normal by Serre's criterion \Hart{Prop.~II.8.23}. The map $r\colon(x,y,z)\mapsto(x:y:z)$ is a morphism on $C\setminus0$. For $P\in E$ the line through $0$ over $P$ is mapped to $P$. If $r$ were defined at $0$, then by continuity $r(0)=P$ for all $P\in E$, which is absurd.
+
+So the bad locus has codimension $2$, and \cref{weil} fails for this normal $V$. Step 3 fails. It needs unique factorisation in $\OO_{V\times V,(0,0)}$: there $h=a/b$ is written in lowest terms, and this makes the polar set $\{b=0\}$ a hypersurface. The local ring of $C$ at the vertex is not factorial. A ruling is a prime divisor through the vertex that is not locally given by one equation, as in \cref{ex:coneclass}.
+
+\solution{ex:bilinear}
+Additivity gives $b(0,y)=0$ and $b(x,0)=0$. By \cref{splitproduct}, $b(x,y)=b(x,0)+b(0,y)=0$.
+
+\section*{Chapter \ref{ch:lb}: Line bundles, divisors and maps to projective space}
+\addcontentsline{toc}{section}{Solutions to Chapter \ref{ch:lb}}
+
+\solution{ex:pq}
+\emph{Plan.} The function with divisor $P-Q$ is a morphism to $\P^1$ of degree $1$.
+
+There is an $f\in k(C)^\times$ with $\dv(f)=P-Q$. It defines a morphism $f\colon C\to\P^1$ (\cref{codim2}), non-constant and hence finite, with $f^*(0)=P$. So its degree is $\deg f^*(0)=1$ (\cref{degreefibre}(a), since $f$ is flat by \cref{fibredim}(d)). So $k(C)=k(\P^1)$, and $f$ is a finite birational morphism to a normal curve. Locally it is an integral extension $A\subset B$ with the same fraction field and $A$ normal, so $A=B$ and $f$ is an isomorphism.
+
+\solution{ex:2zero}
+The divisors in $|2\cdot0|$ are the $[R]+[S]$ with $[R]+[S]\sim2[0]$. By \cref{ellipticpic} (whose proof is independent of this exercise) this means $R+S=0$ in the group. So $|2\cdot0|=\{[R]+[-R]\}$. By \eqref{hyperplanes} the divisors in $|2\cdot 0|$ are the fibres of $\varphi$. The only fibre containing $P$ is $[P]+[-P]$. This is the first claim. So $\deg\varphi=2$, and the fibre of $P$ is one point if and only if $2P=0$. If $\operatorname{char}k\neq2$, then $\varphi$ is separable with ramification indices $\le2$, hence tame. The Riemann--Hurwitz formula \Hart{Cor.~IV.2.4} gives $0=2\cdot(-2)+r$, so there are $r=4$ ramification points.
+
+\solution{ex:ample75}
+(a) There is an $n_0$ such that $L^n\otimes M$ is globally generated for $n\ge n_0$. So $L^{n+1}\otimes M=L\otimes(L^n\otimes M)$ is ample by \cref{amplerules}(a). (b) Let $i\colon X\to\P^N$ be an immersion with $i^*\OO(1)=L$ and $\varphi\colon X\to\P^M$ the morphism given by $M$. The composition of $(i,\varphi)\colon X\to\P^N\times\P^M$ with the Segre embedding pulls $\OO(1)$ back to $L\otimes M$. And $(i,\varphi)$ is an immersion, because its composition with the separated morphism $p_1\colon\P^N\times\P^M\to\P^N$ is the immersion $i$ (\cref{cancellation}(b)).
+
+\solution{ex:bothample}
+Choose $m\ge1$ such that $L^m$ and $L^{-m}$ are globally generated. Both have non-zero sections, so $L^m\cong\OO_X$ by \cref{triviallb}. So $\OO_X$ is ample, and some power of it, again $\OO_X$, is very ample. An immersion given by sections of $\OO_X$ is constant because $\Gamma(X,\OO_X)=k$, so $X$ is a point. For this argument it is enough that $L$ is ample and that $L^{-m}$ has a non-zero section for \emph{some} $m\geq1$: replace $m$ by a multiple for which $L^m$ also has a non-zero section.
+
+\solution{ex:coneclass}
+Let $A=k[x,y,z]/(xy-z^2)$. The zero set of $x$ on $X$ is $\{x=z=0\}=D$. At the generic point of $D$ the element $y$ is a unit, so $x=z^2/y$, and the maximal ideal of the local ring is $(x,z)=(z)$. So $\ord_D(z)=1$, $\ord_D(x)=2$, and $\dv(x)=2D$. The ideal of $D$ is $\mathfrak p=(x,z)$. Let $\m=(x,y,z)$ be the vertex. $\m/\m^2$ has basis $x,y,z$, because the relation $xy-z^2$ lies in the square of the maximal ideal. So the image of $\mathfrak p$ in $\m/\m^2$ has dimension $2$. If $\mathfrak p\OO_{X,0}=(h)$ were principal, this image would have dimension $\le1$.
+
+\solution{ex:curveample}
+\emph{Plan.} Riemann--Roch shows that a divisor of large degree separates points and tangent vectors. Conversely a very ample divisor is a hyperplane section.
+
+By \cref{amplefield} we may assume $k=\kbar$. Let $g$ be the genus of $C$. By Riemann--Roch and duality (\cref{rrcurve}) a line bundle $L$ with $\deg L\geq2g-1$ satisfies $H^1(C,L)=0$, because $\deg(\Omega^1_C\otimes L\inv)=2g-2-\deg L<0$. (Here $\deg\Omega_C^1=2g-2$ follows from Riemann--Roch for $L=\Omega^1_C$.) So then $\dim H^0(C,L)=\deg L+1-g$.
+
+Let $\deg D>0$ and $D'=nD$ with $n$ so large that $\deg D'\geq2g+1$. For $P,Q\in C(k)$, possibly equal, the last formula applies to $D'$, $D'-P$ and $D'-P-Q$. So
+\[
+\dim H^0(D'-P)=\dim H^0(D')-1,\qquad\dim H^0(D'-P-Q)=\dim H^0(D')-2 .
+\]
+The first equation says that there is a section of $\OO(D')$ that does not vanish at $P$. So $\OO(D')$ has no base points and defines a morphism $\varphi\colon C\to\P^N$. The second equation with $P\neq Q$ gives a section that vanishes at $P$ and not at $Q$, so $\varphi(P)\neq\varphi(Q)$. The second equation with $P=Q$ gives a section that vanishes at $P$ to order exactly $1$. So the pull-back of functions $\m_{\varphi(P)}\to\m_P/\m_P^2$ is surjective, and dually $T_PC\to T_{\varphi(P)}\P^N$ is injective. By \cref{closedimm} $\varphi$ is a closed immersion. So $\OO(nD)$ is very ample and $\OO(D)$ is ample.
+
+Conversely let $\OO(D)$ be ample and $\OO(mD)$ very ample with $m\geq1$, so that $C\subset\P^N$. A hyperplane through a point of $C$ that does not contain $C$ cuts out an effective non-zero divisor that is linearly equivalent to $mD$. So $m\deg D>0$.
+
+\section*{Chapter \ref{ch:coh}: Cohomology of coherent sheaves}
+\addcontentsline{toc}{section}{Solutions to Chapter \ref{ch:coh}}
+
+\solution{ex:h1punct}
+The Čech complex is $k[x,x\inv,y]\oplus k[x,y,y\inv]\to k[x,x\inv,y,y\inv]$. The image is spanned by the monomials $x^iy^j$ with $j\ge0$ or $i\geq0$. So $H^1(U,\OO_U)$ has as basis the $x^iy^j$ with $i,j\le-1$, which is an infinite set. This again shows that $U$ is not affine.
+
+\solution{ex:affinecover}
+(a) The long exact sequence and \cref{pncoh} (with $H^1(\OO)=H^2(\OO)=0$ on $\P^2$) give $H^1(C,\OO_C)\cong H^2(\P^2,\OO(-d))$, of dimension $\dim H^0(\OO(d-3))=\binom{d-1}2$. So a smooth plane curve of degree $d$ has genus $(d-1)(d-2)/2$. For $d=3$ this is $1$. (b) By Künneth, with $\dim H^0(E,\OO)=\dim H^1(E,\OO)=1$, the dimensions are $1,2,1$ and $\chi=0$.
+
+\solution{ex:propermono}
+(a) Let $f\colon X\to S$ be a proper monomorphism. This means that $\Delta\colon X\to X\times_SX$ is an isomorphism, and this property is stable under base change. So for $s\in S$ with $K=k(s)$ we have $X_s\cong X_s\times_KX_s$. Two different points of $X_s(\bar K)$ would give a point of $X_s\times X_s$ that is not on the diagonal, so $X_s$ has at most one point. So $f$ has finite fibres, and it is finite by \cref{zmt}. Let $S=\Spec A$, $X=\Spec B$. The ring $R=B\otimes_AK$ satisfies $R\cong R\otimes_KR$, so $\dim_KR\in\{0,1\}$. So $A/\m\to B/\m B$ is surjective for all $\m$, and $A\to B$ is surjective by Nakayama.
+
+(b) $f$ is a monomorphism by \cref{ex:mono}. It is proper by \cref{properfacts}(b), because $H$ is separated (\cref{gpsep}).
+
+(c) The Frobenius $E\to E^{(p)}$ of an elliptic curve in characteristic $p$. Its kernel is a scheme of order $p$ with one point.
+
+\solution{ex:thick}
+Units of $\OO_{X_0}$ lift locally to $\OO_X$, and a lift of a unit is a unit, because $\cI$ is nilpotent. The kernel of $\OO_X^\times\to\OO_{X_0}^\times$ is $1+\cI$, and $(1+a)(1+b)=1+a+b$, as $\cI^2=0$. So $0\to\cI\to\OO_X^\times\to\OO_{X_0}^\times\to1$ is an exact sequence of sheaves on the common topological space. Take $H^1$ and $H^2$ and use $\Pic=H^1(\OO^\times)$. If $X$ is affine and $\cI^2=0$, then $H^1(X,\cI)=H^2(X,\cI)=0$, so $\Pic(X)=\Pic(X_0)$. For $\cI^n=0$ use the chain of thickenings defined by $\cI\supset\cI^2\supset\dots\supset\cI^n=0$. In each step the ideal $\cI^m/\cI^{m+1}$ has square $0$ for $m\geq1$.
+
+\solution{ex:intersect}
+(a) $\OO(F_1)=p_1^*\OO_E(0)$ and $\OO(F_2)=p_2^*\OO_E(0)$. By Künneth $\chi$ is multiplicative, and $\chi(\OO_E(a\cdot0))=a$, so $\chi(\OO(aF_1+bF_2))=ab$. For $D=aF_1+bF_2$ we get $\chi(nD)=n^2ab$, so $(D^2)=2ab$. With $(D^2)=a^2(F_1^2)+2ab(F_1\cdot F_2)+b^2(F_2^2)$ this gives $(F_1^2)=(F_2^2)=0$ and $(F_1\cdot F_2)=1$.
+
+(b) Let $\tau(x,y)=(x,y-x)$. Then $\tau\inv(F_2)=\{y=x\}=\Delta$ and $\tau\inv(F_1)=F_1$. Automorphisms preserve intersection numbers, so $(\Delta^2)=(F_2^2)=0$ and $(\Delta\cdot F_1)=(F_2\cdot F_1)=1$. Exchanging the factors gives $(\Delta\cdot F_2)=1$.
+
+(c) $(\cP^2)=0+0+0-2(\Delta\cdot F_1)-2(\Delta\cdot F_2)+2(F_1\cdot F_2)=-2$.
+
+\solution{ex:degcurve}
+On a curve $\chi(L^n)=n\deg L+1-g$, so $(L^1)=\deg L$, and \cref{degpullback} is the claim. Let $h\in k(C)$ be non-constant. It gives a finite morphism $h\colon C\to\P^1$ of some degree $d$, and $\dv(h)=h^*(0)-h^*(\infty)$. As $h$ is flat, both fibres have degree $d$ by \cref{degreefibre}(a). So $\deg\dv(h)=d-d=0$.
+
+\section*{Chapter \ref{ch:flat}: Flatness, fibre dimension and isogenies}
+\addcontentsline{toc}{section}{Solutions to Chapter \ref{ch:flat}}
+
+\solution{ex:twoplanes}
+\emph{Plan.} (a) Miracle flatness. (b) Compute the ring and compare the dimension of the fibre over $0$ with the generic rank.
+
+(a) All fibres of a finite surjective morphism have dimension $0=\dim X-\dim Y$. The target is regular and the source Cohen--Macaulay, so $f$ is flat by \cref{fibredim}(d).
+
+(b) Let $A=k[x,y]$, $\m=(x,y)$. The coordinate ring $B$ of $X$ is the image of $k[x,y,z,w]$ in $A\times A$ (functions on the two planes), where $x\mapsto(x,x)$, $y\mapsto(y,y)$, $z\mapsto(0,-x)$, $w\mapsto(0,-y)$. So $B=\{(a,b):a-b\in\m\}$, and $B=A\cdot(1,1)\oplus(0\times\m)\cong A\oplus\m$ as an $A$-module. It is finite over $A$, of rank $2$. But $\dim_kB/\m B=1+\dim\m/\m^2=3$. So $B$ is not locally free, hence not flat. $X$ is not Cohen--Macaulay at the point where the planes meet.
+
+\solution{ex:kumfibre}
+$-1$ acts on a monomial $x^iy^j$ by $(-1)^{i+j}$. As $2\neq0$ in $k$, the invariants are spanned by the monomials of even degree, and these are products of $x^2,xy,y^2$. So $A=k[x^2,xy,y^2]\cong k[u,v,w]/(uw-v^2)$. Over a point $q\neq0$ the fibre is $\{\pm(x,y)\}$, two different points. The action is free there, so the fibre is reduced of dimension $2$ (\cref{freequotient}). Over the vertex it is $\Spec k[x,y]/(x^2,xy,y^2)$, with basis $1,x,y$. So the fibre degree jumps from $2$ to $3$, and $f$ is not flat by \cref{degreefibre}(a). Second proof: if $A\to k[x,y]$ were flat at $0$, then $\OO_{Y,0}$ would be regular, since regularity descends along flat local homomorphisms. But the cone is singular at the vertex.
+
+\solution{ex:degmult}
+$gf$ is surjective, and $\Ker(gf)=f\inv(\Ker g)$ is finite, since $f$ is finite. So $gf$ is an isogeny. On $\kbar$-points $f$ maps $\Ker gf$ to $\Ker g$ with kernel $\Ker f$, and this is surjective, since $f$ is surjective on $\kbar$-points. The degree is multiplicative by $k(Z)\subset k(Y)\subset k(X)$. If $gf$ is an isogeny and $\dim Y=\dim X=\dim Z$, then $\Ker f\subset\Ker gf$ is finite and $g$ is surjective. Now apply \cref{isogeny}, (c) to $f$ and (b) to $g$.
+
+\solution{ex:nojump}
+We may assume $k=\kbar$. Let $F_x$ be the connected component of $f\inv(f(x))$ containing $x$, with reduced structure. We show $F_x=x+F_0$. The map $X\times F_x\to Y$, $(z,u)\mapsto f(z+u)$, contracts $\{0\}\times F_x$, so by rigidity it contracts all $\{z\}\times F_x$, hence $z+F_x\subset F_{z+x}$, and by symmetry we have equality. So every connected component of every non-empty fibre is a translate of $F_0$, and all fibres have pure dimension $\dim F_0$. The blow-down of a curve on a surface has fibres of dimension $1$ and $0$.
+
+\section*{Chapter \ref{ch:diff}: Tangent spaces, differentials and smoothness}
+\addcontentsline{toc}{section}{Solutions to Chapter \ref{ch:diff}}
+
+\solution{ex:classify}
+\begin{enumerate}
+\item Finite ($k[x]$ is free over $k[x^3]$ with basis $1,x,x^2$), hence affine, proper, quasi-finite, and flat. The derivative $3x^2$ vanishes at $0$, so it is neither smooth nor étale there. It is étale away from $0$.
+\item Finite and flat in both cases. For $\operatorname{char}k\neq3$ the derivative $3x^2$ is a unit, so it is étale and smooth. For $\operatorname{char}k=3$ the derivative is $0$ and the fibres $\Spec k[x]/(x-a)^3$ are not reduced, so it is nowhere smooth.
+\item An open immersion: étale, smooth, flat, quasi-finite. Not affine by \cref{ex:hartogsopen}, so not finite, and not proper, since the image is not closed.
+\item Affine, since source and target are affine. The fibre over $(0,0)$ is the line $x=0$, and the general fibre is one point. So it is not quasi-finite, not finite, not proper (proper and affine would be finite), and not flat (\cref{fibredim}(a)), so neither smooth nor étale. Over $x\ne0$ it is an isomorphism.
+\item Finite, so affine, proper and quasi-finite. Not flat, by \cref{threefamilies}, so neither smooth nor étale. If $\operatorname{char}k\ne2$ it is unramified: the two points over the node are reduced points of the fibre.
+\item It is a base change of $E\to\Spec k$, so it is proper, flat and smooth of relative dimension $1$. The fibres are curves, so it is not quasi-finite, not affine and not étale.
+\item $\Spec k\to\Spec k[\eps]$ is a closed immersion, so it is finite, affine, proper and quasi-finite. It is not flat, since $k$ is not free over $k[\eps]$. $\Spec k[\eps]\to\Spec k$ is finite, and flat because everything is flat over a field. It is not smooth, because it is not reduced.
+\end{enumerate}
+
+\solution{ex:etaleeq}
+\emph{Plan.} Reduce to the fibres. There we have a scheme of finite type over a field, and all conditions say that it is a disjoint union of points with separable residue fields.
+
+All conditions contain flatness, and the rest can be checked on the fibres. In (i) this is the definition. In (ii), $\Omega_{X/Y}\otimes\OO_{X_y}=\Omega_{X_y/k(y)}$, and by Nakayama $\Omega_{X/Y}=0$ if and only if this vanishes for all $y$. In (iii), $\OO_{X_y,x}=\OO_{X,x}/\m_y\OO_{X,x}$. So let $F$ be a scheme of finite type over a field $K$. We show the equivalence of
+(i$'$) $F_{\bar K}$ is regular of dimension $0$, (ii$'$) $\Omega_{F/K}=0$, (iii$'$) every $\OO_{F,x}$ is a finite separable field extension of $K$.
+
+(i$'$)$\Rightarrow$(ii$'$): $F_{\bar K}$ is a disjoint union of points $\Spec\bar K$, so $\Omega_{F/K}\otimes\bar K=0$. (ii$'$)$\Rightarrow$(i$'$): at a closed point of $F_{\bar K}$ the cotangent space $\m/\m^2=\Omega\otimes k(x)$ is $0$, so $\m=0$ by Nakayama. So all local rings at closed points are $\bar K$. (i$'$)$\Leftrightarrow$(iii$'$): both imply that $F$ is a finite set of points, so let $F=\Spec R$ with $R$ local and finite over $K$. If $R$ is a finite separable field extension, then $R\otimes_K\bar K\cong\bar K^{r}$ by \cref{fields}(b). Conversely let $R\otimes_K\bar K$ be a product of copies of $\bar K$. Then $R$ is reduced, so it is a field. If some $a\in R$ were inseparable over $K$, with minimal polynomial $f$, then $K(a)\otimes_K\bar K=\bar K[T]/(f)\subset R\otimes_K\bar K$ would contain nilpotent elements. So $R$ is separable over $K$.
+
+\solution{ex:regnotsmooth}
+Let $A=k[x,y]/(y^2-x^p+t)$, a domain of dimension $1$, and $\n$ a maximal ideal. If $y\notin\n$, then the partial derivative $2y$ of the equation is a unit at $\n$, so the curve is smooth there, and regular. If $y\in\n$, note that $A/(y)=k[x]/(x^p-t)$ is a field, because $x^p-t$ is irreducible over $k=\F_p(t)$. So $\n=(y)$ is generated by one element, and $A_\n$ is a discrete valuation ring. So $A$ is regular. Over $\kbar$ put $s=t^{1/p}$. The equation $y^2=(x-s)^p$ has both partial derivatives $0$ at $(s,0)$, so the curve is not smooth over $k$ there.
+
+\solution{ex:endadd}
+$f+g=m\circ(f,g)$, so by \cref{invforms}
+\[
+(f+g)^*\omega=(f,g)^*(p_1^*\omega+p_2^*\omega)=f^*\omega+g^*\omega .
+\]
+Evaluated at $0$, this says $d(f+g)_0=df_0+dg_0$, and $d(fg)_0=df_0\,dg_0$ is the chain rule. Let $\operatorname{char}k=0$ and $df_0=0$. By $f\circ t_x=t_{f(x)}\circ f$ we get $df=0$ at every point. Let $Y'=f(X)$. By \cref{gensmooth}(b) $X\to Y'$ is smooth over a dense open, so $df$ is surjective onto the tangent space of $Y'$ at some point. So $\dim Y'=0$ and $f=0$. In characteristic $p$ the element $[p]\neq0$ is mapped to $p=0$.
+
+\solution{ex:sepisog}
+If $f$ is separable, then it is étale on a non-empty open $V\subset X$ (\cref{gensmooth}(a)). By $f\circ t_x=t_{f(x)}\circ f$ the étale locus is translation-invariant, so it is $X$. If $f$ is étale, then so is its base change $\Ker f\to\Spec k$, and $\Ker f$ is reduced. $\Ker f=\Spec R$ with $\dim_kR=\deg f$, and $R$ is reduced if and only if it is $k^{\deg f}$, i.e.\ has $\deg f$ points. If $\#\Ker f(k)=\deg f$, then all fibres have $\deg f$ points, since they are translates of the kernel. The general fibre has $\deg_sf$ points by \cref{degreefibre}(b). So $\deg_sf=\deg f$ and $f$ is separable. Finally $df_0$ is an isomorphism if and only if $f$ is étale at $0$ (\cref{etalecrit}), if and only if $f$ is étale everywhere, by translation.
+
+\solution{ex:finiteetale}
+Let $N=\Spec R$. All local rings at points $x\in N(k)$ are isomorphic by translation, so $N$ is étale if and only if $\OO_{N,e}=k$, i.e.\ $\m_e=0$. As $\m_e$ is nilpotent, this is equivalent to $\m_e=\m_e^2$ (Nakayama), i.e.\ $\Lie N=0$. If $N$ is commutative and killed by $n$, then multiplication by $n$ on $\Lie N$ is $d[n]_e=0$ (\cref{liegroup}(b)). If $n$ is invertible in $k$, then $\Lie N=0$.
+
+\section*{Chapter \ref{ch:bc}: Cohomology and base change}
+\addcontentsline{toc}{section}{Solutions to Chapter \ref{ch:bc}}
+
+\solution{ex:vanish}
+In the minimal form at $y$ we have $\rk M^i=h^i(y)=0$, so $R^if_*\cF=H^i(M^\bullet)=0$ near $y$. For the second statement let all $H^i(M^\bullet)=0$. Then $M^\bullet$ is a finite exact complex of free modules. Working from the right, all kernels are projective and the complex splits, so it stays exact after $\otimes k(y)$. But after $\otimes k(y)$ all differentials are $0$, so $M^i\otimes k(y)=0$ and $h^i(y)=0$ for all $i$. (For a single $i$ the converse is false: $f_*\cP=0$ but $h^0(0)=1$ in \cref{sec:bcexample}.)
+
+\solution{ex:twist}
+Let $P=L\otimes M\inv$. It is flat over $Y$ and trivial on all fibres. The fibres are proper and geometrically integral, so $h^0(y)=1$ for all $y$. As $Y$ is reduced, \cref{grauert} shows that $N=f_*P$ is a line bundle with $N\otimes k(y)=H^0(X_y,P_y)$. As in \cref{provseesaw}, $f^*N\to P$ is an isomorphism on each fibre, hence an isomorphism.
+
+\solution{ex:picprod}
+\emph{Plan.} Show that the locus where $L$ is isomorphic to its fibre at $t_0$ is open and closed, as in the proof of the theorem of the cube. The obstruction group $H^1(X,\OO_X)$ is $0$.
+
+(a) Fix $t_0\in T(k)$ and put $M=L\otimes p_X^*L_{t_0}\inv$. Let $T_0\subset T$ be the maximal closed subscheme over which $M$ is trivial (\cref{seesaw}). It contains $t_0$. We show that $T_0$ is open, by the argument of the theorem of the cube. If the ideal $I$ of $T_0$ at some $t\in T_0$ were non-zero, there would be ideals $J_2\subset J_1$ with $I\subset J_1$, $I\not\subset J_2$ and $J_1/J_2\cong\kappa$. The obstruction to extending the trivialisation from $\Spec A/J_1$ to $\Spec A/J_2$ lies in $H^1(X_\kappa,\OO)=H^1(X,\OO_X)\otimes\kappa=0$. So $M$ is trivial over $A/J_2$, and $I\subset J_2$, a contradiction. So $T_0=T$, because $T$ is connected. Hence $M\cong p_T^*N$ and $L\cong p_X^*L_{t_0}\otimes p_T^*N$. (b) We have just seen that $\Pic(X)\times\Pic(T)\to\Pic(X\times T)$ is surjective. It is injective, as one sees by restricting to $X\times\{t_0\}$ and $\{x_0\}\times T$. (Here no face is needed as a hypothesis, because \emph{every} obstruction group vanishes. For an abelian variety $H^1(X,\OO_X)\neq0$, and the statement is false.)
+
+\solution{ex:jumpbundle}
+\emph{Plan.} Compute the cohomology of $\cE_t$ from the connecting homomorphism of the extension, which is multiplication by $t$.
+
+For $t\ne0$ the connecting map $H^0(\OO)\to H^1(\OO(-2))$ maps $1$ to the class $t\neq0$ of the extension, so it is an isomorphism, and $H^0(\cE_t)=H^1(\cE_t)=0$. By Grothendieck's theorem on vector bundles on $\P^1$ \GWa{Thm.~11.53} $\cE_t=\OO(a)\oplus\OO(b)$ with $a+b=-2$, and $H^0=0$ forces $a,b\le-1$. So $a=b=-1$. For $t=0$ the extension splits. The long exact sequence for $f_*$ is
+\[
+0\to f_*\cE\to A\xto{\ t\ }A\to R^1f_*\cE\to0,
+\]
+so $f_*\cE=0$ and $R^1f_*\cE=A/(t)$. As $h^0(0)=h^1(0)=1$, the minimal complex at $0$ has the form $A\to A$ with cokernel $A/(t)$, so it is $A\xto tA$ up to a unit. The functions $h^0,h^1$ jump at $t=0$, and $\chi=0$ stays constant.
+
+\solution{ex:linalg}
+$(a,b)\in A^2$ is mapped to $xa+yb$. If $xa=-yb$, then $a=-yc$ and $b=xc$ by unique factorisation. So $H^0(K)=A\cdot(-y,x)$ is free of rank $1$, and $H^1(K)=A/(x,y)=k(0)$. At the origin the differential is $0$, so $h^0(0)=2$ and $h^1(0)=1$. Elsewhere $h^0=1$ and $h^1=0$. The map $\varphi^0(0)\colon H^0(K)\otimes k(0)=k\to k^2$ sends the generator to $(-y,x)|_0=0$. So $H^0$ can be free without commuting with base change.
+
+\solution{ex:length}
+(a) $R^0p_{1*}\cP=0$, and $R^1p_{1*}\cP$ is the skyscraper sheaf $A/(a)$ at $0$, since $\cP_y$ has no cohomology for $y\ne0$. By the Leray spectral sequence $H^i(E\times E,\cP)=H^{i-1}(E,R^1p_{1*}\cP)$, which is $A/(a)$ for $i=1$ and $0$ otherwise. (b) So $\chi(\cP)=-\dim_kA/(a)$. By Riemann--Roch (\cref{rrav}(a), proved later) and \cref{ex:intersect}, $\chi(\cP)=(\cP^2)/2=-1$. So $\dim_kA/(a)=1$, and $a$ generates $\m_0$.
+
+\section*{Chapter \ref{ch:cube}: Seesaw, cube, square and projectivity}
+\addcontentsline{toc}{section}{Solutions to Chapter \ref{ch:cube}}
+
+\solution{ex:squareE}
+\emph{Plan.} For fixed $Q$ let $s(x)$ be the point with $[x]+[Q]\sim[s(x)]+[0]$. We show that $s$ is a morphism and that $s(x)=x+Q$. This is the relation between linear equivalence and the group law, and everything follows from it. We do not use \cref{square} or \cref{ellipticpic}.
+
+\emph{Step 1: $s$ is a morphism.} Let $k=\kbar$ and $Q\in E(k)$, $Q\neq0$. On $E\times E$ with coordinates $(x,y)$ consider the line bundle $N=\OO(\Delta+E\times\{Q\}-E\times\{0\})$, with $N|_{\{x\}\times E}\cong\OO_E([x]+[Q]-[0])$ of degree $1$. By \eqref{rrell} $h^0=1$, and by Riemann--Roch $h^1=0$ for all $x$. By \cref{basechange} $M=p_{1*}N$ is a line bundle whose formation commutes with base change. The map $p_1^*M\to N$ is a section of $N\otimes p_1^*M\inv$, and on each fibre $\{x\}\times E$ it is the non-zero section of $N_x$. Let $D\subset E\times E$ be its zero scheme. The fibre $D_x$ is the divisor of a section of a line bundle of degree $1$, so it is one reduced point $s(x)$. So $D\to E$ is proper with finite fibres, hence finite, and it is a closed immersion by Nakayama, because its fibres have length $1$. As $E$ is reduced and $D\to E$ is surjective, $D\to E$ is an isomorphism. So $s=p_2\circ(D\iso E)\inv$ is a morphism, and $[x]+[Q]-[0]\sim[s(x)]$.
+
+\emph{Step 2: $s(x)=x+Q$.} If $s(x)=x$ for some $x$, then $[Q]\sim[0]$, and $E\cong\P^1$ by \cref{ex:pq}, a contradiction to \cref{nop1}. So the morphism $E\to E$, $x\mapsto s(x)-x$, does not take the value $0$. It is not surjective, so it is constant. For $x=0$ its value is $s(0)=Q$.
+
+So $[x]+[Q]\sim[x+Q]+[0]$ for all $x,Q\in E(k)$ (for $Q=0$ it is trivial). Hence $P\mapsto\OO([P]-[0])$ is a homomorphism, and it is injective by \cref{ex:pq}. For a divisor $D=\sum n_P[P]$ of degree $d$ we get $D\sim[\sum n_PP]+(d-1)[0]$, where the sum in the bracket is taken in $E(k)$.
+
+\emph{Step 3.} For $L=\OO([Q])$ we have $t_x^*L\otimes L\inv=\OO([Q-x]-[Q])\cong\OO([-x]-[0])\cong\OO([0]-[x])$. Both sides of the claim are additive in $L$, and the $\OO([Q])$ generate $\Pic(E)$. So $t_x^*L\otimes L\inv\cong\OO(d([0]-[x]))$ for $L$ of degree $d$. By Step 2 this is a homomorphism in $x$, and this is the theorem of the square. It is $\cong\OO([-dx]-[0])$, so it is trivial if and only if $dx=0$.
+
+\solution{ex:quadfunctor}
+Let $x_0,y_0,z_0$ be the base points, and write $L_{XY}$ for $L|_{X\times Y\times z_0}$, $L_X$ for $L|_{X\times y_0\times z_0}$, etc. Additively put
+\[
+M=L-p_{12}^*L_{XY}-p_{13}^*L_{XZ}-p_{23}^*L_{YZ}+p_1^*L_X+p_2^*L_Y+p_3^*L_Z .
+\]
+Restricted to $z=z_0$ this is $L_{XY}-L_{XY}-p_1^*L_X-p_2^*L_Y+p_1^*L_X+p_2^*L_Y+0=0$, and similarly for the other two faces. By \cref{cube} $M$ is trivial. So $L=p_{12}^*A+p_{13}^*B+p_{23}^*C$ with, for example, $A=L_{XY}-p_1^*L_X-p_2^*L_Y$, $B=L_{XZ}-p_3^*L_Z$, $C=L_{YZ}$.
+
+\solution{ex:pic0prim}
+$\Lambda(L)=m^*L\otimes p_1^*L\inv\otimes p_2^*L\inv$ is $t_x^*L\otimes L\inv$ on $X\times\{x\}$, so it is trivial there (over $\kbar$, for all $x$), and it is trivial on $\{0\}\times X$. By \cref{seesawprinciple} it is trivial. (Over a general $k$ use the last statement of \cref{triviallb}.) Pulling back along $(f,g)\colon S\to X\times X$ gives $(f+g)^*L\cong f^*L\otimes g^*L$. With $f=[n]$, $g=\id$ induction gives $[n]^*L\cong L^n$ for $n\geq0$. With $f=\id$, $g=[-1]$ we get $\OO\cong L\otimes[-1]^*L$, so $[-1]^*L\cong L\inv$, and the claim follows for $n<0$.
+
+\solution{ex:notample}
+$L=p_1^*\OO_E(0)$, and $t_{(x,y)}^*L=p_1^*(t_x^*\OO_E(0))$. This is $\cong L$ if and only if $x=0$ (restrict to $E\times\{0\}$ and use \cref{ex:squareE} for $d=1$). So $K(L)=\{0\}\times E$ is infinite and $L$ is not ample. By Künneth $H^0(L^2)=H^0(E,\OO(2\cdot0))$, so the map of $L^2$ is $E\times E\xto{p_1}E\xto{x}\P^1$, which contracts the curves $\{P\}\times E$. For $D'$ we have $L'=p_1^*\OO(0)\otimes p_2^*\OO(0)$, and $K(L')=\{(0,0)\}$ by the same argument. The map of $L'^2$ is $(x,x)\colon E\times E\to\P^1\times\P^1\subset\P^3$, finite of degree $4$. So $L'$ is ample, in accordance with \cref{amplecrit}.
+
+\solution{ex:simple}
+\emph{Plan.} The fibre component $F_0$ through $0$ is an abelian subvariety, so it is $0$ or $X$. For a divisor apply the same dichotomy to the stabiliser.
+
+Let $f\colon X\to Y$ be a morphism and $F_x$ as in the solution of \cref{ex:nojump}, so $F_x=x+F_0$. For $a\in F_0$ the points $a$ and $0$ lie in the same component of the same fibre, so $a+F_0=F_a=F_0$. Hence $F_0$ is closed under addition, and $-a\in F_0$ because $0\in a+F_0$. So $F_0$ is a connected reduced closed subgroup, i.e.\ an abelian subvariety. If $F_0=X$, then $f$ is constant. If $F_0=0$, then all fibres over closed points are finite. By \cref{closedfibres} all fibres are finite, and $f$ is finite onto its image by \cref{zmt}.
+
+Let $D\neq0$ be effective with support $S$. The closed subgroup $H(S)=\{x:S+x=S\}$ contains $\{x:t_x^*D=D\}$ up to sign. The reduced identity component of $H(S)$ is an abelian subvariety. It is not $X$, because $S$ is not translation-invariant (it is neither empty nor $X$). So it is $0$, $H(S)$ is finite, and $D$ is ample by \cref{amplecrit}(iii).
+
+\solution{ex:lambdabilinear}
+Write $\Pic(S)$ additively and $B(f,g)=(f+g)^*L-f^*L-g^*L$. Then $B(f,g+h)-B(f,g)-B(f,h)$ equals
+\[
+(f+g+h)^*L-(g+h)^*L-(f+g)^*L-(f+h)^*L+f^*L+g^*L+h^*L,
+\]
+which is $0$ by \cref{cubefgh}. $B$ is symmetric, so it is bilinear. So $q(f)=f^*L$ satisfies: $q(f+g)-q(f)-q(g)$ is bilinear, which is the definition of a quadratic function. (It is homogeneous, $q(nf)=n^2q(f)$, if $L$ is symmetric. In general there is a linear part, and this is \cref{nstar}.)
+
+\section*{Chapter \ref{ch:descent}: Descent and quotients}
+\addcontentsline{toc}{section}{Solutions to Chapter \ref{ch:descent}}
+
+\solution{ex:artinschreier}
+\emph{Plan.} Compare the degrees of the function fields and use that $k[u]$ is normal. In characteristic $0$ count ramification with the Riemann--Hurwitz formula.
+
+Let $u=x^p-x=\prod_{a\in\F_p}(x+a)$. It is invariant, so $k[u]\subset k[x]^G\subset k[x]$ with $G=\Z/p$. The polynomial $T^p-T-u$ shows $[k(x):k(u)]\le p$, and $[k(x):k(x)^G]=p$ by Galois theory. So $k(u)=k(x)^G$. An element of $k[x]^G$ lies in $k(u)$ and is integral over $k[u]$, and $k[u]$ is normal, so $k[x]^G=k[u]$.
+
+In characteristic $0$ there is no non-trivial cover. We may assume $k=\kbar$. Let $C\to\A^1$ be connected, finite and étale of degree $d$, and $\bar C\to\P^1$ the smooth completion. It is ramified only over $\infty$, where it has $r\geq1$ points. The Riemann--Hurwitz formula \Hart{Cor.~IV.2.4} (all ramification is tame, as the characteristic is $0$) gives, with $g$ the genus of $\bar C$, $2g-2=-2d+(d-r)=-d-r$. As $2g-2\ge-2$, we get $d+r\le2$, so $d=1$. In characteristic $p$ the Artin--Schreier cover escapes by wild ramification at $\infty$.
+
+\solution{ex:dualisog}
+$N=\Ker f$ is a finite commutative group scheme of order $d$. By the theorem of Deligne (proof over a field: \EGM{Ex.~4.4}, general case: J.~Tate, F.~Oort, \emph{Group schemes of prime order}, §1) $N\subset X[d]=\Ker[d]_X$. By \cref{factorhom} there is a unique homomorphism $g\colon Y\to X$ with $gf=[d]_X$. It is an isogeny by \cref{ex:degmult}. Now
+\[
+(fg)f=f(gf)=f\circ[d]_X=[d]_Y\circ f .
+\]
+$f$ is faithfully flat, so it is an epimorphism (uniqueness in \cref{morphdescent}). So $fg=[d]_Y$. The relation ``isogenous'' is reflexive, it is transitive by \cref{ex:degmult}, and it is symmetric by the existence of $g$.
+
+\solution{ex:hilbert90}
+Let $V=K$ with the action $g*v=c_g\,g(v)$. It is semilinear, and it is an action because
+\[
+g*(h*v)=c_g\,g(c_h)\,gh(v)=c_{gh}\,gh(v)=(gh)*v .
+\]
+By \cref{galoisdescent}, $V^G\otimes_kK\cong V$. In particular $V^G\neq0$. Take $0\ne b'\in V^G$. Then $c_g\,g(b')=b'$, so $c_g=b'/g(b')=g(b)/b$ with $b=1/b'$.
+
+\solution{ex:picdescend}
+\emph{Plan.} A $G$-invariant line bundle has semilinear automorphisms over each $g$, unique up to constants. The rational point allows us to normalise them. Then they form an action, and the bundle descends.
+
+\emph{Injective.} Let $L\in\Pic(X)$ with $L_K$ trivial. Then $L$ is trivial by \cref{triviallb}.
+
+\emph{Surjective if there is $x_0\in X(k)$.} Let $M$ be a line bundle on $X_K$ whose class is invariant under $G$. This means that for each $g\in G$ there is an isomorphism of sheaves $\lambda_g\colon M(U)\to M(gU)$ with $\lambda_g(as)=g(a)\lambda_g(s)$. Two such maps differ by an automorphism of $M$, i.e.\ by an element of $\Gamma(X_K,\OO)^\times=K^\times$. The point $x_0\in X_K(K)$ is fixed by $G$. Choose a basis $r$ of the one-dimensional $K$-vector space $M|_{x_0}$. There is exactly one choice of $\lambda_g$ with $\lambda_g(r)=r$. Then $\lambda_g\lambda_h$ and $\lambda_{gh}$ are both semilinear over $gh$ and fix $r$, so they are equal. So $M$ is a $G$-sheaf in the sense of \cref{def:Gsheaf}, and it descends to $X$ by \cref{galoisdescent}(b).
+
+\emph{Counterexample.} Let $X$ be the conic $x^2+y^2+z^2=0$ over $\R$. $X_\C\cong\P^1$, and $G$ acts trivially on $\Pic(X_\C)=\Z$, because it preserves the degree. A bundle of degree $1$ on $X$ would have a non-zero section by Riemann--Roch, whose divisor is a point with residue field $\R$. But $X(\R)=\varnothing$. So the image of $\Pic(X)$ is $2\Z$, generated by the restriction of $\OO_{\P^2}(1)$.
+
+\solution{ex:kernpicn}
+$[n]\colon X\to X$ is étale and is the quotient by the group $X[n](k)\cong(\Z/n)^{2g}$ acting by translations, by \cref{freequotient,isogsub}. So by \cref{kernelpic} $\Ker[n]^*\cong\Hom((\Z/n)^{2g},k^\times)\cong(\Z/n)^{2g}$, since $k$ contains $n$ different $n$-th roots of unity. If $L^n\cong\OO_X$, then $L$ is translation-invariant by \cref{pic0facts}(d) (see also \cref{ex:nstorsion}), so $[n]^*L\cong L^n\cong\OO_X$ by \cref{ex:pic0prim}. So $\Pic(X)[n]\subset\Ker[n]^*$. Conversely $\Ker[n]^*\cong(\Z/n)^{2g}$ is killed by $n$, so we have equality.
+
+\section*{Chapter \ref{ch:picard}: The Picard functor and the dual abelian variety}
+\addcontentsline{toc}{section}{Solutions to Chapter \ref{ch:picard}}
+
+\solution{ex:Edual}
+Let $L$ have degree $d$. By \cref{ex:squareE}, $t_x^*L\otimes L\inv\cong\OO(d([0]-[x]))$, which is trivial for all $x$ if and only if $dx=0$ for all $x$, i.e.\ $d=0$. For $L=\OO([0])$ this is $\varphi_{\OO(0)}(P)=\OO([0]-[P])$. The bundle $\cP=\OO(\Delta-\{0\}\times E-E\times\{0\})$ of \cref{diagonalbundle} is trivial on both axes, and its fibre at $P$ is $\OO([P]-[0])$. So it is the Poincaré bundle if $E^\vee$ is identified with $E$ by $P\mapsto\OO([P]-[0])$. If one identifies them by $\varphi_{\OO(0)}$, it is $\cP\inv$.
+
+\solution{ex:dualmor}
+As $f$ is a homomorphism, $f\circ t_x=t_{f(x)}\circ f$. So
+\begin{equation}\label{pullphi}
+t_x^*f^*L\otimes f^*L\inv=f^*\bigl(t_{f(x)}^*L\otimes L\inv\bigr).
+\end{equation}
+For $L\in\Pic^0(Y)$ the right hand side is trivial, so $f^*L\in\Pic^0(X)$. In general, \eqref{pullphi} says $\varphi_{f^*L}(x)=f^\vee(\varphi_L(f(x)))$. The additivity $(f+g)^*L\cong f^*L\otimes g^*L$ for $L\in\Pic^0(Y)$ is \cref{ex:pic0prim}.
+
+\solution{ex:nstorsion}
+This is \cref{pic0facts}(d). We repeat the argument. $L\mapsto\varphi_L$ is a homomorphism, so $0=\varphi_{L^n}(x)=n\varphi_L(x)=\varphi_L(nx)$, by the theorem of the square. As $[n]$ is surjective on $X(k)$ (\cref{degn}), $\varphi_L=0$. In particular a torsion line bundle is in $\Pic^0(X)$. For $n=\operatorname{char}k$ one really needs surjectivity of $[p]$, i.e.\ \cref{degn}, and not only \cref{netale}.
+
+\solution{ex:principal}
+\emph{Plan.} Compute $(L^2)$ and $(\cP^2)$ with \cref{ex:intersect} and apply \cref{rrav}.
+
+$K(L)=0$ on points by \cref{ex:notample}. As a scheme: $L=p_1^*M\otimes p_2^*M$ with $M=\OO_E(0)$, so $\varphi_L=\varphi_M\times\varphi_M$, and $\varphi_M$ is an isomorphism (up to sign it is the identification of $E$ with $E^\vee$). So $\varphi_L$ is an isomorphism. By \cref{ex:intersect}, $(L^2)=2$. So $\chi(L)=1$ and $\chi(L)^2=1=\deg\varphi_L$. By Künneth $H^0(L)$ is one-dimensional and $H^1=H^2=0$, so $i(L)=0$. For $\cP$: $(\cP^2)=-2$, so $\chi(\cP)=-1$, so $K(\cP)$ is finite of order $\chi(\cP)^2=1$ by \cref{rrav}(b), i.e.\ $K(\cP)=0$. By \cref{ex:length} only $H^1(\cP)$ is non-zero, of dimension $1$, so $i(\cP)=1$.
+
+\solution{ex:chimult}
+\emph{Plan.} $\chi(\OO_X)=\chi(Y,f_*\OO_X)$. The bundle $V=f_*\OO_X$ becomes trivial on $X$, so it has degree $0$, and Riemann--Roch for vector bundles gives the claim.
+
+\emph{Degree of a vector bundle.} Let $V$ be a vector bundle of rank $n$ on a smooth complete curve $Y$, and define $\deg V=\chi(V)-n\chi(\OO_Y)$. This is additive in short exact sequences, and for line bundles it is the usual degree. Every $V\neq0$ contains a line bundle $L$ such that $V/L$ is a vector bundle: choose $0\neq v$ in the stalk of $V$ at the generic point $\eta$, and let $L(U)=V(U)\cap k(Y)v$. Then $V/L$ is torsion-free, so it is locally free by \cref{flatalg}(f). By induction $V$ has a filtration with line bundles $L_1,\dots,L_n$ as quotients, and $\deg V=\sum\deg L_i$. If $f\colon X\to Y$ is finite of degree $d$, then $f^*V$ is filtered by the $f^*L_i$ ($f$ is flat), so $\deg f^*V=d\deg V$ by \cref{degpullback}.
+
+\emph{The formula.} Let $n=\#G=\deg f$ and $V=f_*\OO_X$, a vector bundle of rank $n$ on $Y$. By \cref{freequotient} $f^*V\cong\OO_X^n$. So $n\deg V=\deg f^*V=0$ and $\deg V=0$. By \cref{tools}(b) $\chi(\OO_X)=\chi(Y,V)=\deg V+n\chi(\OO_Y)=n\,\chi(\OO_Y)$.
+
+\emph{The conclusion.} Let $\Z/n$ act freely on a smooth complete curve $X$ of genus $g$ for infinitely many $n$. Then $1-g=\chi(\OO_X)$ is divisible by infinitely many $n$, so it is $0$. (Elliptic curves have such actions, by translations of order $n$.)
+
+\section*{Chapter \ref{ch:etale}: Grothendieck topologies, Galois cohomology and Kummer theory}
+\addcontentsline{toc}{section}{Solutions to Chapter \ref{ch:etale}}
+
+\solution{ex:zarconst}
+Every non-empty open $U$ of an irreducible space is connected (it is irreducible), so $\Z/n$ has sections $\Z/n$ on each of them, and all restriction maps between non-empty open sets are the identity. So the sheaf is flasque and has no higher cohomology \Hart{Prop.~III.2.5}. For $H^1$ one sees this directly: a cocycle for an open cover $(U_i)$ is a family $c_{ij}\in\Z/n$ with $c_{ij}+c_{jl}=c_{il}$, because all $U_i\cap U_j\cap U_l$ are non-empty. So $c_{ij}=b_j-b_i$ with $b_i=c_{1i}$. Over $\C$ the covering $\Gm\to\Gm$, $x\mapsto x^n$, is a torsor for $\mu_n\cong\Z/n$. It is not trivial, since its total space is connected and a trivial torsor is $n$ copies of the base.
+
+\solution{ex:cyc}
+By \cref{groupfacts}(b), $H^1(G,K^\times)=\Ker(N_{K/k})/\{\sigma(b)/b\}$, and this is $0$ by \cref{h90}. For $\C/\R$: every $a$ with $|a|=1$ is $\bar b/b$ (take $b$ with argument $-\frac12\arg a$). For $\Q(i)/\Q$: $a=u+iv$ with $u^2+v^2=1$, and with $b=m-in$ (clear denominators, $m,n\in\Z$)
+\[
+a=\frac{m+in}{m-in}=\frac{m^2-n^2}{m^2+n^2}+i\,\frac{2mn}{m^2+n^2}.
+\]
+These are the Pythagorean triples. Finally $H^2(\Gal(\C/\R),\C^\times)=(\C^\times)^G/N\C^\times=\R^\times/\R_{>0}=\Z/2$. (This is the Brauer group of $\R$, and the non-trivial element corresponds to the quaternions. We do not use this.)
+
+\solution{ex:finitefieldcoh}
+\emph{Plan.} The Galois group is topologically cyclic, so a cocycle is determined by its value at $\phi$, as in \cref{groupfacts}(b). Then apply this to $M=X[n]$ and use Lang's theorem.
+
+$G_k=\hat\Z$ is topologically generated by $\phi$. So a continuous cocycle $c$ is determined by $m=c(\phi)$, with $c(\phi^j)=(1+\phi+\dots+\phi^{j-1})m$. We must check that every $m\in M$ occurs. Let $\phi^r$ act trivially on $M$ and put $s=r\cdot\#M$. Then $(1+\dots+\phi^{s-1})m=\#M\cdot(1+\dots+\phi^{r-1})m=0$. So the formula defines a cocycle on $\Z/s$, hence a continuous cocycle on $\hat\Z$. Coboundaries correspond to $m\in(\phi-1)M$. So $H^1(k,M)=M/(\phi-1)M$. As $H^0(k,M)=\Ker(\phi-1)$ and $M$ is finite, the two have the same order.
+
+By Lang's theorem $H^1(\F_q,X)=0$, so \cref{kummerAV} gives $X(\F_q)/n\cong H^1(\F_q,X[n])$, and this has the same order as $H^0(\F_q,X[n])=X[n](\F_q)$. Without cohomology: for a finite abelian group $A$ the sequence $0\to A[n]\to A\xto nA\to A/n\to0$ shows $\#A[n]=\#(A/n)$. Take $A=X(\F_q)$.
+
+\solution{ex:2descent}
+\emph{Plan.} (a) Trivialise $E[2]$ with the Weil pairing. (b) Compare $x-e_i$, composed with $[2]$, with the square of the function $h_i$ that computes the Weil pairing. Then $\sqrt{x(P)-e_i}=h_i(Q)$.
+
+Let $T_i=(e_i,0)$. These are rational, so $G_k$ acts trivially on $E[2]$. (a) The pairing $e_2\colon E[2]\times E[2]\to\mu_2$ is perfect, and $T_1,T_2$ is a basis. So $T\mapsto(e_2(T,T_1),e_2(T,T_2))$ is an isomorphism $E[2]\cong\mu_2^2$ of $G_k$-modules, and $H^1(k,\mu_2)=k^\times/(k^\times)^2$.
+
+(b) Let $f_i=x-e_i$, with $\dv(f_i)=2[T_i]-2[0]$. By \cref{weilpairing}, applied to $L=\OO([T_i]-[0])$, there is a function $h_i\in k(E)$ with $\dv(h_i)=[2]^*([T_i]-[0])$. Then $f_i\circ[2]$ and $h_i^2$ have the same divisor, so $f_i\circ[2]=c\,h_i^2$ with $c\in k^\times$. The constant $c$ is a square: in the uniformiser $t=x/y$ at $0$ we have $f_i=t^{-2}(1+\cdots)$ and $t\circ[2]=2t+\cdots$, so $f_i\circ[2]=\frac14t^{-2}+\cdots$. If $h_i=at\inv+\cdots$ with $a\in k^\times$, then $c=(1/2a)^2$. So after rescaling $h_i$ we get $f_i\circ[2]=h_i^2$.
+
+Let $P\in E(k)\setminus E[2]$ and $2Q=P$. Then $h_i(Q)^2=f_i(P)=x(P)-e_i\ne0$. For $\sigma\in G_k$ put $T_\sigma=\sigma Q-Q\in E[2]$. As $h_i$ is defined over $k$,
+\[
+\frac{\sigma(h_i(Q))}{h_i(Q)}=\frac{h_i(Q+T_\sigma)}{h_i(Q)}=e_2(T_\sigma,T_i).
+\]
+The left hand side is the Kummer cocycle of $x(P)-e_i=h_i(Q)^2$. The right hand side is the $i$-th component of $\delta(P)$. (Since $\prod_i(x(P)-e_i)=y(P)^2$, the third factor $x(P)-e_3$ gives no new information.)
+
+\solution{ex:realpoints}
+\emph{Plan.} Compute $H^1$ of the cyclic group of order $2$ by \cref{groupfacts}(b). It is a group of components of a compact Lie group. For elliptic curves treat the two types of lattices that are stable under complex conjugation.
+
+Let $\sigma$ be complex conjugation on $V=X(\C)$. By \cref{groupfacts}, $H^1(\R,X)=\Ker(1+\sigma)/(\sigma-1)V$, and it is killed by $2$. $\Ker(1+\sigma)$ is a compact Lie group with Lie algebra the $(-1)$-eigenspace of $\sigma$ on $\Lie V$. $(\sigma-1)V$ is compact and connected, and its Lie algebra $(\sigma-1)\Lie V$ is the same eigenspace. So $(\sigma-1)V$ is the identity component of $\Ker(1+\sigma)$, and $H^1(\R,X)$ is the group of components of $\Ker(1+\sigma)$, which is finite.
+
+For an elliptic curve write $E(\C)=\C/\Lambda$ with $\sigma$ the usual conjugation (use a real invariant differential), and scale such that $\Lambda\cap\R=\Z$. As $\Lambda$ is stable under conjugation, there are two cases.
+\begin{itemize}
+\item $\Lambda=\Z+\Z\,i\tau$. Then $z\in E(\R)$ iff $z-\bar z=2i\operatorname{Im}z\in\Lambda$, i.e.\ $\operatorname{Im}z\in\{0,\tau/2\}$ modulo $\tau$: two components. And $z\in\Ker(1+\sigma)$ iff $2\operatorname{Re}z\in\Z$, i.e.\ $\operatorname{Re}z\in\{0,\frac12\}$ modulo $1$: two components. So $H^1=\Z/2$.
+\item $\Lambda=\Z+\Z(\frac12+i\tau)$. Then $\Lambda\cap i\R=2i\tau\Z$, so $E(\R)$ is given by $\operatorname{Im}z\in\tau\Z$. Translation by $\frac12+i\tau\in\Lambda$ moves $\operatorname{Im}z=\tau$ to $\operatorname{Im}z=0$: one component. In the same way $\operatorname{Re}z\in\frac12\Z$ is one component, and $H^1=0$.
+\end{itemize}
+
+\solution{ex:alphaptorsor}
+Let $P=\Spec k[t]/(t^p-a)$, so $P(B)=\{b\in B:b^p=a\}$. $\alpha_p(B)=\{c:c^p=0\}$ acts by $b\mapsto b+c$, and $(b+c)^p=b^p+c^p=a$. If $b,b'\in P(B)$, then $b'-b\in\alpha_p(B)$, so $\alpha_p\times P\cong P\times P$. $P$ has a point over the fppf covering $\Spec k(a^{1/p})\to\Spec k$. So it is an fppf torsor. Étale coverings of $\Spec k$ are given by separable extensions $K$. If $P(K)\neq\varnothing$, then $a^{1/p}\in K$, but $k(a^{1/p})/k$ is purely inseparable of degree $p$. So $P$ has no section on any étale covering. The sequence $0\to\alpha_p\to\Ga\xto{F}\Ga\to0$ is exact for fppf, and $H^1_{\mathrm{fppf}}(k,\Ga)=0$ by \cref{comparison}. So \cref{lestorsor} gives $H^1_{\mathrm{fppf}}(k,\alpha_p)=k/k^p$, and $P$ is the class of $a$.
+
+\solution{ex:period}
+$P$ corresponds to $c\in H^1(k,X)$. As $P(K)\ne\varnothing$, $c$ is $0$ in $H^1(K,X)$. By inflation--restriction (\cref{groupfacts}(c)) $c$ comes from $H^1(\Gal(K/k),X(K))$, and this group is killed by $d=\#\Gal(K/k)$ (\cref{groupfacts}(a)). By \cref{etaleoverk} every torsor for the étale topology has a point over some finite Galois extension of $k$. So every class is torsion.
+

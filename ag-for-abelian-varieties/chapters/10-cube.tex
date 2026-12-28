@@ -1,0 +1,336 @@
+\chapter{Seesaw, cube, square and projectivity}\label{ch:cube}
+
+This chapter is where the machinery pays off. We prove the seesaw theorem and the theorem of the cube in full, and deduce that abelian varieties are projective and that $[n]$ has degree $n^{2g}$.
+
+\section{When is a line bundle trivial?}
+
+\begin{lemma}\label{triviallb}
+Let $X$ be a complete variety over $k$. A line bundle $L$ on $X$ is trivial if and only if $H^0(X,L)\neq0$ and $H^0(X,L\inv)\ne0$. In particular, for a field extension $K/k$, $L$ is trivial if and only if $L_K$ is trivial.
+\end{lemma}
+\begin{proof}
+If $L\cong\OO_X$, both spaces are $k$. Conversely let $s\ne0$, $t\neq0$ be sections of $L$ and $L\inv$. Then $s\otimes t\in H^0(X,\OO_X)=k$ is non-zero: at the generic point $L$ is a one-dimensional vector space over $k(X)$, and $s,t$ are non-zero there as $X$ is integral. So $s\otimes t$ is a non-zero constant. Hence $s(x)\neq0$ for all $x\in X$, and $\OO_X\to L$, $1\mapsto s$, is an isomorphism. The last statement follows, since $H^0(X_K,L_K)=H^0(X,L)\otimes_kK$ by \cref{flatbc}.
+\end{proof}
+
+\section{The seesaw theorem}
+
+\begin{theorem}[Seesaw, scheme version]\label{seesaw}
+Let $X$ be a complete variety over $k$, $Y$ a locally noetherian $k$-scheme, and $L$ a line bundle on $X\times Y$. Write $L_y=L|_{X\times\{y\}}$ and $L_T=(\id\times u)^*L$ for $u\colon T\to Y$. There is a unique closed subscheme $Y_0\subset Y$ with the following property: a morphism $u\colon T\to Y$ from a locally noetherian scheme factors through $Y_0$ if and only if $L_T\cong p_T^*N$ for some line bundle $N$ on $T$.
+\end{theorem}
+We call $Y_0$ the \emph{maximal closed subscheme over which $L$ is trivial}. As a set, $Y_0=\{y\in Y:L_y\text{ is trivial}\}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+ \draw[thick] (0,0) rectangle (5,2.2); \node[left] at (0,1.1) {$X\times Y$};
+ \foreach \x in {1.2,3.1,3.9} \draw[blue!70!black,very thick] (\x,0)--(\x,2.2);
+ \fill[blue!12] (1.0,0) rectangle (1.4,2.2); \draw[blue!70!black,very thick] (1.2,0)--(1.2,2.2);
+ \draw[thick] (0,-0.9)--(5,-0.9); \node[left] at (0,-0.9) {$Y$};
+ \foreach \x in {3.1,3.9} \fill[blue!70!black] (\x,-0.9) circle (2pt);
+ \fill[blue!70!black] (1.2,-0.9) circle (2pt); \draw[blue!70!black] (1.2,-0.9) ellipse (0.24 and 0.12);
+ \node[right,align=left] at (5.3,1.1) {\small $L_y$ is trivial on the blue fibres;\\ \small $Y_0$ also knows \emph{to which order}\\ \small $L$ stays trivial near them};
+ \node[below] at (2.5,-1.0) {\small $Y_0$ (possibly with nilpotents)};
+\end{tikzpicture}
+\end{center}
+
+\begin{plan}
+The set of $y$ with $L_y$ trivial is closed by semicontinuity. Near a point $y$ of this set, \cref{moduleQ} gives an ideal $I$ such that sections of $L_B$ are the elements of $B$ killed by $I$. If $L_B$ is trivial, then $1\in B$ is such an element, so $IB=0$. Over $B=A/I$ there is a section that is non-zero on $X_y$, and since $X$ is proper it trivialises $L$ near $y$. So $Y_0=V(I)$.
+\end{plan}
+\begin{proof}
+\emph{Uniqueness and gluing.} Two subschemes $Y_0,Y_0'$ with the property factor through each other, so they are equal. So $Y_0$ may be constructed locally on $Y$: the pieces agree on overlaps by uniqueness. The condition on $T$ is also local on $T$: if $L_T$ is trivial on $X\times T_i$ for an open cover $(T_i)$ of $T$, then $N=p_{T*}L_T$ is a line bundle, since $p_{T*}\OO=\OO_T$ (\cref{flatbc}), and $p_T^*N\to L_T$ is an isomorphism because it is one over each $T_i$.
+
+\emph{The underlying set.} Let $Z=\{y:L_y\text{ trivial}\}$. By \cref{triviallb} it is $\{h^0(L_y)\ge1\}\cap\{h^0(L_y\inv)\ge1\}$, closed by \cref{semicont}. If $u\colon T\to Y$ is such that $L_T\cong p_T^*N$, then $L_t$ is trivial for $t\in T$, so $L_{u(t)}$ is trivial by \cref{triviallb}, and $u(T)\subset Z$. Therefore near points of $Y\setminus Z$ we can take $Y_0=\varnothing$.
+
+\emph{Near a point $y\in Z$.} We have $h^0(L_y)=1$. By \cref{moduleQ} there is an affine neighbourhood $\Spec A$ and an ideal $I\subset\m_y$ with $H^0(X_B,L_B)=\{b\in B:Ib=0\}$ for all $A$-algebras $B$. We claim that after shrinking, $Y_0=V(I)$ works.
+
+\emph{If $u$ factors through $V(I)$}: it is enough to show that $L$ is trivial on $X\times V(I)$. Let $\bar A=A/I$. Then $H^0(X_{\bar A},L_{\bar A})=\bar A$. The section $s$ corresponding to $1\in\bar A$ restricts on $X_y$ to the section corresponding to $1\in k(y)$. This is a non-zero section of a trivial bundle on $X_y$, so it vanishes nowhere on $X_y$. The zero locus of $s$ is closed in $X\times V(I)$, and as $X$ is proper its image in $V(I)$ is closed. This image does not contain $y$. We shrink $\Spec A$ such that it is empty. Then $s$ trivialises $L_{\bar A}$.
+
+\emph{If $L_T\cong p_T^*N$}: factoring through $V(I)$ is a local condition on $T$, so let $T=\Spec B$ and $N$ trivial. Then $H^0(X_B,L_B)\cong H^0(X_B,\OO)=B$ as $B$-modules, by \cref{flatbc}. But $H^0(X_B,L_B)=\Ann_B(I)$ is killed by $I$. So $I\cdot B=0$, i.e.\ $A\to B$ factors through $A/I$.
+\end{proof}
+
+\begin{hyp}
+Completeness of $X$ is used four times: coherence of cohomology, constant functions, the closed image of the zero locus, and $\Gamma(X_B,\OO)=B$. Nothing is assumed about $Y$. In particular $Y$ may be non-reduced, and this is the form that is needed for the cube.
+\end{hyp}
+
+\begin{corollary}[Seesaw principle]\label{seesawprinciple}
+Let $X$ be a complete variety, $Y$ a reduced locally noetherian $k$-scheme, and $L$ a line bundle on $X\times Y$. If $L_y$ is trivial for all $y\in Y$ and $L|_{\{x_0\}\times Y}$ is trivial for one $x_0\in X(k)$, then $L$ is trivial.
+\end{corollary}
+\begin{proof}
+$Y_0$ contains all points and $Y$ is reduced, so $Y_0=Y$ and $L\cong p_2^*N$. Restriction to $\{x_0\}\times Y$ gives $N\cong L|_{\{x_0\}\times Y}\cong\OO_Y$. (If $Y$ is a variety and $k=\kbar$, it is enough that $L_y$ is trivial for $y\in Y(k)$, since $Y_0$ is closed.)
+\end{proof}
+
+\section{The theorem of the cube}
+
+\begin{theorem}[Theorem of the cube]\label{cube}
+Let $X,Y$ be complete varieties over $k$, $Z$ a connected locally noetherian $k$-scheme, and $x_0\in X(k)$, $y_0\in Y(k)$, $z_0\in Z(k)$. Let $L$ be a line bundle on $X\times Y\times Z$ whose restrictions to
+\[
+\{x_0\}\times Y\times Z,\qquad X\times\{y_0\}\times Z,\qquad X\times Y\times\{z_0\}
+\]
+are trivial. Then $L$ is trivial.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,x={(1cm,0cm)},y={(0.45cm,0.32cm)},z={(0cm,1cm)}]
+ \fill[blue!18] (0,0,0)--(0,2,0)--(0,2,2)--(0,0,2)--cycle;
+ \fill[red!14] (0,0,0)--(2,0,0)--(2,0,2)--(0,0,2)--cycle;
+ \fill[teal!20] (0,0,0)--(2,0,0)--(2,2,0)--(0,2,0)--cycle;
+ \draw (0,0,0)--(2,0,0)--(2,2,0)--(0,2,0)--cycle; \draw (0,0,2)--(2,0,2)--(2,2,2)--(0,2,2)--cycle;
+ \draw (0,0,0)--(0,0,2) (2,0,0)--(2,0,2) (2,2,0)--(2,2,2) (0,2,0)--(0,2,2);
+ \node[below] at (1,0,0) {$X$}; \node[right] at (2,1,0) {$Y$}; \node[left] at (0,0,1) {$Z$};
+ \node[right,align=left] at (3.1,1,1.2) {\small trivial on the three coloured faces\\ \small $x=x_0$ (blue), $y=y_0$ (red), $z=z_0$ (green)\\ \small $\Longrightarrow$ trivial on the whole cube};
+\end{tikzpicture}
+\end{center}
+
+\begin{plan}
+View $L$ as a family of line bundles on $X\times Y$ parametrised by $Z$. It is trivial at $z_0$. Can it become non-trivial as we move away from $z_0$? The first infinitesimal step out of the trivial locus is measured by a class in $H^1(X\times Y,\OO)=H^1(X,\OO)\oplus H^1(Y,\OO)$. The two other faces say that both components vanish. So $L$ cannot start to be non-trivial.
+
+In detail: let $Z_0\subset Z$ be the maximal closed subscheme over which $L$ is trivial. We show that $Z_0$ is open. If not, there are $z\in Z_0$ and a thickening $Z_1\subset Z_2$ of $z$ by a one-dimensional ideal such that $L$ is trivial over $Z_1$ and not over $Z_2$. We show that the trivialisation over $Z_1$ lifts to $Z_2$, a contradiction.
+\end{plan}
+
+\begin{proof}
+Let $Z_0\subset Z$ be the maximal closed subscheme over which $L$ is trivial, from \cref{seesaw} applied to the complete variety $X\times Y$. We have $z_0\in Z_0$. We show that $Z_0$ is an \emph{open} subscheme. As $Z$ is connected, then $Z_0=Z$, so $L\cong p_3^*N$, and restriction to $\{(x_0,y_0)\}\times Z$ shows that $N$ is trivial.
+
+Let $z\in Z_0$, $A=\OO_{Z,z}$ with maximal ideal $\m$ and residue field $\kappa$, and let $I\subset\m$ be the ideal of $Z_0$ in $A$. The ideal sheaf of $Z_0$ is coherent, so if its stalk $I$ at $z$ is $0$, it is $0$ on a neighbourhood of $z$. So it is enough to show that $I=0$. Suppose $I\ne0$.
+
+\emph{Choice of a minimal thickening.} By Krull's intersection theorem (\cref{krull}) $\bigcap\m^n=0$, so there is an $n$ with $I\subset\m^n$ and $I\not\subset\m^{n+1}$. Put $J_1=I+\m^{n+1}$. Then $J_1/\m^{n+1}\ne0$ is a $\kappa$-vector space, because $\m J_1\subset\m^{n+1}$. Choose an ideal $J_2$ with $\m^{n+1}\subset J_2\subset J_1$ and $\dim_\kappa J_1/J_2=1$. Then
+\begin{equation}\label{Inot}
+I\not\subset J_2,\qquad I\subset J_1 .
+\end{equation}
+Let $Z_i=\Spec A/J_i$, so $\Spec\kappa\subset Z_1\subset Z_2$, and all three have one point. Let $P=(X\times Y)_\kappa=X\times Y\times\Spec\kappa$ and $L_i=L|_{X\times Y\times Z_i}$. The schemes $X\times Y\times Z_i$ have the same underlying space as $P$. By \eqref{Inot} $Z_1\subset Z_0$, so $L_1\cong p^*N$ for a line bundle $N$ on the local scheme $Z_1$, which is trivial. So $L_1$ is trivial. We show that $L_2$ is trivial. Then $Z_2\to Z$ factors through $Z_0$, that is, $I\subset J_2$, a contradiction.
+
+\emph{The obstruction.} Tensor $0\to J_1/J_2\to A/J_2\to A/J_1\to0$ with $L$, which is flat over $Z$. As $J_1/J_2\cong\kappa$ and $L|_P\cong\OO_P$, we get an exact sequence of sheaves on the topological space $P$
+\begin{equation}\label{obstr}
+0\to\OO_P\to L_2\to L_1\to0 .
+\end{equation}
+Let $s\in H^0(L_1)$ be a trivialisation. If $s$ lifts to a section $s_2$ of $L_2$, then $s_2$ vanishes nowhere, because this is a condition at points and $L_1,L_2$ have the same fibres at points. So $s_2$ trivialises $L_2$. Therefore we must show that $\xi:=\delta(s)\in H^1(P,\OO_P)$ is zero.
+
+\emph{Vanishing on the axes.} Restrict \eqref{obstr} to $X_\kappa\times\{y_0\}$. The restricted sequence is again exact, because it is obtained in the same way from the line bundle $L|_{X\times\{y_0\}\times Z}$, which is flat over $Z$. The restriction of $\xi$ is the obstruction to lifting $s|_{X\times y_0\times Z_1}$ to $L_2|_{X\times y_0\times Z_2}$. But by assumption this bundle is trivial. So on $X\times y_0$ the lifting problem is about $\Gamma(X\times Z_2,\OO)\to\Gamma(X\times Z_1,\OO)$. This is $A/J_2\to A/J_1$ by \cref{flatbc}, which is surjective. Hence $\xi|_{X\times y_0}=0$. In the same way $\xi|_{x_0\times Y}=0$. By \cref{h1product}, $\xi=0$.
+\end{proof}
+
+\begin{hyp}
+\begin{itemize}
+\item $X$ and $Y$ complete: seesaw, $\Gamma(X\times T,\OO)=\Gamma(T,\OO)$, and Künneth in the form $H^0=k$. $Z$ need not be complete.
+\item $Z$ connected: used in ``open and closed''. On another component of $Z$ the bundle $L$ could be a non-trivial $p_{12}^*M$ with $M$ trivial on the axes.
+\item $Z$ locally noetherian: Krull's theorem.
+\item The point $z\in Z_0$ is arbitrary, and $\kappa$ can be bigger than $k$. This is harmless, as varieties are \emph{geometrically} integral.
+\end{itemize}
+\end{hyp}
+
+\begin{wrong}
+\emph{Two factors are not enough.} The bundle $\cP$ of \cref{diagonalbundle} on $E\times E$ is trivial on both axes and not trivial. Where does the proof break down for $X\times Z$ with the faces $\{x_0\}\times Z$, $X\times\{z_0\}$? The obstruction lies in $H^1(X,\OO)$, and the face $\{x_0\}\times Z$ only says that its restriction to the \emph{point} $x_0$ vanishes, which is no information.
+
+The slogan is: line bundles are quadratic. For a quadratic function $q$ with $q(0)=0$ on an abelian group (the sum of a bilinear form $b(x,x)$ and a linear form),
+\[
+q(x+y+z)-q(x+y)-q(x+z)-q(y+z)+q(x)+q(y)+q(z)=0,
+\]
+while $q(x+y)-q(x)-q(y)$ is in general not zero.
+\end{wrong}
+
+\section{Line bundles on an abelian variety}
+
+From now on $X$ is an abelian variety over $k$, and $f+g$ denotes the sum of morphisms $f,g\colon S\to X$, i.e.\ the sum in the group $X(S)$. A line bundle $L$ on $X$ is \defn[symmetric line bundle]{symmetric} if $[-1]^*L\cong L$ and \defn[antisymmetric line bundle]{antisymmetric} if $[-1]^*L\cong L\inv$.
+
+\begin{corollary}\label{cubefgh}
+Let $L$ be a line bundle on $X$, $S$ a scheme over $k$, and $f,g,h\colon S\to X$ morphisms. Then
+\[
+(f+g+h)^*L\otimes(f+g)^*L\inv\otimes(f+h)^*L\inv\otimes(g+h)^*L\inv\otimes f^*L\otimes g^*L\otimes h^*L\cong\OO_S .
+\]
+\end{corollary}
+\begin{proof}
+Let $\Theta$ be the bundle on $X^3$ given by the formula for the three projections $p_1,p_2,p_3\colon X^3\to X$. The bundle in the claim is $(f,g,h)^*\Theta$ for $(f,g,h)\colon S\to X^3$. So it is enough to show that $\Theta$ is trivial on $X^3$. Restricted to $\{0\}\times X\times X$ we have $p_1=0$, so the factors cancel in pairs:
+\[
+(p_2+p_3)^*L\otimes p_2^*L\inv\otimes p_3^*L\inv\otimes(p_2+p_3)^*L\inv\otimes\OO\otimes p_2^*L\otimes p_3^*L=\OO .
+\]
+By symmetry the same holds on the other two faces. Now use \cref{cube}.
+\end{proof}
+
+\begin{corollary}\label{nstar}
+For all $n\in\Z$: $[n]^*L\cong L^{n(n+1)/2}\otimes[-1]^*L^{n(n-1)/2}$. If $L$ is symmetric, i.e.\ $[-1]^*L\cong L$, then $[n]^*L\cong L^{n^2}$. If $L$ is antisymmetric, i.e.\ $[-1]^*L\cong L\inv$, then $[n]^*L\cong L^n$.
+\end{corollary}
+\begin{proof}
+Write $\Pic(X)$ additively and $a_n=[n]^*L$. \Cref{cubefgh} with $f=[n]$, $g=[1]$, $h=[-1]$ gives
+\[
+a_n-a_{n+1}-a_{n-1}-a_0+a_n+a_1+a_{-1}=0,\qquad a_0=0 .
+\]
+So $a_{n+1}-2a_n+a_{n-1}=a_1+a_{-1}$: the second difference is constant. The sequence $b_n=\frac{n(n+1)}2a_1+\frac{n(n-1)}2a_{-1}$ has the same second difference and the same values at $n=0,1$. A sequence is determined by its second differences and two neighbouring values, for all $n\in\Z$. So $a_n=b_n$. If $a_{-1}=a_1$, then $a_n=n^2a_1$. If $a_{-1}=-a_1$, then $a_n=na_1$.
+\end{proof}
+
+\begin{corollary}[Theorem of the square]\label{square}
+For $x,y\in X(k)$: $t_{x+y}^*L\otimes L\cong t_x^*L\otimes t_y^*L$. So
+\[
+\varphi_L\colon X(k)\to\Pic(X),\qquad x\mapsto t_x^*L\otimes L\inv
+\]
+is a homomorphism.
+\end{corollary}
+More generally let $T$ be a $k$-scheme, $x,y\in X(T)$ and $L_T$ the pull-back of $L$ to $X_T=X\times T$. Then $t_{x+y}^*L_T\otimes L_T\cong t_x^*L_T\otimes t_y^*L_T\otimes p_T^*N$ for some line bundle $N$ on $T$.
+\begin{proof}
+We prove the general statement. For $T=\Spec k$ the bundle $N$ is trivial. Take $S=X\times T$ in \cref{cubefgh}, $f=p_X$, $g=x\circ p_T$ and $h=y\circ p_T$. Then $f+g$ is $p_X\circ t_x$, where $t_x\colon X_T\to X_T$ is $(z,t)\mapsto(z+x(t),t)$. So $(f+g)^*L=t_x^*L_T$, and similarly $(f+h)^*L=t_y^*L_T$, $(f+g+h)^*L=t_{x+y}^*L_T$ and $f^*L=L_T$. The morphisms $g,h,g+h$ factor through $p_T$, so $g^*L$, $h^*L$ and $(g+h)^*L$ are pull-backs of line bundles from $T$.
+\end{proof}
+
+In terms of divisors: $(D-x-y)+D\sim(D-x)+(D-y)$. On an elliptic curve with $D=0$ this is the statement $[-x-y]+[0]\sim[-x]+[-y]$, the group law. The theorem of the square is the group law for divisors of \emph{any} dimension.
+
+\section{The group $K(L)$}
+
+\begin{definition}\label{defKL}
+Let $L$ be a line bundle on $X$. The \defn{Mumford bundle} of $L$ is the line bundle
+\[
+\Lambda(L)=m^*L\otimes p_1^*L\inv\otimes p_2^*L\inv
+\]
+on $X\times X$. $K(L)\subset X$ is the maximal closed subscheme of $X$ (second factor) over which $\Lambda(L)$ is trivial, see \cref{seesaw}.
+\end{definition}
+
+The restriction of $\Lambda(L)$ to $X\times\{x\}$ is $t_x^*L\otimes L\inv$ (as $L|_{\{x\}}$ is trivial), and $\Lambda(L)$ is trivial on $X\times\{0\}$ and on $\{0\}\times X$.
+
+\begin{proposition}\label{KLgroup}
+For a locally noetherian $k$-scheme $T$,
+\[
+K(L)(T)=\{x\in X(T):\ t_x^*L_T\cong L_T\otimes p_T^*N\text{ for some line bundle $N$ on }T\}.
+\]
+This is a subgroup of $X(T)$. So $K(L)$ is a closed subgroup scheme of $X$. In particular $K(L)(\kbar)=\{x\in X(\kbar):t_x^*L\cong L\text{ on }X_{\kbar}\}$. For a field extension $K/k$ we have $K(L_K)=K(L)_K$.
+\end{proposition}
+\begin{proof}
+For $x\in X(T)$ the pull-back of $\Lambda(L)$ along $\id\times x\colon X\times T\to X\times X$ is $t_x^*L_T\otimes L_T\inv\otimes p_T^*x^*L\inv$. So \cref{seesaw} gives the first formula. By \cref{square} the set is closed under addition. It contains $0$. If $x$ is in it, apply $t_{-x}^*$ to see that $-x$ is in it. The last claim is clear from the description by $T$-valued points.
+\end{proof}
+
+\begin{proposition}\label{ampleKfinite}
+If $L$ is ample, then $K(L)$ is finite.
+\end{proposition}
+\begin{plan}
+If $K(L)$ is infinite, it contains an abelian variety $B$ of positive dimension. On $B$ the ample bundle $M=L|_B$ is invariant under all translations. By the seesaw principle $m^*M\cong p_1^*M\otimes p_2^*M$. Restricting this to the antidiagonal shows that $\OO_B$ is ample, which is impossible.
+\end{plan}
+\begin{proof}
+By \cref{KLgroup,amplefield} we may assume $k=\kbar$. If $K(L)$ is infinite, then $B=K(L)^0_\red$ is a group variety of dimension $>0$ by \cref{redsubgroup}(c),(d). It is closed in $X$, so it is an abelian variety. Let $M=L|_B$, which is ample. For all $b\in B(k)$ we have $t_b^*M\cong M$, so $\Lambda(M)$ on $B\times B$ is trivial on all $B\times\{b\}$ and on $\{0\}\times B$. By \cref{seesawprinciple}, $\Lambda(M)$ is trivial:
+\[
+m^*M\cong p_1^*M\otimes p_2^*M .
+\]
+Pull back along $(\id,[-1])\colon B\to B\times B$. As $m\circ(\id,[-1])=0$, this gives $\OO_B\cong M\otimes[-1]^*M$. The right hand side is ample (\cref{amplerules}), and $\OO_B$ is not, as $\dim B>0$ (\cref{ex:bothample}). This is a contradiction.
+\end{proof}
+
+\section{Projectivity}
+
+Let $k=\kbar$. For a closed subset $D\subset X$ of pure codimension $1$ and $x\in X(k)$ let $D+x=t_x(D)$, and let $H(D)=\{x\in X(k):D+x=D\}$, the \defn[stabiliser of a divisor]{stabiliser} of $D$. This subgroup of $X(k)$ is closed: $D+x\subset D$ is equivalent to $x\in\bigcap_{d\in D(k)}(D-d)$, and $D+x\subset D$ implies equality, because both sides have the same number of irreducible components, all of the same dimension.
+
+\begin{lemma}\label{2Dbpf}
+Let $D$ be an effective divisor on $X$ and $L=\OO_X(D)$. Then $L^2$ is globally generated.
+\end{lemma}
+\begin{proof}
+By \cref{square} with $y=-x$ we have $t_x^*L\otimes t_{-x}^*L\cong L^2$, so the effective divisor $t_x^*D+t_{-x}^*D$ is in $|2D|$ for all $x$. Given $u\in X(k)$ we need an $x$ such that $u$ is not in the support of this divisor, i.e.\ $u+x\notin D$ and $u-x\notin D$. So $x$ must avoid the two proper closed subsets $D-u$ and $u-D$, and this is possible since $X$ is irreducible. So $L^2$ has no base point.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+ \draw[thick] (0,0) rectangle (6,3);
+ \draw[thick] plot[smooth] coordinates {(2.8,0) (3.1,1) (2.7,2) (3,3)}; \node at (3.0,-0.3) {\small $D$};
+ \draw[blue!70!black,thick] plot[smooth] coordinates {(1.6,0) (1.9,1) (1.5,2) (1.8,3)}; \node[blue!70!black] at (1.6,-0.3) {\small $D-x$};
+ \draw[blue!70!black,thick] plot[smooth] coordinates {(4.0,0) (4.3,1) (3.9,2) (4.2,3)}; \node[blue!70!black] at (4.3,-0.3) {\small $D+x$};
+ \fill[red!70!black] (2.95,1.3) circle (2.4pt) node[right] {\small $u$};
+ \node[right,align=left] at (6.4,1.5) {\small $(D-x)+(D+x)\sim2D$:\\ \small move $D$ symmetrically away from $u$};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}\label{amplecrit}
+Let $k=\kbar$, $D$ an effective divisor on $X$ and $L=\OO_X(D)$. The following are equivalent: \textup{(i)} $L$ is ample; \textup{(ii)} $K(L)$ is finite; \textup{(iii)} $\{x\in X(k):t_x^*D=D\}$ is finite; \textup{(iv)} the morphism $\varphi\colon X\to\P^N$ defined by $L^2$ (see \cref{2Dbpf}) is finite.
+\end{theorem}
+\begin{plan}
+The step (iii)$\Rightarrow$(iv) is the main point. If $\varphi$ is not finite, it contracts a positive-dimensional subset. By rigidity it then contracts a translate of the same subset $F_0$ through every point. So $\varphi$ is invariant under translation by the elements of $F_0$, and hence so is $D$.
+\end{plan}
+\begin{proof}
+(i)$\Rightarrow$(ii) is \cref{ampleKfinite}. (ii)$\Rightarrow$(iii): $t_x^*D=D$ implies $x\in K(L)$. (iv)$\Rightarrow$(i): $L^2=\varphi^*\OO(1)$ is ample, so $L$ is ample.
+
+(iii)$\Rightarrow$(iv). Suppose $\varphi$ is not finite. By \cref{amplefinite} some fibre over a closed point has positive dimension. For $x\in X(k)$ let $F_x$ be the connected component of $\varphi\inv(\varphi(x))$ that contains $x$, with reduced structure.
+
+\emph{Claim: $F_x=x+F_0$.} Consider $X\times F_x\to\P^N$, $(z,u)\mapsto\varphi(z+u)$. It maps $\{0\}\times F_x$ to one point. The scheme $F_x$ is proper, connected and reduced, so by the rigidity lemma (\cref{rigidity}, with $F_x$ as the proper factor and $X$ as the variety $Y$) it maps every $\{z\}\times F_x$ to one point. So $z+F_x$ is a connected subset of a fibre, containing $z+x$, hence $z+F_x\subset F_{z+x}$. With $x$ and $z$ replaced by $x+z$ and $-z$ we get the other inclusion. So $F_{x+z}=z+F_x$ for all $x,z$, which gives the claim.
+
+By assumption some $F_x$ has positive dimension, so $F_0$ is infinite. For $a\in F_0$ we have $x+a\in F_x$, so $\varphi(x+a)=\varphi(x)$ for all $x\in X(k)$, that is, $\varphi\circ t_a=\varphi$ (\cref{equaliser}(c)). The divisor $2D$ is $\varphi^*(H)$ for a hyperplane $H$, by \eqref{hyperplanes}. So $t_a^*(2D)=(\varphi\circ t_a)^*H=2D$, and $t_a^*D=D$. This holds for the infinitely many $a\in F_0$, a contradiction to (iii).
+\end{proof}
+
+\begin{course}
+This is \Mum{§6, Application 1} with the argument of Nori (\Mum{p.~88}), and \EGM{(2.20)--(2.23)}. Notice how the group structure is used: a morphism from an abelian variety that contracts \emph{something} contracts a translate of the same thing through \emph{every} point.
+\end{course}
+
+\begin{theorem}\label{projective}
+Every abelian variety over a field $k$ is projective.
+\end{theorem}
+\begin{plan}
+\emph{$k=\kbar$.} By \cref{amplecrit} we need an effective divisor $D$ with finite stabiliser. Take the complement of $D$ inside an affine open set. The stabiliser is then complete and contained in an affine scheme, so it is finite. \emph{General $k$.} An ample bundle exists over a finite extension $k'$ of $k$. Multiply its conjugates to get rid of the separable part, and take a $p$-power to get rid of the inseparable part.
+\end{plan}
+\begin{proof}
+\emph{Step 1: $k=\kbar$.} If $\dim X=0$, then $X$ is a point. Otherwise let $W$ be a non-empty affine open subset. $X$ is not affine by \cref{affineconst}, so $X\setminus W\neq\varnothing$. For each irreducible component $C$ of $X\setminus W$ there is a prime divisor containing $C$: let $V$ be an affine open set meeting $C$ and $f\neq0$ a function on $V$ that vanishes on $C\cap V$. By \cref{dimension}(b) an irreducible component of the zero set of $f$ that contains $C\cap V$ has codimension $1$ in $V$. Take its closure. Let $D$ be the sum of these prime divisors, one for each $C$. Then $X\setminus W\subset D$ and $U:=X\setminus D\subset W$. $U$ is not empty. After translating $D$ and $W$ we may assume $0\in U$.
+
+Let $x\in H(D)$. Then $U+x=U$, so $x=0+x\in U$. So the closed subgroup $H(D)$ is contained in $U\subset W$. Give $H(D)$ its reduced structure. It is closed in $X$, so it is complete, and it is contained in the affine scheme $W$. By \cref{affineconst} each of its connected components is a point. So $H(D)$ is finite. By \cref{amplecrit}, (iii)$\Rightarrow$(i), $\OO_X(D)$ is ample.
+
+\emph{Step 2: general $k$.} Let $L$ be an ample line bundle on $X_{\kbar}$. It is given by finitely many transition functions on a finite affine cover, and all of this involves only finitely many elements of $\kbar$. So $L$ is defined over a finite extension $k'$ of $k$, which we may assume to be normal. So we have a line bundle $L$ on $X'=X_{k'}$, and it is ample by \cref{amplefield}. Let $k''$ be the fixed field of $\Aut(k'/k)$. Then $k'/k''$ is a Galois extension with group $\Gamma$, and $k''/k$ is purely inseparable. Let $X''=X_{k''}$.
+
+\emph{From $k'$ to $k''$.} Let $\pi\colon X'\to X''$ be the projection. We claim that $X''$ has an open cover $(U_i)$ such that $L$ is trivial on all $\pi\inv(U_i)$. Let $x\in X''$. The finite set $\pi\inv(x)$ is contained in the affine open set $\pi\inv(\Spec B)$ for $x\in\Spec B$. Over the semi-local ring of $\pi\inv(\Spec B)$ at these points $L$ is free \GWa{Prop.~B.21}, so $L$ is trivial on an open neighbourhood $V$ of $\pi\inv(x)$. As $\pi$ is closed, $V$ contains $\pi\inv(U)$ for an open neighbourhood $U$ of $x$. So $L$ is given by a cocycle $g_{ij}\in\OO_{X'}(\pi\inv(U_i\cap U_j))^\times$. For $\sigma\in\Gamma$ let $\sigma$ also denote its action on $\OO_{X'}=\OO_{X''}\otimes_{k''}k'$. The functions $n_{ij}=\prod_{\sigma\in\Gamma}\sigma(g_{ij})$ are $\Gamma$-invariant, so they are units in $\OO_{X''}(U_i\cap U_j)$, and they satisfy the cocycle condition. Let $L''$ be the line bundle on $X''$ defined by $(n_{ij})$. Its pull-back to $X'$ is the tensor product of the bundles with cocycles $(\sigma(g_{ij}))$. Each of these is the pull-back of $L$ under an automorphism of the scheme $X'$ (over $X''$), so it is ample. By \cref{amplerules}(b) the pull-back of $L''$ is ample, and by \cref{amplefield} $L''$ is ample on $X''$.
+
+\emph{From $k''$ to $k$.} In characteristic $0$ we have $k''=k$. In characteristic $p$ there is a power $q$ of $p$ with $a^q\in k$ for all $a\in k''$. The projection $X''\to X$ is a homeomorphism (\cref{fields}(b) shows that it is injective, and it is closed and surjective). For a function $h=\sum h_i\otimes a_i$ on $X''$ we have $h^q=\sum h_i^qa_i^q\in\OO_X$. So if $(g_{ij})$ is a cocycle of $L''$, then $(g_{ij}^q)$ defines a line bundle $L_0$ on $X$, whose pull-back to $X''$ is $(L'')^q$. This is ample, so $L_0$ is ample by \cref{amplefield}. By \cref{ampleeq} $X$ is projective.
+\end{proof}
+
+Now all results about projective varieties apply to abelian varieties. As a first application we settle the case of elliptic curves.
+
+\begin{proposition}\label{ellipticpic}
+Let $E$ be an elliptic curve over $k=\kbar$. The map $P\mapsto\OO_E([P]-[0])$ is an isomorphism from the group $E(k)$ to the group $\Pic^0(E)$ of line bundles of degree $0$. In particular $[P]+[Q]\sim[P+Q]+[0]$.
+\end{proposition}
+\begin{plan}
+Homomorphism: the theorem of the square for $L=\OO([0])$. Injective: otherwise $E\cong\P^1$. Surjective: a line bundle of degree $1$ has a section, by Riemann--Roch.
+\end{plan}
+\begin{proof}
+Let $L=\OO_E([0])$. Then $t_x^*L\otimes L\inv=\OO_E([-x]-[0])$, and by \cref{square} this is a homomorphism in $x$. Replacing $x$ by $-x$, $P\mapsto\OO_E([P]-[0])$ is a homomorphism. If $P\neq0$ and $\OO_E([P])\cong\OO_E([0])$, then $E\cong\P^1$ by \cref{ex:pq}, but every morphism $\P^1\to E$ is constant (\cref{nop1}). So the map is injective. Let $M$ be a line bundle of degree $0$. Then $M\otimes\OO([0])$ has degree $1$, so it has a non-zero section by \eqref{rrell}. The divisor of this section is effective of degree $1$, so it is $[P]$ for a point $P$, and $M\cong\OO_E([P]-[0])$.
+\end{proof}
+
+\section{The degree of $[n]$ and torsion points}
+
+\begin{theorem}\label{degn}
+Let $X$ be an abelian variety of dimension $g$ and $n\ne0$ an integer. Then $[n]\colon X\to X$ is an isogeny of degree $n^{2g}$. If $\operatorname{char}k\nmid n$, then $X[n](\kbar)\cong(\Z/n)^{2g}$.
+\end{theorem}
+\begin{plan}
+For a symmetric ample $L$ we have $[n]^*L\cong L^{n^2}$. On the kernel of $[n]$ this bundle is trivial and ample, so the kernel is finite. The degree follows by comparing self-intersection numbers. The group structure follows from counting $X[m]$ for all $m\mid n$.
+\end{plan}
+\begin{proof}
+Let $M$ be ample (\cref{projective}). Then $L=M\otimes[-1]^*M$ is ample and symmetric, so $[n]^*L\cong L^{n^2}$, by \cref{nstar}. This is ample. Restrict it to $N=\Ker[n]$. Since $[n]|_N$ factors through the point $0$, the restriction is trivial. So $\OO_N$ is ample. As in the proof of \cref{amplefinite} this implies that each connected component of $N_{\kbar}$ is a point, so $N$ is finite. By \cref{isogeny}, $[n]$ is an isogeny, in particular finite. By \cref{degpullback,intprops}
+\[
+\deg[n]\cdot(L^g)=\bigl(([n]^*L)^g\bigr)=\bigl((L^{n^2})^g\bigr)=n^{2g}(L^g),
+\]
+and $(L^g)>0$ because $L$ is ample. So $\deg[n]=n^{2g}$.
+
+Let $\operatorname{char}k\nmid n$. For $m\mid n$ the group scheme $X[m]$ is étale (\cref{netale}) of order $m^{2g}$ (\cref{isogeny}), so $\#X[m](\kbar)=m^{2g}$. A finite abelian group $A$ killed by $n$ such that $\#A[m]=m^{2g}$ for all $m\mid n$ is isomorphic to $(\Z/n)^{2g}$: write $A=\prod_{i=1}^r\Z/n_i$ with $n_1\mid n_2\mid\dots\mid n_r$, $n_1>1$. For a prime $\ell\mid n_1$ we get $\ell^r=\#A[\ell]=\ell^{2g}$, so $r=2g$. As each $n_i$ divides $n$ and $\prod n_i=\#A=n^{2g}$, all $n_i=n$.
+\end{proof}
+
+Over $\C$ this is obvious, as $X=\C^g/\Lambda$ with $\Lambda\cong\Z^{2g}$ and $X[n]=\frac1n\Lambda/\Lambda$. The theorem of the cube replaces the lattice.
+
+\begin{theorem}[The case $p\mid n$]\label{prank}
+Let $k$ have characteristic $p>0$. There is an integer $f$ with $0\le f\le g$ such that $X[p^m](\kbar)\cong(\Z/p^m)^f$ for all $m\geq1$. It is called the \defn[p-rank@$p$-rank]{$p$-rank} of $X$.
+\end{theorem}
+\begin{plan}
+The derivative of $[p]$ is $0$, so $[p]$ factors through the Frobenius, which is purely inseparable of degree $p^g$. So at most $p^{2g}/p^g$ of the degree is separable, and the separable degree is the number of points of the kernel.
+\end{plan}
+\begin{proof}
+Let $k=\kbar$. By \cref{netale}(b) and \cref{frobenius}(c) $[p]=h\circ F$ with $h\colon X^{(p)}\to X$. So $p^{2g}=\deg h\cdot p^g$ and $\deg h=p^g$. As $F$ is purely inseparable, $\deg_s[p]=\deg_sh\le p^g$. By \cref{degreefibre}(b) the general fibre of $[p]$ has $\deg_s[p]$ points. All fibres over closed points are translates of the kernel, so $\#X[p](k)=\deg_s[p]\leq p^g$. This group is killed by $p$, so $\#X[p](k)=p^f$ with $f\leq g$.
+
+$[p]$ is surjective on $X(k)$. So $0\to X[p](k)\to X[p^m](k)\xto{p}X[p^{m-1}](k)\to0$ is exact, and $\#X[p^m](k)=p^{mf}$. This group is killed by $p^m$, and its subgroup of elements killed by $p$ has order $p^f$. So it is a product of $f$ cyclic groups of orders $\le p^m$, with product of the orders $p^{mf}$. So all orders are $p^m$.
+\end{proof}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}\label{ex:squareE}\solref{ex:squareE}
+Prove the theorem of the square for an elliptic curve directly from Riemann--Roch, in the following form: for $L$ of degree $d$, $t_x^*L\otimes L\inv\cong\OO_E(d\cdot([0]-[x]))$. Deduce that $K(L)=E[d]$ on $\kbar$-points if $d\neq0$.
+\end{exercise}
+
+\begin{exercise}\label{ex:quadfunctor}\solref{ex:quadfunctor} \src{cf.\ \textup{[Mum, §6, p.~55]}}
+Let $X,Y,Z$ be complete varieties with base points. Show that every line bundle on $X\times Y\times Z$ is of the form $p_{12}^*A\otimes p_{13}^*B\otimes p_{23}^*C$.
+\end{exercise}
+
+\begin{exercise}\label{ex:pic0prim}\solref{ex:pic0prim}
+Let $L$ be a line bundle on $X$ with $t_x^*L\cong L$ for all $x\in X(\kbar)$. Show: $m^*L\cong p_1^*L\otimes p_2^*L$; $(f+g)^*L\cong f^*L\otimes g^*L$ for all $f,g\colon S\to X$; $[n]^*L\cong L^n$ for all $n\in\Z$.
+\end{exercise}
+
+\begin{exercise}\label{ex:notample}\solref{ex:notample}
+On $E\times E$ let $D=\{0\}\times E$ and $L=\OO(D)$. Determine $K(L)$ and the map given by $L^2$. Do the same for $D'=\{0\}\times E+E\times\{0\}$.
+\end{exercise}
+
+\begin{exercise}\label{ex:simple}\solref{ex:simple} \src{\textup{cf.\ [EGM, after Prop.~2.20]}}
+An abelian variety $X$ over $\kbar$ is \emph{simple} if its only abelian subvarieties are $0$ and $X$. Show that every morphism from a simple abelian variety to a variety is constant or finite onto its image. Show that every non-zero effective divisor on a simple abelian variety is ample.
+\end{exercise}
+
+\begin{exercise}\label{ex:lambdabilinear}\solref{ex:lambdabilinear}
+Show that for homomorphisms $f,g\colon S\to X$ of abelian varieties, the class of $(f+g)^*L\otimes f^*L\inv\otimes g^*L\inv$ in $\Pic(S)$ is bilinear in $(f,g)$. Deduce that on $\End(X)$ the map $f\mapsto f^*L$ is a quadratic function with values in $\Pic(X)$.
+\end{exercise}
