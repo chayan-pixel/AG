@@ -1,11 +1,19 @@
 \chapter{Cohomology and base change}\label{ch:bc}
 
-Let $f\colon X\to Y$ be a proper morphism and $\cF$ a coherent sheaf on $X$, flat over $Y$. Think of a family of sheaves $\cF_y$ on the fibres $X_y$. Two questions:
+Let $f\colon X\to Y$ be a proper morphism and $\cF$ a coherent sheaf on $X$, flat over $Y$ (\cref{def:flat}).
+
+\textbf{Notation.} For $y\in Y$ let $\cF_y=\cF|_{X_y}$ be the pull-back of $\cF$ to the fibre $X_y$. If $Y=\Spec A$ and $B$ is an $A$-algebra, let $X_B=X\times_{\Spec A}\Spec B$ and $\cF_B$ the pull-back of $\cF$ to $X_B$. We put
+\[
+h^p(y)=\dim_{k(y)}H^p(X_y,\cF_y),
+\]
+a finite number by \cref{finiteness}.
+
+Think of a family of sheaves $\cF_y$ on the fibres $X_y$. Two questions:
 \begin{itemize}
-\item How does $h^p(y):=\dim_{k(y)}H^p(X_y,\cF_y)$ vary with $y$?
+\item How does $h^p(y)$ vary with $y$?
 \item When do the spaces $H^p(X_y,\cF_y)$ fit together to a vector bundle on $Y$, namely $R^pf_*\cF$?
 \end{itemize}
-The answer to all such questions is one theorem (there is a finite complex of vector bundles on $Y$ that computes everything) and one lemma of linear algebra (put this complex into minimal form). With the lemma, semicontinuity, Grauert's theorem and the base change theorem become one-line proofs. This arrangement is simpler than the ones in \Hart{§III.12} and \Mum{§5}, and it is complete.
+The answer to all such questions is one theorem (there is a finite complex of vector bundles on $Y$ that computes everything) and one lemma of linear algebra (put this complex into minimal form). With the lemma, semicontinuity, Grauert's theorem and the base change theorem become very short.
 
 \section{An example to keep in mind}\label{sec:bcexample}
 
@@ -34,24 +42,27 @@ Let $A$ be a noetherian ring, $f\colon X\to\Spec A$ proper, and $\cF$ a coherent
 \[
 K^\bullet:\quad0\to K^0\xto{d^0}K^1\xto{d^1}\cdots\to K^n\to0
 \]
-of finitely generated projective $A$-modules such that for all $A$-algebras $B$ and all $p\geq0$
+of finitely generated projective $A$-modules such that for all noetherian $A$-algebras $B$ and all $p\geq0$
 \[
 H^p(X_B,\cF_B)\cong H^p(K^\bullet\otimes_AB),\qquad\text{functorially in }B .
 \]
 \end{theorem}
 
+\begin{plan}
+The Čech complex $C^\bullet$ has all properties, but its modules are not finitely generated. Its cohomology is finitely generated. We build from right to left a complex $K^\bullet$ of finitely generated free modules with a map $K^\bullet\to C^\bullet$ that is an isomorphism on cohomology (Step 2). Only $K^0$ needs an extra argument (Step 3). A map between bounded complexes of flat modules that is an isomorphism on cohomology stays one after every base change (Step 4).
+\end{plan}
 \begin{proof}
-\emph{Step 1: a complex that is too big.} Let $C^\bullet=C^\bullet(\cU,\cF)$ be the Čech complex of a finite affine cover. It is a finite complex of \emph{flat} $A$-modules, because $\cF$ is flat over $A$. For an $A$-algebra $B$ the Čech complex of $\cF_B$ is $C^\bullet\otimes_AB$. So $C^\bullet$ has the required property, except that the $C^p$ are not finitely generated. But their cohomology $H^p(X,\cF)$ is finitely generated, by \cref{finiteness}.
+\emph{Step 1: a complex that is too big.} Let $C^\bullet=C^\bullet(\cU,\cF)$ be the Čech complex of a finite affine cover. It is a finite complex of \emph{flat} $A$-modules, because $\cF$ is flat over $A$ and the $U_I$ are affine (\cref{flatfacts}(a)). For an $A$-algebra $B$ the Čech complex of $\cF_B$ for the cover by the $(U_i)_B$ is $C^\bullet\otimes_AB$. So by \cref{cech} $C^\bullet$ has the required property, except that the $C^p$ are not finitely generated. But their cohomology $H^p(X,\cF)$ is finitely generated, by \cref{finiteness}.
 
-\emph{Step 2: a finite approximation.} We construct finitely generated modules $K^p$, free for $p\ge1$, and a map of complexes $\phi\colon K^\bullet\to C^\bullet$ that is an isomorphism on cohomology. Go by descending induction, starting with $K^p=0$ for $p>n$. Suppose we have $K^p$, $d^p$, $\phi^p$ for $p>m$, such that $\phi$ is an isomorphism on $H^p$ for $p>m+1$ and $\Ker d^{m+1}_K\to H^{m+1}(C)$ is surjective. Let $m\ge0$. Let $Z\subset\Ker d_K^{m+1}$ be the kernel of this surjection. Choose a finitely generated free module $F_1$ with a surjection $F_1\to Z$, and a finitely generated free $F_2$ with a surjection $F_2\to H^m(C)$. Put
+\emph{Step 2: a finite approximation.} We construct finitely generated modules $K^p$, free for $p\ge1$, and a map of complexes $\phi\colon K^\bullet\to C^\bullet$ that is an isomorphism on cohomology. Go by descending induction, starting with $K^p=0$ for $p>n$, where $C^p=0$ for $p>n$. Suppose we have $K^p$, $d^p$, $\phi^p$ for $p>m$, compatible with the differentials, such that $\phi$ is an isomorphism on $H^p$ for $p>m+1$ and $\Ker d^{m+1}_K\to H^{m+1}(C)$ is surjective. Let $m\ge0$. Let $Z\subset\Ker d_K^{m+1}$ be the kernel of this surjection. Choose a finitely generated free module $F_1$ with a surjection $F_1\to Z$, and a finitely generated free $F_2$ with a surjection $F_2\to H^m(C)$. Put
 \[
 K^m=F_1\oplus F_2,\qquad d^m=(F_1\to Z\subset K^{m+1})\oplus 0 .
 \]
-On $F_1$, the composition $F_1\to Z\to C^{m+1}$ has image in the coboundaries $d(C^m)$, so it lifts to $\phi^m\colon F_1\to C^m$. On $F_2$ let $\phi^m$ lift $F_2\to H^m(C)$ to the cocycles of $C^m$. Now $H^{m+1}(K)=\Ker d_K^{m+1}/Z\cong H^{m+1}(C)$, and $\Ker d^m_K\to H^m(C)$ is surjective because of $F_2$. This is the induction step. At the end, $H^0(K)\to H^0(C)$ is surjective, with kernel $N=\Ker d^0\cap\Ker\phi^0$, and we replace $K^0$ by $K^0/N$.
+On $F_1$, the composition $F_1\to Z\to C^{m+1}$ has image in the coboundaries $d(C^m)$, so it lifts to $\phi^m\colon F_1\to C^m$. On $F_2$ let $\phi^m$ lift $F_2\to H^m(C)$ to the cocycles of $C^m$. Now $H^{m+1}(K)=\Ker d_K^{m+1}/Z\cong H^{m+1}(C)$, and $\Ker d^m_K\to H^m(C)$ is surjective because of $F_2$. This is the induction step. At the end, $H^0(K)=\Ker d^0\to H^0(C)\subset C^0$ is surjective, with kernel $N=\Ker d^0\cap\Ker\phi^0$, and we replace $K^0$ by $K^0/N$. Then $\phi$ is an isomorphism on all $H^p$.
 
-\emph{Step 3: $K^0$ is flat.} The mapping cone $L^\bullet$, $L^p=K^{p+1}\oplus C^p$, is exact, since $\phi$ is an isomorphism on cohomology. All its terms are flat, except possibly $L^{-1}=K^0$. So $0\to K^0\to L^0\to L^1\to\cdots\to L^n\to0$ is exact with $L^0,\dots,L^n$ flat. By \cref{flatfacts}(e), working from the right, all kernels are flat, and so is $K^0$. Being finitely generated and flat, $K^0$ is projective.
+\emph{Step 3: $K^0$ is flat.} The \defn{mapping cone} of $\phi$ is the complex $L^p=K^{p+1}\oplus C^p$ with differential $(x,c)\mapsto(-dx,\phi(x)+dc)$. There is an exact sequence $0\to C^\bullet\to L^\bullet\to K^{\bullet+1}\to0$ whose connecting maps are the maps $H^{p+1}(K)\to H^{p+1}(C)$ induced by $\phi$. So $L^\bullet$ is exact, since $\phi$ is an isomorphism on cohomology. All its terms are flat, except possibly $L^{-1}=K^0$. So $0\to K^0\to L^0\to L^1\to\cdots\to L^n\to0$ is exact with $L^0,\dots,L^n$ flat. By \cref{flatfacts}(d), working from the right, all kernels are flat, and so is $K^0$. Being finitely generated and flat, $K^0$ is projective (\cref{flatalg}(b)).
 
-\emph{Step 4: $K^\bullet$ is as good as $C^\bullet$ after base change.} The exact sequence of Step 3 splits into short exact sequences of flat modules, so it stays exact after $\otimes_AB$. So the cone of $\phi\otimes B$ is exact, and $H^p(K^\bullet\otimes B)\cong H^p(C^\bullet\otimes B)=H^p(X_B,\cF_B)$.
+\emph{Step 4: $K^\bullet$ is as good as $C^\bullet$ after base change.} The exact sequence of Step 3 is composed of short exact sequences of flat modules, so it stays exact after $\otimes_AB$ (\cref{flatfacts}(d)). So the cone of $\phi\otimes B$ is exact, and $H^p(K^\bullet\otimes B)\cong H^p(C^\bullet\otimes B)=H^p(X_B,\cF_B)$.
 \end{proof}
 
 \begin{hyp}
@@ -70,6 +81,9 @@ Let $K^\bullet$ be a finite complex of finitely generated projective $A$-modules
 \end{itemize}
 Consequently $H^p(K^\bullet\otimes B)=H^p(M^\bullet\otimes B)$ for all $B$, and $\rk M^p=\dim H^p(K^\bullet\otimes k(y))=h^p(y)$.
 \end{lemma}
+\begin{plan}
+Gauss elimination. If some matrix entry does not vanish at $y$, it is a unit near $y$, and we use it as a pivot to split off a complex $A\xto1A$. After finitely many steps all entries vanish at $y$.
+\end{plan}
 \begin{proof}
 Shrink so that the $K^p$ are free. If all entries of all $d^p$ vanish at $y$, we are done. Otherwise some entry of some $d^p$ is non-zero at $y$, and is a unit after shrinking. By row and column operations we can choose bases such that $d^p(e_1)=f_1$, and no $d^p(e_i)$ with $i\ge2$ involves $f_1$. Then $K^\bullet$ splits off the complex $Ae_1\xto\sim Af_1$. To see this we must check that $e_1$ does not occur in the image of $d^{p-1}$, and that $f_1$ is a cocycle. For $x\in K^{p-1}$ let $c$ be the coefficient of $e_1$ in $d^{p-1}x$. Then $c$ is the coefficient of $f_1$ in $d^pd^{p-1}x=0$, so $c=0$. And $d^{p+1}f_1=d^{p+1}d^pe_1=0$. The total rank has dropped by $2$, and we continue.
 
@@ -100,11 +114,11 @@ In this section $f\colon X\to Y$ is proper, $Y$ is locally noetherian and $\cF$ 
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Use the minimal form at $y$. For $y'$ near $y$ we have
+Use the minimal form at $y$. For $y'$ near $y$ the space $H^p(X_{y'},\cF_{y'})$ is $\Ker\delta^p(y')/\im\delta^{p-1}(y')$, so
 \[
 h^p(y')=\rk M^p-\rk\delta^p(y')-\rk\delta^{p-1}(y')\le\rk M^p=h^p(y).
 \]
-For (b), $\chi(\cF_{y'})=\sum(-1)^ph^p(y')=\sum(-1)^p\rk M^p$, since each $\rk\delta^p(y')$ occurs twice with opposite signs.
+For (b), $\chi(\cF_{y'})=\sum(-1)^ph^p(y')=\sum(-1)^p\rk M^p$, since each $\rk\delta^p(y')$ occurs twice with opposite signs. By the inequality the set $\{h^p<n\}$ contains with $y$ a neighbourhood of $y$, so it is open.
 \end{proof}
 
 The formula shows more: when $h^p$ jumps up at $y$, then some $\delta^p$ or $\delta^{p-1}$ drops rank, and so $h^{p+1}$ or $h^{p-1}$ jumps too.
@@ -113,7 +127,7 @@ The formula shows more: when $h^p$ jumps up at $y$, then some $\delta^p$ or $\de
 Let $Y$ be reduced and $h^p$ constant on $Y$. Then $R^pf_*\cF$ is locally free of rank $h^p$, and $\varphi^p(y)$ and $\varphi^{p-1}(y)$ are isomorphisms for all $y$.
 \end{theorem}
 \begin{proof}
-In the minimal form at $y$ the formula above gives $\rk\delta^p(y')=\rk\delta^{p-1}(y')=0$ for all $y'$ near $y$. So the entries of $\delta^p$ and $\delta^{p-1}$ lie in all prime ideals, hence are nilpotent, hence are $0$, as $A$ is reduced. So $R^pf_*\cF=M^p$ is free, and this holds after every base change. For $p-1$ see \cref{basechange}(a), applied with $\delta^{p-1}=0$.
+In the minimal form at $y$ the formula above gives $\rk\delta^p(y')=\rk\delta^{p-1}(y')=0$ for all $y'$ near $y$. So the entries of $\delta^p$ and $\delta^{p-1}$ lie in all prime ideals, hence are nilpotent, hence are $0$, as $A$ is reduced. So $R^pf_*\cF=M^p$ is free, and this holds after every base change. So $\varphi^p(y)$ is an isomorphism. As $\delta^{p-1}=0$ near $y$, $R^{p-1}f_*\cF=\coker\delta^{p-2}$ near $y$, and forming a cokernel commutes with $\otimes$, so $\varphi^{p-1}(y)$ is an isomorphism.
 \end{proof}
 
 \begin{theorem}[Cohomology and base change]\label{basechange}
@@ -124,8 +138,11 @@ Let $y\in Y$, and let $M^\bullet$ be the minimal form at $y$.
 \item If $H^p(X_y,\cF_y)=0$, then $R^pf_*\cF=0$ near $y$, and $R^{p-1}f_*\cF$ commutes with every base change near $y$.
 \end{enumerate}
 \end{theorem}
+\begin{plan}
+Translate each statement into a statement about $\delta^p$ and $\delta^{p-1}$ and use Nakayama.
+\end{plan}
 \begin{proof}
-(a) $\varphi^p(y)$ is the map $\Ker\delta^p/\im\delta^{p-1}\otimes k(y)\to M^p\otimes k(y)$. It is surjective if and only if $\Ker\delta^p+\m_yM^p=M^p$ locally at $y$. By Nakayama this means $\Ker\delta^p=M^p$ at $y$, i.e.\ $\delta^p=0$ near $y$. Then $H^p(M^\bullet\otimes B)=\coker(\delta^{p-1}\otimes B)=\coker(\delta^{p-1})\otimes B$, because $\otimes$ is right exact.
+All statements are local at $y$, so let $Y=\Spec A$ and use the complex $M^\bullet$. (a) $\varphi^p(y)$ is the map $\Ker\delta^p/\im\delta^{p-1}\otimes k(y)\to M^p\otimes k(y)$. It is surjective if and only if $\Ker\delta^p+\m_yM^p=M^p$ locally at $y$. By Nakayama this means $\Ker\delta^p=M^p$ at $y$, i.e.\ $\delta^p=0$ near $y$. Then for every $B$ we have $H^p(M^\bullet\otimes B)=\coker(\delta^{p-1}\otimes B)=\coker(\delta^{p-1})\otimes B$, because $\otimes$ is right exact.
 
 (b) By (a), $\delta^p=0$ and $R^pf_*\cF=\coker(\delta^{p-1})$. This is a quotient of $M^p$ with the same fibre dimension $h^p(y)=\rk M^p$ at $y$. If it is locally free, then $M^p\to\coker\delta^{p-1}$ is a surjection between free modules of equal rank near $y$, hence an isomorphism, and $\delta^{p-1}=0$. Conversely, if $\delta^{p-1}=0$, it is $M^p$. By (a) for $p-1$, $\delta^{p-1}=0$ is equivalent to surjectivity of $\varphi^{p-1}(y)$.
 
@@ -136,27 +153,27 @@ Let $y\in Y$, and let $M^\bullet$ be the minimal form at $y$.
 \begin{itemize}
 \item \emph{Grauert's theorem needs $Y$ reduced.} Let $Y=\Spec k[\eps]$, and let $L$ on $E\times Y$ be a non-trivial first-order deformation of $\OO_E$, which exists by \cref{h1pic}. There is only one point, so $h^0$ is constant. The minimal complex is $k[\eps]\xto{c\eps}k[\eps]$ with $c\ne0$, and $f_*L=\eps k[\eps]$ is not free.
 \item \emph{Locally free is not enough.} It can happen that $R^pf_*\cF$ is locally free and does not commute with base change: $f_*\cP=0$ in \cref{sec:bcexample}. The condition in (b) is on $R^p$, and its conclusion is on $\varphi^{p-1}$. This shift of index is easy to forget.
-\item \emph{Flatness is needed.} For the blow-up $f\colon X\to\A^2$ with exceptional curve $C$ and $\cF=\OO_X(C)$ one has $\chi(\cF_y)=1$ for $y\ne0$, and $\cF_0=\OO_{\P^1}(-1)$ has $\chi=0$.
+\item \emph{Flatness is needed.} Let $f\colon X\to\A^2$ be the closed immersion of the origin and $\cF=\OO_X$. Then $\chi(\cF_y)=0$ for $y\neq0$ and $\chi(\cF_0)=1$.
 \end{itemize}
 \end{wrong}
 
 \section{Consequences for $f_*$}
 
 \begin{proposition}\label{fOO}
-Let $f\colon X\to Y$ be proper and flat with geometrically connected and geometrically reduced fibres, $Y$ locally noetherian. Then $\OO_Y\to f_*\OO_X$ is an isomorphism, and this remains true after every base change.
+Let $f\colon X\to Y$ be proper and flat with non-empty, geometrically connected and geometrically reduced fibres. Then $\OO_Y\to f_*\OO_X$ is an isomorphism, and this remains true after every base change.
 \end{proposition}
 \begin{proof}
 By \cref{globalfunctions}, $h^0(y)=1$ for all $y$. The section $1$ of $f_*\OO_X$ maps to $1\in H^0(X_y,\OO)=k(y)$, so $\varphi^0(y)$ is surjective. Hence $\delta^0=0$ near $y$, and $f_*\OO_X=M^0$ is free of rank $1$ and commutes with base change. The map $\OO_Y\to f_*\OO_X$ is an isomorphism modulo $\m_y$, so it is an isomorphism near $y$.
 \end{proof}
 
 \begin{proposition}[The module that represents $f_*$]\label{moduleQ}
-Let $y\in Y$ with $h^0(y)=1$. On a neighbourhood $\Spec A$ of $y$ there is an ideal $I\subset\m_y$ such that for all $A$-algebras $B$
+Let $y\in Y$ with $h^0(y)=1$. On a neighbourhood $\Spec A$ of $y$ there is an ideal $I\subset\m_y$ such that for all noetherian $A$-algebras $B$
 \[
 H^0(X_B,\cF_B)=\{b\in B: Ib=0\}=\Hom_A(A/I,B).
 \]
 \end{proposition}
 \begin{proof}
-In the minimal form at $y$ we have $M^0=A$ and $\delta^0=(a_1,\dots,a_r)\colon A\to A^r$ with $a_i\in\m_y$. Take $I=(a_1,\dots,a_r)$.
+In the minimal form at $y$ we have $M^0=A$, since $\rk M^0=h^0(y)=1$, and $\delta^0=(a_1,\dots,a_r)\colon A\to A^r$ with $a_i\in\m_y$. Let $I=(a_1,\dots,a_r)$. Then $H^0(X_B,\cF_B)=\Ker(\delta^0\otimes B)=\{b\in B:a_ib=0\text{ for all }i\}$.
 \end{proof}
 
 This small proposition contains the scheme-theoretic seesaw theorem: \emph{sections exist as freely as possible exactly over the closed subscheme $V(I)$.}
@@ -164,8 +181,11 @@ This small proposition contains the scheme-theoretic seesaw theorem: \emph{secti
 \begin{corollary}\label{provseesaw}
 Let $X$ be a complete variety, $Y$ a reduced locally noetherian $k$-scheme and $L$ a line bundle on $X\times Y$ such that $L|_{X\times\{y\}}$ is trivial for all $y\in Y$. Then $N:=p_{2*}L$ is a line bundle on $Y$, and $p_2^*N\to L$ is an isomorphism.
 \end{corollary}
+\begin{plan}
+All fibres have exactly one section up to scalars. By Grauert's theorem these sections form a line bundle $N$ on $Y$, and evaluation $p_2^*N\to L$ is an isomorphism on each fibre.
+\end{plan}
 \begin{proof}
-$h^0(y)=\dim H^0(X_y,\OO)=1$ for all $y$. By \cref{grauert}, $N$ is a line bundle and $N\otimes k(y)=H^0(X_y,L_y)$. On the fibre $X_y$ the map $p_2^*N\to L$ is therefore $H^0(X_y,L_y)\otimes\OO_{X_y}\to L_y$, an isomorphism because $L_y$ is trivial. So $p_2^*N\to L$ is surjective by Nakayama, and a surjection of line bundles is an isomorphism.
+$h^0(y)=\dim H^0(X_y,\OO)=1$ for all $y$, because $X_y=X_{k(y)}$ is a complete variety over $k(y)$. By \cref{grauert}, $N$ is a line bundle and $N\otimes k(y)=H^0(X_y,L_y)$. On the fibre $X_y$ the map $p_2^*N\to L$ is therefore $H^0(X_y,L_y)\otimes\OO_{X_y}\to L_y$, an isomorphism because $L_y$ is trivial. So $p_2^*N\to L$ is surjective by Nakayama, and a surjective map between line bundles is an isomorphism (locally it is multiplication by a unit).
 \end{proof}
 
 \begin{course}

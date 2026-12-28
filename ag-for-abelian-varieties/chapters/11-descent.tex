@@ -1,104 +1,202 @@
 \chapter{Descent and quotients by finite groups}\label{ch:descent}
 
-A statement about $Y$ can often be proved on a cover $X\to Y$. For open covers this is ``glueing''. Descent is glueing for covers such as $\Spec\kbar\to\Spec k$ or an isogeny $X\to Y$. We use it in both directions: to go from $\kbar$ down to $k$, and to construct bundles on $X/G$.
+A statement about $Y$ can often be proved on a cover $X\to Y$. For open covers this is glueing. Descent is glueing for covers such as $\Spec\kbar\to\Spec k$ or an isogeny $X\to Y$. We use it in both directions: to go from $\kbar$ down to $k$, and to construct sheaves and bundles on a quotient $X/G$.
 
 \section{Faithfully flat descent}
 
-\begin{lemma}\label{fflat}
-Let $A\to B$ be faithfully flat and $M$ an $A$-module. Then
+Let $A\to B$ be a ring homomorphism and $M$ an $A$-module. We write $B^{\otimes r}=B\otimes_A\cdots\otimes_AB$ ($r$ factors) and consider the maps
 \[
-0\to M\to M\otimes_AB\rightrightarrows M\otimes_AB\otimes_AB,\qquad m\otimes b\mapsto m\otimes b\otimes1,\ m\otimes1\otimes b,
+d\colon M\otimes_AB^{\otimes r}\to M\otimes_AB^{\otimes(r+1)},\qquad
+d(m\otimes b_1\otimes\cdots\otimes b_r)=\sum_{i=0}^r(-1)^i\,m\otimes b_1\otimes\cdots\otimes b_i\otimes1\otimes b_{i+1}\otimes\cdots\otimes b_r .
 \]
-is exact: an element of $M\otimes_AB$ comes from $M$ if and only if its two images agree.
-\end{lemma}
-\begin{proof}
-Suppose first that $A\to B$ has a section, a ring homomorphism $\sigma\colon B\to A$ over $A$. Then $M\to M\otimes B$ is injective. If $z=\sum m_i\otimes b_i$ satisfies $\sum m_i\otimes b_i\otimes1=\sum m_i\otimes1\otimes b_i$, apply $\sigma$ to the middle factor: $\sum m_i\sigma(b_i)\otimes1=\sum m_i\otimes b_i=z$. So $z$ comes from $M$.
+For $r=0$ this is $m\mapsto m\otimes1$, and for $r=1$ it is $m\otimes b\mapsto m\otimes1\otimes b-m\otimes b\otimes1$. One checks $d^2=0$ as for Čech cochains. The complex $0\to M\to M\otimes B\to M\otimes B^{\otimes2}\to\cdots$ is called the \defn{Amitsur complex}.
 
-In general, exactness can be checked after $\otimes_AB$. This replaces $A\to B$ by $B\to B\otimes_AB$, $b\mapsto b\otimes 1$, and this map has the section $b\otimes b'\mapsto bb'$.
+\begin{lemma}\label{fflat}
+If $A\to B$ is faithfully flat, the Amitsur complex is exact for every $A$-module $M$. In particular $M\to M\otimes_AB$ is injective, and an element of $M\otimes_AB$ comes from $M$ if and only if its two images in $M\otimes_AB\otimes_AB$ agree.
+\end{lemma}
+\begin{plan}
+If $A\to B$ has a section, an explicit homotopy shows exactness. In general, exactness can be checked after $\otimes_AB$, and then there is a section.
+\end{plan}
+\begin{proof}
+Suppose first that $A\to B$ has a section, i.e.\ a homomorphism of $A$-algebras $\sigma\colon B\to A$. Define
+\[
+s\colon M\otimes B^{\otimes(r+1)}\to M\otimes B^{\otimes r},\qquad s(m\otimes b_1\otimes\cdots\otimes b_{r+1})=\sigma(b_1)m\otimes b_2\otimes\cdots\otimes b_{r+1}.
+\]
+Apply $s$ to $d(z)$ for $z=m\otimes b_1\otimes\cdots\otimes b_r$, $r\ge1$. The term $i=0$ gives $\sigma(1)z=z$. The other terms give $-d(s(z))$. So $sd+ds=\id$, and $d(z)=0$ implies $z=d(s(z))$. For $r=0$ we have $sd=\id$, so $M\to M\otimes B$ is injective.
+
+In general, since $B$ is faithfully flat, a sequence of $A$-modules is exact if it is exact after $\otimes_AB$: the cohomology $H$ of the sequence satisfies $H\otimes_AB=0$. After $\otimes_AB$ the Amitsur complex of $A\to B$ and $M$ becomes the Amitsur complex of $B\to B\otimes_AB$, $b\mapsto1\otimes b$, and the $B$-module $M\otimes_AB$. The map $B\to B\otimes_AB$ has the section $b\otimes b'\mapsto bb'$.
 \end{proof}
 
 The trick in the second paragraph is the core of the whole theory: \emph{after base change along itself, every cover acquires a section.}
+
+\begin{lemma}\label{quottop}
+Let $\pi\colon X\to Y$ be faithfully flat and quasi-compact. Then $Y$ has the quotient topology of $X$: a subset $V\subset Y$ is open if and only if $\pi\inv(V)$ is open.
+\end{lemma}
+\begin{proof}
+If $\pi$ is of finite type, then it is open by \cref{flatopen}, and $V=\pi(\pi\inv(V))$ is open if $\pi\inv(V)$ is. This covers all our applications except $\Spec k'\to\Spec k$ and its base changes $X_{k'}\to X$ for infinite field extensions $k'/k$. For the general case see \GWa{Cor.~14.43}.
+\end{proof}
 
 \begin{theorem}[Morphisms descend]\label{morphdescent}
 Let $\pi\colon X\to Y$ be faithfully flat and quasi-compact and $Z$ a scheme. A morphism $h\colon X\to Z$ factors through $\pi$, uniquely, if and only if $h\circ p_1=h\circ p_2$ on $X\times_YX$:
 \[
 \begin{tikzcd}
-X\times_YX\arrow[r,shift left,"p_1"]\arrow[r,shift right,"p_2"'] & X\arrow[r,"\pi"]\arrow[dr,"h"'] & Y\arrow[d,dashed]\\
+X\times_YX\arrow[r,shift left,"p_1"]\arrow[r,shift right,"p_2"'] & X\arrow[r,"\pi"]\arrow[dr,"h"'] & Y\arrow[d,dashed,"\bar h"]\\
 &&Z
 \end{tikzcd}
 \]
 \end{theorem}
+\begin{plan}
+First construct $\bar h$ as a continuous map, using the quotient topology. Then everything is local, and for affine schemes the claim is \cref{fflat} for $M=A$.
+\end{plan}
 \begin{proof}
-Let $hp_1=hp_2$. If $\pi(x)=\pi(x')$, there is a point of $X\times_YX$ above $(x,x')$, so $h(x)=h(x')$. So $h$ factors as a map of sets $\bar h\colon Y\to Z$, and it is continuous, since $Y$ carries the quotient topology of $X$ \GWa{Cor.~14.43}. Now we work locally on $Z$ and $Y$: let $Z=\Spec C$ and $Y=\Spec A$ be affine. As $X$ is quasi-compact, we may replace it by a finite disjoint union of affine opens $\Spec B$, still faithfully flat over $A$. The homomorphism $C\to B$ has equal compositions to $B\otimes_AB$, so by \cref{fflat} with $M=A$ it lands in $A$.
+If $h=\bar h\pi$, then $hp_1=\bar h\pi p_1=\bar h\pi p_2=hp_2$. Conversely let $hp_1=hp_2$.
+
+\emph{The continuous map.} If $\pi(x)=\pi(x')=y$, there is a point $z\in X\times_YX$ with $p_1(z)=x$, $p_2(z)=x'$, because $k(x)\otimes_{k(y)}k(x')\neq0$. So $h(x)=h(x')$. As $\pi$ is surjective, there is exactly one map of sets $\bar h\colon Y\to Z$ with $\bar h\pi=h$. It is continuous by \cref{quottop}.
+
+\emph{The affine case.} Cover $Z$ by affine open sets and cover their inverse images in $Y$ by affine open sets. By glueing (we show uniqueness below) we may assume that $Z=\Spec C$ and $Y=\Spec A$ are affine. As $X$ is quasi-compact, it is covered by finitely many affine open sets. Let $\Spec B$ be their disjoint union, with $j\colon\Spec B\to X$. Then $B$ is faithfully flat over $A$. The homomorphism $C\to B$ given by $hj$ has equal compositions with the two maps $B\rightrightarrows B\otimes_AB$. By \cref{fflat} with $M=A$ its image lies in $A\subset B$. So there is exactly one $\bar h\colon Y\to Z$ with $\bar h\pi j=hj$, because $A\to B$ is injective. As $j$ is an open covering, $\bar h\pi=h$.
 \end{proof}
 
-\begin{corollary}[Quotients of abelian varieties]\label{factorhom}
-Let $f\colon X\to Y$ be a surjective homomorphism of group varieties and $h\colon X\to Z$ a homomorphism to a group scheme with $\Ker f\subset\Ker h$ (as group schemes). Then $h=\bar h\circ f$ for a unique homomorphism $\bar h\colon Y\to Z$.
+\begin{corollary}[Factoring homomorphisms]\label{factorhom}
+Let $f\colon X\to Y$ be a surjective homomorphism of group varieties over $k$ and $h\colon X\to Z$ a homomorphism to a group scheme over $k$ with $\Ker f\subset\Ker h$ as subschemes of $X$. Then $h=\bar h\circ f$ for a unique homomorphism $\bar h\colon Y\to Z$.
 \end{corollary}
 \begin{proof}
-$f$ is faithfully flat by \cref{homflat}. By \cref{torsor} the points of $X\times_YX$ are the pairs $(x,xa)$ with $a\in\Ker f$, and $h(xa)=h(x)$. Use \cref{morphdescent}. That $\bar h$ is a homomorphism follows from uniqueness for $X\times X\to Y\times Y$.
+$f$ is faithfully flat by \cref{homflat}. By \cref{torsor} every $T$-valued point of $X\times_YX$ has the form $(x,xa)$ with $x\in X(T)$ and $a\in(\Ker f)(T)$. Then $h(xa)=h(x)h(a)=h(x)$. So $hp_1=hp_2$, and \cref{morphdescent} gives a unique morphism $\bar h$ with $h=\bar hf$. To see that $\bar h$ is a homomorphism, compare the two morphisms $\bar h\circ m_Y$ and $m_Z\circ(\bar h\times\bar h)$ from $Y\times Y$ to $Z$. After composition with $f\times f$ they become $hm_X$ and $m_Z(h\times h)$, which are equal. As $f\times f$ is faithfully flat, the uniqueness in \cref{morphdescent} shows that they are equal.
 \end{proof}
 
 \begin{wrong}
-It is not enough that $\Ker f\subset\Ker h$ on $\kbar$-points. For the Frobenius $F\colon X\to X^{(p)}$ the kernel has only the point $0$. But $\id_X$ does not factor through $F$, as $F$ is not an isomorphism. The kernels must be compared as schemes.
+It is not enough that $\Ker f\subset\Ker h$ on $\kbar$-points. For the Frobenius $F\colon X\to X^{(p)}$ of an abelian variety of dimension $g>0$ the kernel has only the point $0$. But $\id_X$ does not factor through $F$: otherwise $dF$ would be injective on tangent spaces, and $dF=0$. The kernels must be compared as schemes.
 \end{wrong}
 
-\begin{theorem}[Quasi-coherent sheaves descend]\label{sheafdescent}
-Let $\pi\colon X\to Y$ be faithfully flat and quasi-compact. The functor $\cG\mapsto\pi^*\cG$ is an equivalence between quasi-coherent sheaves on $Y$ and pairs $(\cF,\phi)$, where $\cF$ is quasi-coherent on $X$ and $\phi\colon p_1^*\cF\iso p_2^*\cF$ is an isomorphism on $X\times_YX$ satisfying the cocycle condition $p_{23}^*\phi\circ p_{12}^*\phi=p_{13}^*\phi$ on $X\times_YX\times_YX$. Under this equivalence, line bundles correspond to line bundles.
-\end{theorem}
-\noindent Reference: \GWa{Thm.~14.68}. Idea of proof: for $Y=\Spec A$, $X=\Spec B$ and a $B$-module $N$ with $\phi$, put $M=\{n\in N:\phi(n\otimes1)=1\otimes n\}$. One must show that $M\otimes_AB\to N$ is an isomorphism, and this can be checked after $\otimes_AB$. So we may assume that $X\to Y$ has a section $s$. Then $s^*\cF$ is the sheaf we want. We prove an important special case completely in \cref{Gsheaves}.
+Now we descend sheaves. Let $\pi\colon X\to Y$ be a morphism and let $p_{ij}\colon X\times_YX\times_YX\to X\times_YX$ and $p_i$ be the projections.
 
-If $X=\bigsqcup U_i$ is an open cover of $Y$, then $X\times_YX=\bigsqcup U_i\cap U_j$ and $\phi$ is a system of glueing isomorphisms with the usual cocycle condition.
+\begin{definition}\label{def:descentdatum}
+A \defn{descent datum} on a quasi-coherent sheaf $\cF$ on $X$ relative to $\pi$ is an isomorphism $\phi\colon p_1^*\cF\iso p_2^*\cF$ of sheaves on $X\times_YX$ such that
+\[
+p_{23}^*\phi\circ p_{12}^*\phi=p_{13}^*\phi\qquad\text{on }X\times_YX\times_YX\quad\text{(\defn{cocycle condition})}.
+\]
+A morphism $(\cF,\phi)\to(\cF',\phi')$ is a morphism $u\colon\cF\to\cF'$ with $\phi'\circ p_1^*u=p_2^*u\circ\phi$. For a quasi-coherent sheaf $\cG$ on $Y$ the sheaf $\pi^*\cG$ has the canonical descent datum $p_1^*\pi^*\cG=(\pi p_1)^*\cG=(\pi p_2)^*\cG=p_2^*\pi^*\cG$.
+\end{definition}
+
+If $X=\bigsqcup U_i$ for an open cover $(U_i)$ of $Y$, then $X\times_YX=\bigsqcup U_i\cap U_j$, and $\phi$ is a system of glueing isomorphisms $\phi_{ij}$ on $U_i\cap U_j$ with the usual cocycle condition.
+
+\begin{theorem}[Quasi-coherent sheaves descend]\label{sheafdescent}
+Let $\pi\colon X\to Y$ be faithfully flat and quasi-compact. The functor $\cG\mapsto\pi^*\cG$ is an equivalence between quasi-coherent sheaves on $Y$ and quasi-coherent sheaves on $X$ with a descent datum. If $Y$ is locally noetherian, then $\cG$ is coherent, or a line bundle, if and only if $\pi^*\cG$ is of finite type, or a line bundle.
+\end{theorem}
+\begin{plan}
+In the affine case let $N$ be a $B$-module with descent datum $\phi$. We define $M\subset N$ by the condition $\phi(n\otimes1)=1\otimes n$. To show $M\otimes_AB\cong N$, we compare the exact sequence that defines $M$, tensored with $B$, with the Amitsur complex of $N$. The two sequences are isomorphic by $\phi$, and this is exactly the cocycle condition.
+\end{plan}
+\begin{proof}
+\emph{Step 1: morphisms, affine case.} Let $Y=\Spec A$ and $X=\Spec B$, and let $M,M'$ be $A$-modules. A $B$-linear map $u\colon M\otimes_AB\to M'\otimes_AB$ is a morphism of descent data if and only if for all $m\in M$ the two images of $u(m\otimes1)$ in $M'\otimes B\otimes B$ agree. By \cref{fflat} this means $u(m\otimes1)=u_0(m)\otimes1$ with a unique $u_0(m)\in M'$. So $u=u_0\otimes\id_B$ for a unique $A$-linear $u_0$.
+
+\emph{Step 2: objects, affine case.} A descent datum on the $B$-module $N$ is a $B\otimes_AB$-linear isomorphism $\phi\colon N\otimes_AB\to B\otimes_AN$. Let
+\[
+M=\{n\in N:\phi(n\otimes1)=1\otimes n\}.
+\]
+This is an $A$-submodule of $N$. We show that $\mu\colon M\otimes_AB\to N$, $m\otimes b\mapsto bm$, is an isomorphism. Consider the diagram
+\[
+\begin{tikzcd}[column sep=large]
+0\arrow[r] & M\otimes_AB\arrow[r] & N\otimes_AB\arrow[r,shift left,"\alpha_1"]\arrow[r,shift right,"\alpha_2"']\arrow[d,"\phi"] & B\otimes_AN\otimes_AB\arrow[d,"\id_B\otimes\phi"]\\
+0\arrow[r] & N\arrow[r,"n\mapsto1\otimes n"] & B\otimes_AN\arrow[r,shift left,"\beta_1"]\arrow[r,shift right,"\beta_2"'] & B\otimes_AB\otimes_AN
+\end{tikzcd}
+\]
+with $\alpha_1(n\otimes b)=1\otimes n\otimes b$, $\alpha_2(n\otimes b)=\phi(n\otimes1)\otimes b$, $\beta_1(b\otimes n)=1\otimes b\otimes n$, $\beta_2(b\otimes n)=b\otimes1\otimes n$. The upper row (kernel of $\alpha_1-\alpha_2$) is exact because $B$ is flat over $A$. The lower row (kernel of $\beta_1-\beta_2$) is exact by \cref{fflat} for the $A$-module $N$, with the factors written in the opposite order. The vertical maps are isomorphisms. The diagram commutes:
+\begin{align*}
+(\id\otimes\phi)\alpha_1(n\otimes b)&=1\otimes\phi(n\otimes b)=\beta_1\phi(n\otimes b),\\
+(\id\otimes\phi)\alpha_2(n\otimes b)&=(p_{23}^*\phi\circ p_{12}^*\phi)(n\otimes1\otimes b)=(p_{13}^*\phi)(n\otimes1\otimes b)=\beta_2\phi(n\otimes b).
+\end{align*}
+The second line uses the cocycle condition, and the last equality is the definition of $p_{13}^*\phi$: insert $1$ in the middle. So $\phi$ maps $M\otimes_AB$ isomorphically onto $\{1\otimes n\}\cong N$. For $m\in M$ we have $\phi(m\otimes b)=(1\otimes b)\phi(m\otimes1)=1\otimes bm$, so this isomorphism is $\mu$. It is compatible with descent data, as $\phi(bm\otimes b')=(b\otimes b')(1\otimes m)=b\otimes b'm$.
+
+\emph{Step 3: general case.} The claims are local on $Y$: by Step 1 morphisms glue, and then the sheaves glue. So let $Y=\Spec A$. Let $j\colon X_1\to X$ be a finite disjoint union of affine open sets that cover $X$. Then $X_1=\Spec B$ is faithfully flat over $A$. Let $(\cF,\phi)$ be a sheaf with descent datum on $X$. Restrict it to $X_1$. By Step 2 there are a sheaf $\cG$ on $Y$ and an isomorphism $u\colon j^*\pi^*\cG\to j^*\cF$ compatible with the descent data on $X_1\times_YX_1$. On the subscheme $X_1\times_XX_1\subset X_1\times_YX_1$, the inverse image of the diagonal of $X\times_YX$, both descent data are the identity: the pull-back $\phi_\Delta$ of $\phi$ to the diagonal satisfies $\phi_\Delta\phi_\Delta=\phi_\Delta$ by the cocycle condition, so $\phi_\Delta=\id$. So $u$ agrees on overlaps of the open sets in $X_1$, and it defines an isomorphism $\pi^*\cG\to\cF$. It is compatible with the descent data, since this can be checked on the open covering $X_1\times_YX_1$ of $X\times_YX$. In the same way a morphism of descent data on $X$ is determined by its restriction to $X_1$, so by Step 1 it comes from a unique morphism on $Y$.
+
+\emph{Step 4: finiteness.} Let $A$ be noetherian, $M$ an $A$-module and $M\otimes_AB$ finitely generated over $B$. Finitely many elements $m_i\in M$ generate $M\otimes_AB$ over $B$. Let $M_0\subset M$ be the submodule generated by them. Then $(M/M_0)\otimes_AB=0$, so $M=M_0$ is finitely generated. If $M\otimes_AB$ is locally free of rank $1$, then $M$ is flat over $A$ by \cref{flatfacts}(e), so it is locally free by \cref{flatalg}(b), and its rank is $1$ because the rank does not change under base change.
+\end{proof}
+
+\begin{corollary}\label{subdescent}
+Let $\pi\colon X\to Y$ be faithfully flat and quasi-compact. A closed subscheme $Z'\subset X$ is of the form $\pi\inv(Z)$ for a closed subscheme $Z\subset Y$ if and only if $p_1\inv(Z')=p_2\inv(Z')$ in $X\times_YX$, and then $Z$ is unique.
+\end{corollary}
+\begin{proof}
+The canonical descent datum of $\OO_X=\pi^*\OO_Y$ maps $p_1^*\cI$ to $p_2^*\cI$ for the ideal sheaf $\cI$ of $Z'$. (As $\pi$ is flat, so are the $p_i$, and $p_i^*\cI$ is the ideal of $p_i\inv(Z')$.) By \cref{sheafdescent} $\cI=\pi^*\mathcal J$ with $\mathcal J\to\OO_Y$, and this map is injective because it is injective after the faithfully flat pull-back.
+\end{proof}
 
 \section{Quotients by finite groups}
 
-Let $G$ be a finite group acting on a scheme $X$ by automorphisms.
+Let $G$ be a finite group that acts from the left on a scheme $X$ over $k$, i.e.\ there is a homomorphism $G\to\Aut_k(X)$. For $x\in X$ the set $Gx$ is the \defn{orbit} of $x$. For an open set $U$, $a\in\OO_X(U)$ and $g\in G$ let
+\[
+g(a)\in\OO_X(gU),\qquad g(a)=a\circ g\inv.
+\]
+So $(gh)(a)=g(h(a))$. If $X=\Spec A$, this is an action of $G$ on the ring $A$, and $A^G=\{a:g(a)=a\text{ for all }g\}$ is the \defn{ring of invariants}. In terms of prime ideals $g\cdot\q=g(\q)$. A morphism $h\colon X\to Z$ is \defn[invariant morphism]{$G$-invariant} if $h\circ g=h$ for all $g\in G$.
 
-\begin{definition}
-$G$ acts \emph{freely} on an affine scheme $\Spec A$ if for every $g\ne1$ and every maximal ideal $\n$ of $A$ the elements $a-g(a)$, $a\in A$, are not all contained in $\n$. For $X$ of finite type over $k=\kbar$ this says that $gx\neq x$ for all $x\in X(k)$, $g\ne1$.
+\begin{definition}\label{def:free}
+$G$ acts \defn[free action]{freely} on $X$ if for every $g\neq1$ the scheme of fixed points $\Eq(g,\id)$ is empty. For $X=\Spec A$ this means that the elements $a-g(a)$, $a\in A$, generate the unit ideal of $A$, for every $g\ne1$.
 \end{definition}
-(If all $a-g(a)$ lie in $\n$, then $g(\n)=\n$, and $g$ acts trivially on $A/\n$. For $k=\kbar$, $A/\n=k$ and the second condition is automatic.)
+(For affine $X$ the ideal of $\Eq(g,\id)$ is generated by the elements $a-a\circ g$.) If $X$ is of finite type over $k=\kbar$, then $\Eq(g,\id)$ is empty if and only if it has no $k$-point. So $G$ acts freely if and only if $gx\neq x$ for all $x\in X(k)$ and $g\neq1$.
+
+\begin{lemma}\label{orbitaffine}
+Let $X$ be quasi-projective over $k$, i.e.\ isomorphic to a locally closed subscheme of $\P^N_k$. Then every finite set of closed points of $X$ is contained in an affine open subset of $X$.
+\end{lemma}
+\begin{proof}
+Let $\bar X$ be the closure of $X$ in $\P^N$ and $Z=\bar X\setminus X$, a closed subset. Let $x_1,\dots,x_r$ be the points. As $x_i$ is not in the closed set $Z\cup\{x_j:j\neq i\}$, there is a homogeneous polynomial $F_i$ of positive degree that vanishes on this set and not at $x_i$. After replacing the $F_i$ by powers they have the same degree. Then $F=\sum F_i$ vanishes on $Z$ and at none of the $x_i$. So $\bar X\cap D_+(F)$ is an affine open subset of $X$ that contains all $x_i$.
+\end{proof}
 
 \begin{theorem}[Quotient by a finite group]\label{quotient}
-Let $X$ be a scheme of finite type over $k$ and $G$ a finite group acting on $X$ over $k$ such that every orbit lies in an affine open subset. (This holds if $X$ is quasi-projective.) There is a finite surjective morphism $\pi\colon X\to Y=X/G$ such that $Y$ has the quotient topology, the geometric fibres of $\pi$ are the $G$-orbits, and $\OO_Y=(\pi_*\OO_X)^G$. Every $G$-invariant morphism $X\to Z$ factors uniquely through $\pi$.
+Let $X$ be a separated scheme of finite type over $k$ and $G$ a finite group acting on $X$ over $k$. Suppose that the orbit of every closed point lies in an affine open subset (for instance, $X$ is quasi-projective). Then there are a separated scheme $Y=X/G$ of finite type over $k$ and a finite, surjective, $G$-invariant morphism $\pi\colon X\to Y$ with the following properties.
+\begin{enumerate}
+\item $Y$ has the quotient topology, and $\OO_Y(V)=\OO_X(\pi\inv(V))^G$ for all open $V\subset Y$.
+\item For every algebraically closed field $K\supset k$ the fibres of $X(K)\to Y(K)$ are the $G$-orbits.
+\item Every $G$-invariant morphism $h\colon X\to Z$ to a scheme factors uniquely through $\pi$.
+\item For every field extension $k'/k$ we have $(X/G)_{k'}=X_{k'}/G$.
+\end{enumerate}
 \end{theorem}
+\begin{plan}
+Cover $X$ by $G$-stable affine open sets. For $X=\Spec A$ we take $Y=\Spec A^G$. Every $a\in A$ is a root of $\prod_g(T-g(a))$, so $A$ is integral over $A^G$. This gives finiteness. Products $\prod_gg(a)$ show that primes over the same prime of $A^G$ are conjugate. The rest is formal.
+\end{plan}
 \begin{proof}
-For an orbit $Gx$ in an affine open $U$ we may replace $U$ by $\bigcap_g gU$ (affine if $X$ is separated; in general one has to shrink a little more). So $X$ is covered by $G$-stable affine opens, and we may assume $X=\Spec A$. Let $B=A^G$, $Y=\Spec B$.
+\emph{Reduction to the affine case.} Let $x\in X$ be a closed point and $U$ an affine open set containing $Gx$. Then $\bigcap_ggU$ is a $G$-stable open set that contains $x$, and it is affine because $X$ is separated. So the $G$-stable affine open sets cover $X$. Let $Y$ be the topological space $X/G$ with the quotient topology and $\OO_Y=(\pi_*\OO_X)^G$. If $U$ is open and $G$-stable, then $\pi\inv(\pi(U))=U$, so $\pi(U)$ is open in $Y$. So it is enough to show for affine $X$ that $(Y,\OO_Y)$ is the affine scheme $\Spec A^G$.
 
-\emph{Finiteness.} Each $a\in A$ is a root of the monic polynomial $\prod_g(T-g(a))\in B[T]$. Let $a_1,\dots,a_n$ generate $A$ over $k$ and $B'\subset B$ the $k$-algebra generated by the coefficients of these polynomials for $a=a_i$. Then $A$ is a finite module over the noetherian ring $B'$, hence so is its submodule $B$. So $B$ is a finitely generated $k$-algebra and $A$ is a finite $B$-module.
+\emph{Finiteness.} Let $X=\Spec A$ and $B=A^G$. Each $a\in A$ is a root of the monic polynomial $\prod_g(T-g(a))\in B[T]$. Let $a_1,\dots,a_n$ generate the $k$-algebra $A$, and let $B'\subset B$ be the $k$-algebra generated by the coefficients of these polynomials for $a=a_1,\dots,a_n$. Then $A$ is a finite module over the noetherian ring $B'$, so its submodule $B$ is a finite $B'$-module too. So $B$ is a finitely generated $k$-algebra and $A$ is a finite $B$-module.
 
-\emph{Fibres.} $\pi$ is finite and $B\subset A$, so $\pi$ is surjective and closed. Let $\mathfrak q,\mathfrak q'\subset A$ be primes over the same $\mathfrak p\subset B$. If $a\in\mathfrak q'$, then $\prod_gg(a)\in\mathfrak q'\cap B=\mathfrak p\subset\mathfrak q$. So $\mathfrak q'\subset\bigcup_gg(\mathfrak q)$, and by prime avoidance $\mathfrak q'\subset g(\mathfrak q)$ for some $g$. As both lie over $\mathfrak p$ and $A$ is integral over $B$, they are equal. (The same argument after base change to $\kbar$ gives the statement on geometric fibres.)
+\emph{Topology.} Let $\pi\colon\Spec A\to\Spec B$. It is finite and $B\subset A$, so $\pi$ is surjective and closed (\cref{integral}). In particular $\Spec B$ has the quotient topology. It remains to see that the fibres are orbits. Clearly $g(\q)\cap B=\q\cap B$. Let $\q,\q'\subset A$ be primes over the same prime $\p\subset B$. If $a\in\q'$, then $\prod_gg(a)\in\q'\cap B=\p\subset\q$, so $g(a)\in\q$ for some $g$. So $\q'\subset\bigcup_gg(\q)$, and by prime avoidance (\cref{primes}) $\q'\subset g(\q)$ for some $g$. Both lie over $\p$, and $A$ is integral over $B$, so $\q'=g(\q)$ (\cref{integral}). So $\Spec B$ is the topological quotient.
 
-Taking invariants commutes with localisation at elements of $B$, so $\OO_Y=(\pi_*\OO_X)^G$, and the universal property follows from this and the quotient topology.
+\emph{Sheaf.} Let $M$ be a $B$-module, flat over $B$. The invariants are the kernel of the $B$-linear map $A\to\prod_gA$, $a\mapsto(g(a)-a)_g$. So $(A\otimes_BM)^G=B\otimes_BM=M$. For $M=B_b$, $b\in B$, we get $(A_b)^G=B_b$, i.e.\ $\OO_Y=(\pi_*\OO_X)^G$. This proves (a). In the same way $(A\otimes_kk')^G=B\otimes_kk'$, which gives (d).
+
+(b) By (d) we may replace $k$ by $K$. A point of $Y(K)$ is a closed point of $Y_K$, and the $K$-points of $X$ over it are the closed points of $X_K$ in the fibre. They form one orbit by the topological statement.
+
+(c) As $h$ is constant on orbits, $h=\bar h\pi$ for a unique map of sets $\bar h$, and it is continuous. For affine open $\Spec C\subset Z$ and an affine open $V\subset\bar h\inv(\Spec C)$ the homomorphism $C\to\OO_X(\pi\inv V)$ has $G$-invariant image, so it factors uniquely through $\OO_Y(V)$. These morphisms glue.
+
+\emph{Separated.} $\pi\times\pi$ is finite, hence closed. The image of the diagonal of $Y$ is $(\pi\times\pi)(\Delta(X))$, so it is closed in $Y\times Y$.
 \end{proof}
 
 \begin{theorem}[Free actions]\label{freequotient}
-If $G$ acts freely, then $\pi\colon X\to X/G$ is finite étale of degree $\#G$, and
+Suppose in addition that $G$ acts freely. Then $\pi\colon X\to Y=X/G$ is finite and étale of degree $\#G$, i.e.\ $\pi_*\OO_X$ is locally free of rank $\#G$, and
 \[
-G\times X\to X\times_YX,\qquad(g,x)\mapsto(x,gx)
+G\times X:=\bigsqcup_{g\in G}X\to X\times_YX,\qquad(g,x)\mapsto(x,gx)
 \]
 is an isomorphism.
 \end{theorem}
+\begin{plan}
+Freeness gives elements $x_i,y_i\in A$ with $\sum x_ig(y_i)=0$ for $g\neq1$ and $=1$ for $g=1$. With them one writes down explicit formulas that show that $A$ is projective over $A^G$ and that $A\otimes_{A^G}A\cong\prod_GA$.
+\end{plan}
 \begin{proof}
-Let $X=\Spec A$, $B=A^G$ and $\tr(a)=\sum_gg(a)\in B$.
+Let $X=\Spec A$, $B=A^G$ and $\tr(a)=\sum_gg(a)\in B$. The map $\tr\colon A\to B$ is $B$-linear.
 
-\emph{Step 1. There are $x_i,y_i\in A$ with $\sum_ix_i\,g(y_i)=1$ for $g=1$ and $=0$ for $g\neq1$.} Fix $g\neq1$. By freeness the ideal generated by all $a-g(a)$ is not contained in any maximal ideal, so $1=\sum_{i=1}^r u_i(v_i-g(v_i))$. Put $u_0=-\sum_{i\geq1}u_ig(v_i)$ and $v_0=1$. Then $\sum_{i\ge0}u_iv_i=1$ and $\sum_{i\ge0}u_ig(v_i)=0$. Do this for every $g\neq1$ and multiply the resulting expressions: the products of the $u$'s and of the $v$'s are the $x_i$ and $y_i$.
+\emph{Step 1. There are $x_i,y_i\in A$, $i=1,\dots,n$, with $\sum_ix_i\,g(y_i)=1$ for $g=1$ and $=0$ for $g\neq1$.} Fix $g\neq1$. By freeness $1=\sum_{i=1}^r u_i(v_i-g(v_i))$ with $u_i,v_i\in A$. Put $u_0=-\sum_{i\geq1}u_ig(v_i)$ and $v_0=1$. Then $\sum_{i\ge0}u_iv_i=1$ and $\sum_{i\ge0}u_ig(v_i)=0$. Do this for every $g\neq1$, so that we have elements $u_i^{(g)},v_i^{(g)}$. For a family $I=(i_g)_{g\ne1}$ of indices put $x_I=\prod_gu^{(g)}_{i_g}$ and $y_I=\prod_gv^{(g)}_{i_g}$. Then $\sum_Ix_Ih(y_I)=\prod_{g\neq1}\bigl(\sum_iu_i^{(g)}h(v_i^{(g)})\bigr)$. For $h=1$ all factors are $1$, and for $h\neq1$ the factor with $g=h$ is $0$.
 
 \emph{Step 2. $A$ is projective over $B$.} For $a\in A$
 \[
 \sum_ix_i\tr(y_ia)=\sum_g\Bigl(\sum_ix_ig(y_i)\Bigr)g(a)=a .
 \]
-So $A\to B^n$, $a\mapsto(\tr(y_ia))_i$, followed by $B^n\to A$, $(b_i)\mapsto\sum b_ix_i$, is the identity, and $A$ is a direct summand of $B^n$.
+So the composition of the $B$-linear maps $A\to B^n$, $a\mapsto(\tr(y_ia))_i$, and $B^n\to A$, $(b_i)\mapsto\sum b_ix_i$, is the identity, and $A$ is a direct summand of $B^n$.
 
-\emph{Step 3. $\theta\colon A\otimes_BA\to\prod_{g\in G}A$, $a\otimes a'\mapsto(a\,g(a'))_g$, is an isomorphism.} Surjective: $\sum_ix_i\otimes h\inv(y_i)$ has $g$-component $\sum_ix_i\,gh\inv(y_i)$, which is $1$ for $g=h$ and $0$ otherwise. Injective: let $z=\sum_ja_j\otimes a_j'$ with $\theta(z)=0$. By Step 2, $a_j'=\sum_ix_i\tr(y_ia'_j)$, and $\tr(\cdot)\in B$ can be moved across the tensor sign:
+\emph{Step 3. $\theta\colon A\otimes_BA\to\prod_{g\in G}A$, $a\otimes a'\mapsto(a\,g(a'))_g$, is an isomorphism.} Surjective: for $h\in G$ the element $\sum_ix_i\otimes h\inv(y_i)$ has $g$-component $\sum_ix_i\,gh\inv(y_i)$, which is $1$ for $g=h$ and $0$ otherwise, and $\theta$ is $A$-linear in the first factor. Injective: let $z=\sum_ja_j\otimes a_j'$ with $\theta(z)=0$. By Step 2, $a_j'=\sum_ix_i\tr(y_ia'_j)$, and $\tr(y_ia_j')\in B$ can be moved across the tensor sign:
 \[
 z=\sum_i\Bigl(\sum_ja_j\tr(y_ia_j')\Bigr)\otimes x_i=\sum_i\sum_g g(y_i)\Bigl(\sum_ja_jg(a_j')\Bigr)\otimes x_i=0 .
 \]
+Geometrically $\theta$ corresponds to the morphism $\bigsqcup_gX\to X\times_YX$ that is $x\mapsto(x,g\inv x)$ on the component $g$. Replacing $g$ by $g\inv$ we get the morphism of the theorem.
 
-\emph{Step 4.} By Step 3, $X\times_YX\to X$ is étale of degree $\#G$. It is the base change of $\pi$ along the faithfully flat $\pi$, and the properties ``étale'' and ``of degree $n$'' descend.
+\emph{Step 4. Étale.} By Step 2 $\pi$ is finite and flat, and it is surjective. The rank of $A$ over $B$ is the rank of $A\otimes_BA\cong A^{\#G}$ over $A$, that is $\#G$. By \eqref{omega3} $\Omega_{A/B}\otimes_BA=\Omega_{(A\otimes_BA)/A}=\Omega_{(\prod_GA)/A}=0$. As $A$ is faithfully flat over $B$, $\Omega_{A/B}=0$. So $\pi$ is étale.
 \end{proof}
 
-This proof (due to Chase, Harrison and Rosenberg) avoids completions, works over any base ring, and shows clearly where freeness enters: only in Step 1.
+This proof (due to Chase, Harrison and Rosenberg) shows clearly where freeness enters: only in Step 1.
 
 \begin{example}\label{quotex}
 \begin{enumerate}
@@ -121,58 +219,74 @@ This proof (due to Chase, Harrison and Rosenberg) avoids completions, works over
 
 \section{Sheaves on a quotient}
 
-Let $\pi\colon X\to Y=X/G$ be as in \cref{freequotient}, with $G$ acting freely. A \emph{$G$-sheaf} on $X$ is a quasi-coherent sheaf $\cF$ with isomorphisms $\lambda_g\colon\cF\iso g^*\cF$ satisfying $\lambda_{gh}=h^*(\lambda_g)\circ\lambda_h$. For $X=\Spec A$ this is an $A$-module $N$ with an additive action of $G$ such that $g(an)=g(a)g(n)$. By the isomorphism $G\times X\cong X\times_YX$ this is exactly a descent datum.
+Let $\pi\colon X\to Y=X/G$ be as in \cref{freequotient}, with $G$ acting freely.
+
+\begin{definition}\label{def:Gsheaf}
+A \defn[G-sheaf@$G$-sheaf]{$G$-sheaf} on $X$ is a quasi-coherent sheaf $\cF$ on $X$ with additive maps $g\colon\cF(U)\to\cF(gU)$ for all $g\in G$ and all open $U$, compatible with restriction, such that $1$ acts as the identity, $(gh)(s)=g(h(s))$ and $g(as)=g(a)g(s)$ for $a\in\OO_X(U)$, $s\in\cF(U)$. A morphism of $G$-sheaves is a morphism of sheaves that commutes with all $g$.
+\end{definition}
+
+For $X=\Spec A$ this is an $A$-module $N$ with an additive action of $G$ such that $g(an)=g(a)g(n)$ (a \emph{semilinear} action). For example $\OO_X$ and all $\pi^*\cG$ are $G$-sheaves. Under the isomorphism $G\times X\cong X\times_YX$ a $G$-sheaf is the same as a sheaf with a descent datum, so the next theorem is a case of \cref{sheafdescent}. We give a direct proof, which also describes the inverse.
 
 \begin{theorem}\label{Gsheaves}
-$\cG\mapsto\pi^*\cG$ is an equivalence between quasi-coherent sheaves on $Y$ and $G$-sheaves on $X$. The inverse is $\cF\mapsto(\pi_*\cF)^G$.
+$\cG\mapsto\pi^*\cG$ is an equivalence between quasi-coherent sheaves on $Y$ and $G$-sheaves on $X$. The inverse is $\cF\mapsto(\pi_*\cF)^G$. Line bundles on $Y$ correspond to $G$-sheaves that are line bundles on $X$.
 \end{theorem}
 \begin{proof}
-Let $X=\Spec A$, $B=A^G$. For a $G$-module $N$ we show that $N^G\otimes_BA\to N$ is an isomorphism, with $x_i,y_i$ as in the proof of \cref{freequotient}. As there, for $n\in N$,
+Let $X=\Spec A$, $B=A^G$, and $x_i,y_i$ as in Step 1 of the proof of \cref{freequotient}. Let $N$ be an $A$-module with semilinear $G$-action. We show that $N^G\otimes_BA\to N$, $n\otimes a\mapsto an$, is an isomorphism. For $n\in N$ put $\tr(n)=\sum_gg(n)\in N^G$. Then
 \[
-n=\sum_g\Bigl(\sum_ix_ig(y_i)\Bigr)g(n)=\sum_ix_i\tr(y_in),\qquad\tr(y_in)=\sum_gg(y_in)\in N^G .
+n=\sum_g\Bigl(\sum_ix_ig(y_i)\Bigr)g(n)=\sum_ix_i\tr(y_in).
 \]
-This is surjectivity. For injectivity let $\sum_jn_j\otimes a_j\mapsto\sum_ja_jn_j=0$ with $n_j\in N^G$. Then
+This is surjectivity. For injectivity let $\sum_ja_jn_j=0$ with $n_j\in N^G$. By Step 2 of the proof of \cref{freequotient}
 \[
 \sum_jn_j\otimes a_j=\sum_{i,j}n_j\otimes x_i\tr(y_ia_j)=\sum_i\Bigl(\sum_j\tr(y_ia_j)n_j\Bigr)\otimes x_i=\sum_i\tr\Bigl(y_i\sum_ja_jn_j\Bigr)\otimes x_i=0 .
 \]
-Conversely, for a $B$-module $M$ the map $M\to(M\otimes_BA)^G$ becomes an isomorphism after $\otimes_BA$ by what we have shown, and $A$ is faithfully flat over $B$.
+Conversely let $M$ be a $B$-module. Then $(M\otimes_BA)^G=M$: this was shown for flat $M$ in the proof of \cref{quotient}. In general consider $c\colon M\to(M\otimes_BA)^G=:M_1$. After $\otimes_BA$ it becomes a map $M\otimes_BA\to M_1\otimes_BA\cong M\otimes_BA$ whose composition is the identity. So $c\otimes A$ is an isomorphism, and so is $c$, as $A$ is faithfully flat over $B$. The statement on line bundles follows from \cref{sheafdescent}.
 \end{proof}
 
 \begin{corollary}[Galois descent]\label{galoisdescent}
-Let $K/k$ be a finite Galois extension with group $G$. Then $V\mapsto V\otimes_kK$ is an equivalence between $k$-vector spaces and $K$-vector spaces with semilinear $G$-action. A closed subscheme of $X_K$ comes from $X$ if and only if it is stable under $G$.
+Let $K/k$ be a finite Galois extension with group $G$.
+\begin{enumerate}
+\item $V\mapsto V\otimes_kK$ is an equivalence between $k$-vector spaces and $K$-vector spaces with semilinear $G$-action. The inverse is $W\mapsto W^G$.
+\item Let $X$ be a scheme over $k$. Quasi-coherent sheaves on $X$ are equivalent to $G$-sheaves on $X_K$. A closed subscheme of $X_K$ comes from a closed subscheme of $X$ if and only if it is stable under $G$.
+\end{enumerate}
 \end{corollary}
 \begin{proof}
-$G$ acts freely on $\Spec K$: for $g\ne1$ some $a-g(a)$ is non-zero, hence a unit. The quotient is $\Spec k$. For subschemes apply this to ideals.
+$G$ acts freely on $\Spec K$: for $g\ne1$ some $a-g(a)$ is non-zero, hence a unit. The quotient is $\Spec K^G=\Spec k$. This gives (a). The elements $x_i,y_i\in K$ of Step 1 also work for the ring $R\otimes_kK$, for any $k$-algebra $R$. So \cref{freequotient,Gsheaves} hold for $X_K\to X$, without any finiteness condition on $X$. For closed subschemes apply this to ideal sheaves.
 \end{proof}
 
 \begin{proposition}\label{kernelpic}
-Let $X$ be a complete variety over $k=\kbar$ and $G$ a finite group acting freely on $X$, with $\pi\colon X\to Y=X/G$. Then
+Let $X$ be a complete variety over $k=\kbar$ and $G$ a finite group acting freely on $X$ such that $\pi\colon X\to Y=X/G$ exists. Then
 \[
 \Ker\bigl(\pi^*\colon\Pic(Y)\to\Pic(X)\bigr)\cong\Hom(G,k^\times).
 \]
 \end{proposition}
 \begin{proof}
-By \cref{Gsheaves} a line bundle on $Y$ with trivial pull-back is a $G$-structure $(\lambda_g)$ on $\OO_X$. Here $\lambda_g$ is an automorphism of $\OO_X$, i.e.\ an element of $\Gamma(X,\OO_X)^\times=k^\times$, on which $G$ acts trivially. The condition $\lambda_{gh}=h^*(\lambda_g)\lambda_h$ says that $g\mapsto\lambda_g$ is a homomorphism. Isomorphic $G$-structures differ by an automorphism $c\in k^\times$ of $\OO_X$, which changes $\lambda_g$ to $c\lambda_gc\inv=\lambda_g$.
+By \cref{Gsheaves} the kernel is the group of isomorphism classes of $G$-sheaves whose underlying sheaf is $\OO_X$. Given such a structure, let $u_g=g(1)$. This is an element of $\Gamma(X,\OO_X)^\times=k^\times$, as $g$ is invertible. $G$ acts trivially on the constants $k\subset\Gamma(X,\OO_X)$, so $u_{gh}=g(u_h\cdot1)=u_hu_g$. So $u\colon G\to k^\times$ is a homomorphism. It determines the structure, since $g(a)=g(a)_{\OO}\,u_g$, where $g(a)_{\OO}=a\circ g\inv$, and every homomorphism $u$ defines a structure in this way. An isomorphism between the structures of $u$ and $u'$ is multiplication by a constant $c\in k^\times$ with $c\,u_g=u'_g\,c$. So $u=u'$. Tensor products correspond to products of homomorphisms.
 \end{proof}
 
 \begin{course}
-This is \Mum{§7, Prop.~3, p.~71}, and the first sign of \emph{duality}: for an isogeny $f\colon X\to Y$ with kernel $G$, the kernel of $f^*$ on line bundles is the dual group of $G$. For general isogenies $\Ker(f^\vee)$ is the Cartier dual of $\Ker f$ \EGM{Thm.~7.5}.
+This is \Mum{§7, Prop.~3, p.~71}, and the first sign of \emph{duality}: for an isogeny $f\colon X\to Y$ with kernel $G$, the kernel of $f^*$ on line bundles is the dual group of $G$. For general isogenies the kernel of the dual isogeny $f^\vee$ is the Cartier dual of $\Ker f$ \EGM{Thm.~7.5}.
 \end{course}
 
 \section{Quotients by finite group schemes}
 
-In characteristic $p$ one also needs to divide by $\alpha_p$, $\mu_p$, or $K(L)$, which are not determined by their points. An action of a finite group scheme $N=\Spec R$ on $\Spec A$ is a ring homomorphism $\rho^*\colon A\to A\otimes R$, and the invariants are $A^N=\{a:\rho^*(a)=a\otimes1\}$.
+In characteristic $p$ one also needs to divide by subgroup schemes such as $\alpha_p$, $\mu_p$, or $K(L)$, which are not determined by their points.
 
-\begin{theorem}\label{gsquotient}
-Let $N$ be a finite group scheme over $k$ acting on a scheme $X$ of finite type over $k$, such that every orbit lies in an affine open subset. Then a quotient $\pi\colon X\to Y=X/N$ with $\OO_Y=(\pi_*\OO_X)^N$ exists and is finite. If the action is free (that is, $N\times X\to X\times X$, $(a,x)\mapsto(x,ax)$, is a closed immersion), then $\pi$ is finite and flat of degree $\#N$, and $N\times X\cong X\times_YX$.
-\end{theorem}
-\noindent Reference: \Mum{§12, Thm.~1, p.~111}, \EGM{Thm.~4.16}. The structure of the proof is as above, with the polynomial $\prod(T-g(a))$ replaced by the characteristic polynomial (norm) of $\rho^*(a)$ over $A$. The proof of flatness is different, as there are no elements $g\in N$ to work with.
+\begin{definition}
+Let $N$ be a finite group scheme over $k$. An \defn[action of a group scheme]{action} of $N$ on a $k$-scheme $X$ is a morphism $\rho\colon N\times X\to X$ such that $N(T)\times X(T)\to X(T)$ is an action of the group $N(T)$ for every $k$-scheme $T$. It is \defn[free action of a group scheme]{free} if $N(T)$ acts freely on $X(T)$ for all $T$. The \emph{orbit} of $x\in X$ is $\rho(p_2\inv(x))$. A morphism $h\colon X\to Z$ is $N$-invariant if $h\circ\rho=h\circ p_2$.
+\end{definition}
+
+\begin{quoted}\label{gsquotient}
+Let $N$ be a finite group scheme over $k$ acting on a separated scheme $X$ of finite type over $k$, such that the orbit of every closed point lies in an affine open subset. Then there is a finite surjective $N$-invariant morphism $\pi\colon X\to Y=X/N$ through which every $N$-invariant morphism factors uniquely, and $Y$ is of finite type over $k$. Its formation commutes with field extensions. If the action is free, then $\pi$ is finite and flat of degree $\#N$, and $N\times X\to X\times_YX$, $(a,x)\mapsto(x,ax)$, is an isomorphism.
+\end{quoted}
+\begin{notproved}
+The proof is not given here. It is in \EGM{Thm.~4.16, steps 4.18--4.26} and in \Mum{§12, Thm.~1, p.~111}. It begins as the proof of \cref{quotient}, with the polynomial $\prod_g(T-g(a))$ replaced by the characteristic polynomial of $\rho^*(a)\in\Gamma(N,\OO)\otimes A$ over $A$. The proof of flatness is different, as there are no elements $g\in N$ to work with. If $N$ is the constant group scheme of a finite group (for example if $k=\kbar$ and $N$ is reduced), the theorem is \cref{quotient,freequotient}, which we have proved.
+\end{notproved}
 
 \begin{corollary}\label{isogsub}
-Let $X$ be an abelian variety. Then $N\mapsto(X\to X/N)$ is a bijection between finite subgroup schemes of $X$ and isogenies with source $X$, up to isomorphism of the target.
+Let $X$ be an abelian variety over $k$. For every finite subgroup scheme $N\subset X$ there is an isogeny $\pi\colon X\to X/N$ with kernel $N$. It is unique up to a unique isomorphism of the target. So finite subgroup schemes of $X$ correspond to isogenies with source $X$, up to isomorphism.
 \end{corollary}
 \begin{proof}
-$X/N$ is an abelian variety: it is complete, it is a variety as $\OO_{X/N}\subset\pi_*\OO_X$ also over $\kbar$, and $m$ descends by \cref{morphdescent}. The other direction is \cref{factorhom}: an isogeny is determined by its kernel.
+$N$ acts freely on $X$ by translations, and $X$ is projective (\cref{projective}), so \cref{gsquotient} applies by \cref{orbitaffine}. Let $Y=X/N$. \emph{$Y$ is a complete variety:} $\pi\times\pi$ is finite, so the diagonal of $Y$, being the image of the diagonal of $X$, is closed, and $Y$ is separated. As $\pi$ is faithfully flat, $\OO_Y\to\pi_*\OO_X$ is injective, and this holds after field extension. So $Y_{\kbar}$ is reduced, and it is irreducible as the image of $X_{\kbar}$. For a $T$-scheme $Y_T$, the image of a closed subset $W$ in $T$ is the image of its inverse image in $X_T$, so it is closed. So $Y$ is complete. \emph{$Y$ is a group:} for $a,b\in N(T)$ and $x,y\in X(T)$ we have $\pi(x+a+y+b)=\pi(x+y)$. The points of $(X\times X)\times_{Y\times Y}(X\times X)$ are the pairs $((x,y),(x+a,y+b))$. So by \cref{morphdescent} for $\pi\times\pi$ there is a unique $m_Y\colon Y\times Y\to Y$ with $m_Y(\pi\times\pi)=\pi m_X$. In the same way the inverse descends, and the unit is $\pi(0)$. The group axioms hold on $Y$, because they hold after composition with products of $\pi$, and by uniqueness in \cref{morphdescent}. \emph{Kernel:} $\Ker\pi=\{0\}\times_YX\cong N\times\{0\}$ by the isomorphism in \cref{gsquotient}. \emph{Uniqueness:} if $f\colon X\to Y'$ is an isogeny with kernel $N$, then \cref{factorhom} gives homomorphisms $Y\to Y'$ and $Y'\to Y$, inverse to each other.
 \end{proof}
 
 \section*{Exercises}
