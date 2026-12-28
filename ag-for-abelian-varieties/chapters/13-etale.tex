@@ -3,44 +3,45 @@
 
 \textbf{The problem.} Let $X$ be an abelian variety over a field $k$ and $n\geq1$. The map $[n]\colon X\to X$ is surjective, but $X(k)\to X(k)$ is usually not. Given $P\in X(k)$, the equation $nQ=P$ can be solved after a finite extension of $k$. So $[n]$ is ``locally surjective'', if a field extension counts as a covering. In the Zariski topology $\Spec k$ has only one non-empty open subset, so this makes no sense there. Grothendieck's idea is to change the meaning of ``covering''. Cohomology for the new coverings measures the failure of surjectivity on $k$-points. For $\Spec k$ it is Galois cohomology, and the resulting sequence is the Kummer sequence.
 
-The main results and their hypotheses are collected for revision in \cref{sec:exam}.
+\textbf{What we use.} For abelian varieties one needs only $H^0$ and $H^1$ of sheaves, and all $H^i$ of groups. Both have elementary definitions, by torsors and by cochains. We use these definitions, and so everything in the main line of this chapter is proved. The main results and their hypotheses are collected for revision in \cref{sec:exam}.
 
 \section{Grothendieck topologies}
 
-\begin{definition}
-A \emph{Grothendieck topology} on a category $\mathcal C$ with fibre products is a collection of families $\{U_i\to U\}$, called \emph{coverings}, such that
+\begin{definition}\label{def:site}
+Let $\mathcal C$ be a category. A \defn{Grothendieck topology} on $\mathcal C$ is a collection of families $\{U_i\to U\}_{i\in I}$ of morphisms, called \defn[covering]{coverings}, such that
 \begin{enumerate}
-\item isomorphisms are coverings;
-\item (base change) if $\{U_i\to U\}$ is a covering and $V\to U$ a morphism, then $\{U_i\times_UV\to V\}$ is a covering;
-\item (composition) if $\{U_i\to U\}$ and all $\{U_{ij}\to U_i\}$ are coverings, then so is $\{U_{ij}\to U\}$.
+\item every isomorphism $\{U'\iso U\}$ is a covering;
+\item (base change) if $\{U_i\to U\}$ is a covering and $V\to U$ a morphism, then the fibre products $U_i\times_UV$ exist and $\{U_i\times_UV\to V\}$ is a covering;
+\item (composition) if $\{U_i\to U\}$ and all $\{U_{ij}\to U_i\}_j$ are coverings, then so is $\{U_{ij}\to U\}_{i,j}$.
 \end{enumerate}
-A category with a topology is a \emph{site}. A presheaf $F\colon\mathcal C^{\mathrm{op}}\to\mathrm{Ab}$ is a \emph{sheaf} if for each covering
+A category with a Grothendieck topology is a \defn{site}.
+\end{definition}
+
+\begin{definition}\label{def:sheafsite}
+A \defn[presheaf on a site]{presheaf} (of sets, or of abelian groups) on a site is a functor $F\colon\mathcal C^{\mathrm{op}}\to\mathrm{Sets}$ (or to abelian groups). For $s\in F(U)$ and $V\to U$ we write $s|_V$ for the image in $F(V)$. $F$ is a \defn[sheaf on a site]{sheaf} if for each covering $\{U_i\to U\}$
 \[
-0\to F(U)\to\prod_iF(U_i)\rightrightarrows\prod_{i,j}F(U_i\times_UU_j)\qquad\text{is exact.}
+F(U)\to\prod_iF(U_i)\rightrightarrows\prod_{i,j}F(U_i\times_UU_j)
 \]
+is exact. This means: $F(U)\to\prod F(U_i)$ is injective, and its image consists of all families $(s_i)$ with $s_i|_{U_i\times_UU_j}=s_j|_{U_i\times_UU_j}$ for all $i,j$ (via the two projections).
 \end{definition}
 
-For open subsets $U_i\subset U$ we have $U_i\times_UU_j=U_i\cap U_j$, and this is the usual definition. The new feature is that $U_i\times_UU_i$ carries information: for $U=\Spec k$ and $U_1=\Spec K$ with $K/k$ finite Galois with group $G$,
+For open subsets $U_i\subset U$ we have $U_i\times_UU_j=U_i\cap U_j$, and this is the usual definition. The new feature is that already $U_i\times_UU_i$ carries information. Let $K/k$ be a finite Galois extension with group $G$. By \cref{freequotient} for $\Spec K\to\Spec k$ we have
 \begin{equation}\label{galcover}
-\Spec K\times_{\Spec k}\Spec K=\bigsqcup_{g\in G}\Spec K\qquad(\text{\cref{freequotient}}).
+\Spec K\times_{\Spec k}\Spec K=\bigsqcup_{g\in G}\Spec K,\qquad K\otimes_kK\iso\prod_{g\in G}K,\quad a\otimes b\mapsto(a\,g(b))_g .
 \end{equation}
-So the sheaf condition for $\Spec K\to\Spec k$ reads $F(k)=F(K)^G$. \emph{Galois invariance is a glueing condition.}
+The first projection is the identity on each copy of $\Spec K$, and the second one is given by $g\colon K\to K$ on the copy with index $g$. So the sheaf condition for $\Spec K\to\Spec k$ reads $F(k)=F(K)^G$. \emph{Galois invariance is a glueing condition.} (We write $F(A)$ for $F(\Spec A)$.)
 
-\begin{definition}
-Let $S$ be a scheme. On $S$-schemes one uses families $\{U_i\to U\}$ that are jointly surjective and consist of
-\begin{center}
-\begin{tabular}{@{}lll@{}}
-\toprule
-topology & $U_i\to U$ is & what becomes trivial locally\\
-\midrule
-Zariski & an open immersion & vector bundles\\
-étale & étale & smooth maps have sections; $u=t^n$, $n$ invertible\\
-fppf & flat, loc.\ of finite presentation & fppf maps have sections; $u=t^p$\\
-\bottomrule
-\end{tabular}
-\end{center}
-Each topology is finer than the previous one.
+\begin{definition}\label{def:topologies}
+Let $S$ be a locally noetherian scheme. A morphism $U'\to U$ is \emph{locally of finite type}, or \emph{locally étale}, if every point of $U'$ has an open neighbourhood that is of finite type, or étale, over $U$. Consider families $\{U_i\to U\}$ of morphisms of $S$-schemes such that $U$ is the union of the images of the $U_i$.
+\begin{enumerate}
+\item It is a \defn{Zariski covering} if all $U_i\to U$ are open immersions.
+\item It is an \defn{étale covering} if all $U_i\to U$ are locally étale.
+\item It is an \defn{fppf covering} (\emph{fidèlement plat, de présentation finie}) if all $U_i\to U$ are flat and locally of finite type.
+\end{enumerate}
+The \defn{fppf site} $S_{\mathrm{fppf}}$ is the category of all locally noetherian $S$-schemes with the fppf coverings. The \defn{étale site} $S_{\text{ét}}$ is the category of all locally étale $S$-schemes with the étale coverings.
 \end{definition}
+
+The axioms hold because flat, étale and finite type morphisms are stable under base change and composition, and so is surjectivity. Every Zariski covering is an étale covering, and every étale covering is an fppf covering. An fppf sheaf defines by restriction a sheaf on the étale site.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -59,193 +60,355 @@ Each topology is finer than the previous one.
 \end{tikzpicture}
 \end{center}
 
-\begin{theorem}\label{repsheaf}
-For every $S$-scheme $Z$ the functor $h_Z=\Hom_S(-,Z)$ is a sheaf for the fppf topology, hence also for the étale topology. In particular every commutative group scheme over $S$ is an fppf sheaf of abelian groups.
-\end{theorem}
+\begin{lemma}\label{sheafcheck}
+Let $F$ be a presheaf on $S_{\mathrm{fppf}}$. Suppose that $F$ satisfies the sheaf condition for Zariski coverings, and for every flat surjective morphism of finite type $W\to V$ between affine schemes. Then $F$ is an fppf sheaf.
+\end{lemma}
+\begin{plan}
+Flat morphisms are open. So over a small affine $V\subset U$ finitely many affine open pieces of the $U_i$ suffice, and their disjoint union $W$ is one affine scheme over $V$.
+\end{plan}
 \begin{proof}
-For one faithfully flat quasi-compact $U'\to U$ this is \cref{morphdescent}. Fppf morphisms are open \GWa{Thm.~14.35}. So a general fppf covering can be refined to a Zariski covering of $U$ by affines $V_j$, followed by one fppf morphism from an affine scheme to each $V_j$. For Zariski coverings the sheaf property is glueing of morphisms.
+Let $\{U_i\to U\}$ be an fppf covering and $s_i\in F(U_i)$ a family with $s_i=s_j$ on $U_i\times_UU_j$.
+
+Let $V\subset U$ be an affine open set. We call a scheme $W=\bigsqcup_{j=1}^rW_j$ \emph{admissible for $V$} if each $W_j$ is an affine open subset of some $U_{i(j)}$, is of finite type over $V$, maps into $V$, and if $W\to V$ is surjective. Admissible schemes exist: the images in $V$ of small affine open subsets of the $U_i$ are open (\cref{flatopen}) and cover $V$, and $V$ is quasi-compact. By the Zariski sheaf condition $F(W)=\prod F(W_j)$, so the $s_{i(j)}|_{W_j}$ define $s_W\in F(W)$. Its two pull-backs to $W\times_VW$ agree. By assumption there is a unique $s_V\in F(V)$ with $s_V|_W=s_W$. It does not depend on $W$: for two admissible schemes $W,W'$ the disjoint union $W\sqcup W'$ is admissible, and the element $s_V$ belonging to it restricts to $s_W$ and $s_{W'}$.
+
+If $V'\subset V$ is a smaller affine open set, then $s_V|_{V'}=s_{V'}$, because both restrict to the given sections on an admissible scheme for $V'$ made of affine open subsets of $W\times_VV'$. By the Zariski sheaf condition the $s_V$ glue to $s\in F(U)$. We have $s|_{U_i}=s_i$, because each small affine open $W_0\subset U_i$ over an affine $V$ is part of an admissible scheme. Finally $s$ is unique, since each $s|_V$ is.
 \end{proof}
 
-So $\Ga,\Gm,\mu_n,\alpha_p$, constant groups, $X$ and $X[n]$ are all objects of the same abelian category: sheaves on the fppf site. In this category one can form quotients and exact sequences without worrying about representability. A quasi-coherent sheaf $\cF$ on $S$ gives the sheaf $U\mapsto\Gamma(U,\cF_U)$, by \cref{fflat}.
+\begin{theorem}\label{repsheaf}
+\begin{enumerate}
+\item For every $S$-scheme $Z$ the functor $h_Z\colon U\mapsto Z(U)=\Hom_S(U,Z)$ is a sheaf on $S_{\mathrm{fppf}}$, hence also on $S_{\text{ét}}$. In particular every commutative group scheme over $S$ is an fppf sheaf of abelian groups.
+\item For a quasi-coherent sheaf $\cF$ on $S$ the functor $(u\colon U\to S)\mapsto\Gamma(U,u^*\cF)$ is a sheaf on $S_{\mathrm{fppf}}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We use \cref{sheafcheck}. (a) For Zariski coverings the sheaf condition is glueing of morphisms, and for $W\to V$ it is \cref{morphdescent}. (b) For Zariski coverings it is the sheaf property of $u^*\cF$, and for $\Spec B\to\Spec A$ it is \cref{fflat}.
+\end{proof}
+
+So $\Ga,\Gm,\mu_n,\alpha_p$, constant groups, $X$ and $X[n]$ are all objects of the same category: sheaves of abelian groups on the fppf site. For example $\Ga$ is the sheaf of (b) for $\cF=\OO_S$.
 
 \begin{wrong}
-\emph{Why the Zariski topology is not enough.} On an irreducible space every constant sheaf is flasque, so $H^i_{\mathrm{Zar}}(X,\Z/n)=0$ for $i>0$. A complex abelian variety is a torus with $H^1(X(\C),\Z/n)=(\Z/n)^{2g}$. The étale topology recovers this group.
+\emph{Why the Zariski topology is not enough.} On an irreducible space every constant sheaf is flasque, so $H^i(X,\Z/n)=0$ for $i>0$ in the Zariski topology. A complex abelian variety is a torus $\C^g/\Lambda$, with $H^1(X(\C),\Z/n)=(\Z/n)^{2g}$ in topology. The étale topology recovers this group, see \cref{h1av}.
 \end{wrong}
 
 \section{Exactness is local: the four basic sequences}
 
-A sequence $0\to F'\to F\xto fF''\to0$ of sheaves is exact if $F'(U)=\Ker(F(U)\to F''(U))$ for all $U$, and every $s\in F''(U)$ lifts to $F$ \emph{after passing to a covering}.
+\begin{definition}\label{def:exact}
+Let $f\colon F\to F''$ be a morphism of sheaves of abelian groups on a site. Its \emph{kernel} is the sheaf $U\mapsto\Ker(F(U)\to F''(U))$. $f$ is \defn[surjective morphism of sheaves]{surjective} if for every $U$ and $s\in F''(U)$ there is a covering $\{U_i\to U\}$ such that each $s|_{U_i}$ is in the image of $F(U_i)$. A sequence $0\to F'\to F\xto fF''\to0$ is \defn[exact sequence of sheaves]{exact} if $F'$ is the kernel of $f$ and $f$ is surjective.
+\end{definition}
 
 \begin{proposition}\label{fppfexact}
-Let $f\colon G\to H$ be a faithfully flat homomorphism, locally of finite presentation, of commutative group schemes over $S$, with kernel $N$. Then
-\[
-0\to N\to G\xto{f}H\to0
-\]
-is an exact sequence of fppf sheaves. If $f$ is smooth (for instance étale), it is also exact on the étale site.
+Let $f\colon G\to H$ be a homomorphism of commutative group schemes over $S$ with kernel $N$.
+\begin{enumerate}
+\item If $f$ is faithfully flat and locally of finite type, then $0\to N\to G\xto{f}H\to0$ is an exact sequence of fppf sheaves.
+\item If $f$ is surjective and étale, it is also an exact sequence of étale sheaves.
+\end{enumerate}
 \end{proposition}
 \begin{proof}
-Let $h\in H(U)$. Then $U'=U\times_{h,H}G\to U$ is a base change of $f$, hence an fppf covering, and the projection $U'\to G$ is a lift of $h|_{U'}$. (``The universal solution exists on the space of all solutions.'') If $f$ is smooth, then $U'\to U$ is smooth and surjective, and such a morphism has sections over an étale covering of $U$.
+$N$ is the kernel by definition. Let $h\in H(U)$. Then $U'=U\times_{h,H,f}G\to U$ is a base change of $f$, hence an fppf covering, and an étale covering in case (b). The projection $g\colon U'\to G$ satisfies $f(g)=h|_{U'}$. (The universal solution of $f(g)=h$ exists on the space of all solutions.)
 \end{proof}
+
+(It is enough in (b) that $f$ is smooth and surjective, because smooth surjective morphisms have sections locally for the étale topology \BLR{§2.2, Prop.~14}. We do not use this.)
 
 \begin{theorem}[The basic sequences]\label{basicseq}
 \begin{enumerate}
-\item \emph{(Kummer)} $0\to\mu_n\to\Gm\xto{\,x\mapsto x^n\,}\Gm\to0$ is exact for fppf, and for étale if $n$ is invertible on $S$.
-\item \emph{(Kummer for abelian varieties)} $0\to X[n]\to X\xto{\,[n]\,}X\to0$ is exact for fppf, for every $n\ne0$, and for étale if $n$ is invertible in $k$. More generally $0\to\Ker f\to X\to Y\to0$ is exact for every isogeny.
-\item \emph{(Artin--Schreier)} In characteristic $p$, $0\to\Z/p\to\Ga\xto{\,x\mapsto x^p-x\,}\Ga\to0$ is exact for étale.
-\item In characteristic $p$, $0\to\alpha_p\to\Ga\xto{\,x\mapsto x^p\,}\Ga\to0$ is exact for fppf, but not for étale.
+\item \emph{(Kummer)} $0\to\mu_n\to\Gm\xto{\,x\mapsto x^n\,}\Gm\to0$ is exact for the fppf topology, and for the étale topology if $n$ is invertible on $S$.
+\item \emph{(Kummer for abelian varieties)} Let $X$ be an abelian variety over $k$. Then $0\to X[n]\to X\xto{\,[n]\,}X\to0$ is exact for the fppf topology, for every $n\ne0$, and for the étale topology if $n$ is invertible in $k$. More generally $0\to\Ker f\to X\xto fY\to0$ is fppf exact for every isogeny $f$.
+\item \emph{(Artin--Schreier)} Over a scheme of characteristic $p$, $0\to\Z/p\to\Ga\xto{\,x\mapsto x^p-x\,}\Ga\to0$ is exact for the étale topology.
+\item Over a scheme of characteristic $p$, $0\to\alpha_p\to\Ga\xto{\,x\mapsto x^p\,}\Ga\to0$ is exact for the fppf topology, but in general not for the étale topology.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-In all cases check that the map is faithfully flat, and étale where claimed. (a) $\OO[t,t\inv]$ is free over $\OO[t^n,t^{-n}]$ with basis $1,\dots,t^{n-1}$, and $\Omega$ is generated by $dt$ with relation $nt^{n-1}dt=0$. So it is étale if $n$ is invertible. (b) \cref{degn,isogeny,netale}. (c) $\OO[t]$ is free over $\OO[t^p-t]$ and $d(t^p-t)=-dt$. (d) Similarly, but $d(t^p)=0$. An element $u$ of a field $k$ that is not a $p$-th power does not become one in a separable extension, so étale coverings do not help.
+We check that the maps are faithfully flat, and étale where claimed. It is enough to do this locally on $S=\Spec A$. (a) $A[t,t\inv]$ is free over $A[t^n,t^{-n}]$ with basis $1,t,\dots,t^{n-1}$, and its $\Omega$ over this subring is generated by $dt$ with the relation $nt^{n-1}dt=0$. So $\Omega=0$ if $n$ is invertible. (b) \cref{degn,isogeny,netale}. (c) $A[t]$ is free over $A[t^p-t]$ with basis $1,\dots,t^{p-1}$ and $d(t^p-t)=-dt$. The kernel is the subscheme $t^p-t=\prod_{a\in\F_p}(t-a)=0$, which is the constant group $\Z/p$. (d) $A[t]$ is free over $A[t^p]$. Let $S=\Spec k$ and suppose $u\in k$ is not a $p$-th power. If $u=v^p$ in a finite separable extension $K$ of $k$, then $k(v)/k$ is separable and purely inseparable, so $v\in k$, a contradiction. By \cref{etaleoverk} below every étale covering of $\Spec k$ consists of such $\Spec K$, so $u\in\Ga(k)$ does not lift étale-locally.
 \end{proof}
 
-\section{Sheaves on $\Spec k$ are Galois modules}\label{sec:galmod}
+\section{Étale sheaves over a field are Galois modules}\label{sec:galmod}
 
-Let $k_s$ be a separable closure of $k$ and $G_k=\Gal(k_s/k)=\varprojlim\Gal(K/k)$, with the profinite topology. A \emph{discrete $G_k$-module} is an abelian group $M$ with an action of $G_k$ such that every $m\in M$ is fixed by an open subgroup, i.e.\ $M=\bigcup_KM^{\Gal(k_s/K)}$.
+Let $k_s$ be a \defn{separable closure} of $k$, that is, the set of all elements of $\kbar$ that are separable over $k$.
+
+\begin{definition}\label{def:galmodule}
+\begin{enumerate}
+\item The \defn{absolute Galois group} of $k$ is $G_k=\Aut(k_s/k)=\varprojlim_K\Gal(K/k)$, where $K$ runs over the finite Galois extensions of $k$ in $k_s$. It has the topology for which the subgroups $\Gal(k_s/K)$ are a basis of neighbourhoods of $1$. It is a compact group.
+\item A \defn{profinite group} is an inverse limit of finite groups, with the topology defined in the same way. Finite groups (with the discrete topology) are an example.
+\item Let $G$ be a profinite group. A \defn{discrete $G$-module} is an abelian group $M$ with an action of $G$ by automorphisms, such that the stabiliser of every $m\in M$ is open. For $G=G_k$ this means $M=\bigcup_KM^{\Gal(k_s/K)}$.
+\end{enumerate}
+\end{definition}
+
+By Galois theory the open subgroups of $G_k$ are the groups $\Gal(k_s/K)$ for finite extensions $K\subset k_s$ of $k$, and $k_s^{G_k}=k$.
+
+\begin{lemma}\label{etaleoverk}
+Every scheme $U$ that is locally étale over $\Spec k$ is a disjoint union of schemes $\Spec K_i$ with $K_i/k$ finite separable. Every étale covering $\{U_i\to\Spec k\}$ has a refinement by one $\Spec K\to\Spec k$ with $K/k$ finite Galois: there is a $k$-morphism from $\Spec K$ to some $U_i$.
+\end{lemma}
+\begin{proof}
+Let $\Spec A\subset U$ be affine and étale over $k$. By definition $A\otimes_k\kbar$ is regular of dimension $0$ and of finite type. So $A$ is a finite-dimensional algebra (\cref{artin}), and $A\otimes_k\kbar\cong\kbar^r$. In particular $A$ is reduced, so $A=\prod K_i$ with finite field extensions $K_i$. If $K_i$ were not separable over $k$, there would be $a\in K_i$ whose minimal polynomial $f$ has a multiple root in $\kbar$. Then $k(a)\otimes_k\kbar=\kbar[T]/(f)$ would contain nilpotent elements. So all $K_i$ are separable. For the second claim choose a component $\Spec K_1$ of some $U_i$ and a finite Galois extension $K\supset K_1$ of $k$.
+\end{proof}
 
 \begin{theorem}\label{etalefield}
-$F\mapsto F(k_s):=\varinjlim_KF(\Spec K)$, over finite Galois $K/k$, is an equivalence between sheaves of abelian groups on the étale site of $\Spec k$ and discrete $G_k$-modules. Under it $\Gamma(\Spec k,F)=F(k_s)^{G_k}$.
+For a sheaf $F$ of abelian groups on $(\Spec k)_{\text{ét}}$ let $F(k_s):=\varinjlim_KF(K)$, where $K$ runs over the finite Galois extensions of $k$ in $k_s$. This is a discrete $G_k$-module, and $F\mapsto F(k_s)$ is an equivalence between sheaves of abelian groups on $(\Spec k)_{\text{ét}}$ and discrete $G_k$-modules. We have $F(K)=F(k_s)^{\Gal(k_s/K)}$ for every finite extension $K\subset k_s$, in particular $F(k)=F(k_s)^{G_k}$. A sequence of sheaves is exact if and only if the sequence of modules is exact.
 \end{theorem}
+\begin{plan}
+$F$ is determined by the groups $F(K)$, and by \eqref{galcover} these are the invariants of the module $F(k_s)$. Conversely a module $M$ defines the sheaf $U\mapsto\{G_k\text{-equivariant maps }U(k_s)\to M\}$.
+\end{plan}
 \begin{proof}
-Every étale $k$-scheme is a disjoint union of spectra of finite separable extensions $K$, so $F$ is determined by the $F(K)$. By \eqref{galcover}, for $K'/K$ Galois the sheaf condition says $F(K)=F(K')^{\Gal(K'/K)}$. So $F(K)=F(k_s)^{\Gal(k_s/K)}$, and $F$ is determined by the module $M=F(k_s)$. Conversely, for a discrete $M$ put $F(K)=M^{\Gal(k_s/K)}$ and $F(\bigsqcup\Spec K_i)=\prod F(K_i)$. This satisfies the sheaf condition for Galois coverings, and every étale covering of $\Spec K$ is refined by one of these.
+\emph{The module.} $\Gal(K/k)$ acts on $F(K)$, so $G_k$ acts on $M=F(k_s)$, and every element is fixed by some $\Gal(k_s/K)$. For finite extensions $K\subset K'$ in $k_s$ with $K'/K$ Galois, \eqref{galcover} and the sheaf condition for $\Spec K'\to\Spec K$ say that $F(K)\to F(K')$ is injective with image $F(K')^{\Gal(K'/K)}$. Passing to the limit over $K'$ we get $F(K)=M^{\Gal(k_s/K)}$.
+
+\emph{The inverse functor.} For a discrete $G_k$-module $M$ and a locally étale $k$-scheme $U$ let $F_M(U)$ be the group of $G_k$-equivariant maps $U(k_s)\to M$. This is a presheaf. For an étale covering $\{U_i\to U\}$ the map $\bigsqcup U_i(k_s)\to U(k_s)$ is surjective by \cref{etaleoverk}, and $(U_i\times_UU_j)(k_s)=U_i(k_s)\times_{U(k_s)}U_j(k_s)$. So a compatible family of equivariant maps on the $U_i(k_s)$ is the same as an equivariant map on $U(k_s)$, and $F_M$ is a sheaf. For $U=\Spec K$, $K\subset k_s$ finite over $k$, the set $U(k_s)$ of $k$-homomorphisms $K\to k_s$ is one $G_k$-orbit, and the stabiliser of the inclusion is $\Gal(k_s/K)$. So $F_M(K)=M^{\Gal(k_s/K)}$ and $F_M(k_s)=M$.
+
+\emph{Equivalence.} For a sheaf $F$ with module $M$ there is the morphism $F\to F_M$ that maps $s\in F(U)$ to the map $u\mapsto u^*s$. It is an isomorphism for $U=\Spec K$ by the first step, and then for all $U$, because both sides are sheaves and $U$ is a disjoint union of such spectra.
+
+\emph{Exactness.} Kernels correspond to kernels, since $M\mapsto M^H$ is left exact. If $F\to F''$ is surjective and $m\in F''(K)$, then $m$ lifts to $F(K')$ for some $K'\supset K$ by \cref{etaleoverk}. So $F(k_s)\to F''(k_s)$ is surjective. Conversely, if this holds, then every $m\in F''(K)$ lifts to an element of some $F(K')$.
 \end{proof}
 
-For a commutative group scheme $G$ locally of finite type over $k$ the module is $G(k_s)$.
+For a commutative group scheme $G$ locally of finite type over $k$ the module is $G(k_s)$, because every $k_s$-valued point is defined over a finite extension of $k$.
 
 \section{Group cohomology}
 
-Let $G$ be a group and $M$ a $G$-module. The functor $M\mapsto M^G$ is left exact, and $H^i(G,M)$ are its derived functors. Explicitly, they are the cohomology of the complex of cochains $C^i(G,M)=\{G^i\to M\}$ with
-\[
-(dm)(g)=gm-m,\qquad(dc)(g,h)=g\,c(h)-c(gh)+c(g),\ \dots
-\]
-So
+Let $G$ be a profinite group (for example a finite group) and $M$ a discrete $G$-module.
+
+\begin{definition}\label{def:groupcoh}
+For $i\geq0$ let $C^i(G,M)$ be the group of continuous maps $c\colon G^i\to M$, where $M$ has the discrete topology. ($C^0(G,M)=M$. If $G$ is finite, all maps are continuous.) The maps $d\colon C^i(G,M)\to C^{i+1}(G,M)$,
+\begin{align*}
+(dc)(g_1,\dots,g_{i+1})={}&g_1c(g_2,\dots,g_{i+1})+\sum_{j=1}^i(-1)^jc(g_1,\dots,g_jg_{j+1},\dots,g_{i+1})\\
+&+(-1)^{i+1}c(g_1,\dots,g_i),
+\end{align*}
+satisfy $d^2=0$. The elements of $\Ker d$ are the \defn[cocycle]{$i$-cocycles}, those of $\im d$ the \defn[coboundary]{$i$-coboundaries}, and $H^i(G,M)=\Ker d/\im d$ is the $i$-th \defn{group cohomology} of $G$ with coefficients in $M$.
+\end{definition}
+
+In low degrees $(dm)(g)=gm-m$ and $(dc)(g,h)=g\,c(h)-c(gh)+c(g)$. So
 \begin{align*}
 H^0(G,M)&=M^G,\\
-H^1(G,M)&=\{c\colon G\to M: c(gh)=c(g)+g\,c(h)\}/\{g\mapsto gm-m\}.
+H^1(G,M)&=\{c\colon G\to M\text{ continuous}: c(gh)=c(g)+g\,c(h)\}/\{g\mapsto gm-m\}.
 \end{align*}
-If $G$ acts trivially, $H^1(G,M)=\Hom(G,M)$. For profinite $G$ and discrete $M$ one takes \emph{continuous} cochains, and then $H^i(G,M)=\varinjlim_UH^i(G/U,M^U)$ over open normal $U$.
+If $G$ acts trivially on $M$, then $H^1(G,M)=\Hom_{\mathrm{cont}}(G,M)$.
+
+\begin{lemma}\label{colimgroup}
+$H^i(G,M)=\varinjlim_NH^i(G/N,M^N)$, where $N$ runs over the open normal subgroups of $G$.
+\end{lemma}
+\begin{proof}
+It is enough to show that $C^i(G,M)=\bigcup_NC^i(G/N,M^N)$, since direct limits are exact. A continuous $c\colon G^i\to M$ is locally constant. As $G^i$ is compact, $c$ has only finitely many values, and it is constant on the cosets of $N^i$ for a small enough $N$. We make $N$ smaller such that it fixes the finitely many values. Then $c$ is a map $(G/N)^i\to M^N$.
+\end{proof}
 
 \begin{proposition}[Long exact sequence]\label{lesgroup}
-A short exact sequence $0\to M'\to M\to M''\to0$ gives
+A short exact sequence $0\to M'\to M\to M''\to0$ of discrete $G$-modules gives a long exact sequence
 \[
 0\to M'^G\to M^G\to M''^G\xto{\,\delta\,}H^1(G,M')\to H^1(G,M)\to H^1(G,M'')\to H^2(G,M')\to\cdots
 \]
 where $\delta(m'')$ is the class of $g\mapsto gm-m$ for any lift $m\in M$ of $m''$.
 \end{proposition}
 \begin{proof}
-This is general homological algebra. We check $\delta$ by hand. $gm-m\in M'$ since $gm''=m''$. It is a cocycle: $ghm-m=(gm-m)+g(hm-m)$. A different lift $m+m'$ changes it by the coboundary $gm'-m'$. It is $0$ in $H^1$ if and only if $gm-m=gm'-m'$ for some $m'\in M'$, i.e.\ if $m-m'\in M^G$ lifts $m''$.
+The sequences $0\to C^i(G,M')\to C^i(G,M)\to C^i(G,M'')\to0$ are exact: a locally constant map to $M''$ lifts to a locally constant map to $M$, by choosing a lift of each value. The maps commute with $d$. A short exact sequence of complexes gives a long exact cohomology sequence, and $\delta$ is defined as follows: lift $m''\in\Ker(d)\subset C^0(G,M'')$ to $m\in C^0(G,M)$ and take $dm$, which lies in $C^1(G,M')$.
 \end{proof}
 
 \begin{proposition}\label{groupfacts}
-Let $G$ be finite.
 \begin{enumerate}
-\item $\#G$ kills $H^i(G,M)$ for $i>0$. So $H^i(G,M)=0$ if $\#G$ is invertible on $M$, and $H^i(G,M)$ is finite if $M$ is finitely generated.
-\item \emph{(Cyclic groups.)} If $G=\langle\sigma\rangle$ has order $n$ and $N=1+\sigma+\dots+\sigma^{n-1}$, then for $i\ge1$
+\item Let $G$ be finite. Then $\#G$ kills $H^i(G,M)$ for $i>0$. So $H^i(G,M)=0$ if multiplication by $\#G$ is bijective on $M$, and $H^i(G,M)$ is finite if $M$ is finitely generated as an abelian group.
+\item \emph{(Cyclic groups.)} Let $G=\langle\sigma\rangle$ be cyclic of order $n$ and $N=1+\sigma+\dots+\sigma^{n-1}$, as a map $M\to M$. Then
 \[
-H^{2i-1}(G,M)=\Ker(N)/(\sigma-1)M,\qquad H^{2i}(G,M)=M^G/NM .
+H^1(G,M)\cong\Ker(N)/(\sigma-1)M,\ c\mapsto c(\sigma),\qquad H^2(G,M)\cong M^G/NM .
 \]
-\item \emph{(Inflation--restriction.)} For a normal subgroup $H\subset G$ (also in the profinite case, $H$ closed)
+\item \emph{(Inflation and restriction.)} Let $H\subset G$ be a closed normal subgroup of a profinite group. Then
 \[
-0\to H^1(G/H,M^H)\to H^1(G,M)\to H^1(H,M)^{G/H}\to H^2(G/H,M^H)\to H^2(G,M)
+0\to H^1(G/H,M^H)\xto{\mathrm{inf}}H^1(G,M)\xto{\mathrm{res}}H^1(H,M)
 \]
-is exact.
+is exact. Here $\mathrm{inf}$ is the composition of cocycles with $G\to G/H$ and $M^H\subset M$, and $\mathrm{res}$ is restriction to $H$.
 \end{enumerate}
 \end{proposition}
+\begin{plan}
+(a) Average a cocycle over its last variable. (b) $H^1$: a cocycle is determined by its value at $\sigma$. $H^2$: embed $M$ into a module without cohomology and use the result for $H^1$. (c) Direct computation with cocycles.
+\end{plan}
 \begin{proof}
-(a) For $i=1$: sum $c(gh)=c(g)+g\,c(h)$ over $h\in G$. With $m=\sum_hc(h)$ we get $m=\#G\cdot c(g)+gm$, so $\#G\cdot c$ is the coboundary of $-m$. For $i>1$ sum over the last variable in the same way. If $M$ is finitely generated, $H^i(G,M)$ is finitely generated and torsion.
+(a) Let $c$ be an $i$-cocycle, $i\ge1$, and put $b(g_1,\dots,g_{i-1})=\sum_{h\in G}c(g_1,\dots,g_{i-1},h)$. Sum the equation $(dc)(g_1,\dots,g_i,h)=0$ over all $h\in G$. In the term $c(g_1,\dots,g_{i-1},g_ih)$ we may replace the summation variable $g_ih$ by $h$. The result is
+\[
+(db)(g_1,\dots,g_i)+(-1)^{i+1}\,\#G\cdot c(g_1,\dots,g_i)=0 .
+\]
+So $\#G\cdot c$ is a coboundary. If $\#G$ is bijective on $M$, it is bijective on $C^\bullet(G,M)$ and hence on $H^i(G,M)$. If $M$ is finitely generated, so is $C^i(G,M)=M^{(\#G)^i}$. Then $H^i(G,M)$ is a finitely generated group killed by $\#G$, so it is finite.
 
-(b) For $i=1$: a cocycle is determined by $c(\sigma)=m$, with $c(\sigma^j)=(1+\dots+\sigma^{j-1})m$. The only condition is $c(\sigma^n)=Nm=0$, and coboundaries are $m=(\sigma-1)m'$. In general use the periodic free resolution $\cdots\xto{N}\Z[G]\xto{\sigma-1}\Z[G]\to\Z\to0$.
+(b) \emph{$H^1$.} A cocycle $c$ satisfies $c(1)=0$ and $c(\sigma^j)=(1+\sigma+\dots+\sigma^{j-1})c(\sigma)$ for $j\geq1$. So it is determined by $m=c(\sigma)$, and $Nm=c(\sigma^n)=c(1)=0$. Conversely let $Nm=0$. Then $c(\sigma^j)=(1+\dots+\sigma^{j-1})m$ is well defined, as it depends only on $j$ modulo $n$, and it is a cocycle: $c(\sigma^i)+\sigma^ic(\sigma^j)=c(\sigma^{i+j})$. Coboundaries correspond to $m=(\sigma-1)m'$.
 
-(c) At $H^1(G,M)$: let $c|_H$ be a coboundary. Subtract a coboundary such that $c|_H=0$. Then $c(gh)=c(g)$ and $c(hg)=h\,c(g)$ for $h\in H$. By normality $hg=gh'$, so $h\,c(g)=c(g)$, and $c$ comes from $G/H\to M^H$. The rest is the Hochschild--Serre spectral sequence.
+\emph{A module without cohomology.} For any finite $G$ let $I=\{f\colon G\to M\}$ with the action $(gf)(x)=g\,f(g\inv x)$. The constant functions form a submodule isomorphic to $M$. We show $H^i(G,I)=0$ for $i\ge1$. The bijection $f\mapsto f'$, $f'(x)=x\,f(x\inv)$, takes the action to $(gf')(x)=f'(xg)$. We use this second description. Let $c$ be an $i$-cocycle with values in $I$. Put $b(g_1,\dots,g_{i-1})(x)=c(x,g_1,\dots,g_{i-1})(1)$. The equation $(dc)(x,g_1,\dots,g_i)(1)=0$ reads
+\[
+c(g_1,\dots,g_i)(x)=c(xg_1,g_2,\dots)(1)-c(x,g_1g_2,\dots)(1)+\dots\mp c(x,g_1,\dots,g_{i-1})(1),
+\]
+and the right hand side is $(db)(g_1,\dots,g_i)(x)$. So $c=db$.
+
+\emph{$H^2$.} Let $Q=I/M$. By \cref{lesgroup} $H^2(G,M)\cong H^1(G,Q)\cong\Ker(N|_Q)/(\sigma-1)Q$. For $q\in Q$ with $Nq=0$ choose a lift $f\in I$. Then $Nf\in M$, and it is invariant under $G$. A different lift $f+m$ changes $Nf$ by $Nm$. For $q\in(\sigma-1)Q$ we can choose $f\in(\sigma-1)I$, and $Nf=0$. So we get a homomorphism $\Ker(N|_Q)/(\sigma-1)Q\to M^G/NM$, $q\mapsto Nf$. \emph{Injective:} if $Nf=Nm$ with $m\in M$, then $N(f-m)=0$. As $H^1(G,I)=0$, $f-m\in(\sigma-1)I$, so $q\in(\sigma-1)Q$. \emph{Surjective:} let $m\in M^G$. Let $f(1)=m$ and $f(x)=0$ for $x\neq1$. Then $(gf)(x)=gf(g\inv x)$ is $gm=m$ for $x=g$ and $0$ otherwise, so $Nf$ is the constant function $m$.
+
+(c) \emph{inf is injective.} Let $c\colon G/H\to M^H$ be a cocycle with $c(g)=gm-m$ for all $g\in G$ and some $m\in M$. For $g\in H$ this gives $gm=m$, so $m\in M^H$ and $c$ is a coboundary for $G/H$. \emph{res $\circ$ inf $=0$} is clear. \emph{Exactness in the middle.} Let $c\colon G\to M$ be a cocycle whose restriction to $H$ is a coboundary. After subtracting a coboundary of $G$ we may assume $c|_H=0$. For $g\in G$, $h\in H$ we get $c(gh)=c(g)+g\,c(h)=c(g)$ and $c(hg)=c(h)+h\,c(g)=h\,c(g)$. As $H$ is normal, $hg=gh'$ with $h'\in H$, so $h\,c(g)=c(gh')=c(g)$. So $c$ is constant on the cosets of $H$ and has values in $M^H$.
 \end{proof}
 
 \begin{wrong}
-In (a), $\#G$ must be invertible on $M$: $H^1(\Z/p,\F_p)=\Hom(\Z/p,\F_p)\neq0$. This is why $p$-groups acting on $p$-torsion are the difficult case.
+In (a), $\#G$ must be invertible on $M$: $H^1(\Z/p,\F_p)=\Hom(\Z/p,\F_p)\neq0$ for the trivial action. This is why $p$-groups acting on $p$-torsion are the difficult case.
 \end{wrong}
 
 \section{Galois cohomology and Hilbert 90}
 
-Put $H^i(k,M)=H^i(G_k,M)$, and $H^i(k,G)=H^i(k,G(k_s))$ for a commutative group scheme $G$. By \cref{etalefield} this is the étale cohomology of $\Spec k$.
+\begin{definition}\label{def:galcoh}
+For a discrete $G_k$-module $M$ let $H^i(k,M)=H^i(G_k,M)$. For a commutative group scheme $G$ locally of finite type over $k$ let $H^i(k,G)=H^i(G_k,G(k_s))$. These groups are called \defn{Galois cohomology}.
+\end{definition}
+
+By \cref{colimgroup}, $H^i(k,G)=\varinjlim_KH^i(\Gal(K/k),G(K))$ over the finite Galois extensions $K/k$.
 
 \begin{theorem}[Hilbert 90]\label{h90}
-Let $K/k$ be finite Galois with group $G$. Then $H^1(G,K^\times)=0$ and $H^i(G,K)=0$ for all $i>0$. Hence $H^1(k,\Gm)=0$ and $H^i(k,\Ga)=0$ for $i>0$.
+Let $K/k$ be finite Galois with group $G$. Then $H^1(G,K^\times)=0$, and $H^i(G,K)=0$ for all $i>0$. Hence $H^1(k,\Gm)=0$ and $H^i(k,\Ga)=0$ for $i>0$.
 \end{theorem}
+\begin{plan}
+Average a cocycle with weights $h(a)$, $h\in G$, for a suitable $a\in K$. For $K^\times$ the average must be non-zero, for $K$ the sum of the weights must be $1$. Both are possible because the elements of $G$ are linearly independent as maps $K\to K$.
+\end{plan}
 \begin{proof}
-Let $c\colon G\to K^\times$ be a cocycle, $c_{gh}=c_g\,g(c_h)$. By Dedekind's theorem on the independence of characters there is $a\in K$ with $b=\sum_hc_h\,h(a)\ne0$. Then
+\emph{Linear independence} (Dedekind). Let $c_h\in K$ with $\sum_hc_hh(a)=0$ for all $a\in K$. The $K$-linear form $(z_h)\mapsto\sum c_hz_h$ on $\prod_GK$ vanishes on all elements $(b\,h(a))_h$, and by \eqref{galcover} these generate $\prod_GK$. So all $c_h$ are $0$.
+
+\emph{$K^\times$.} Let $c\colon G\to K^\times$ be a cocycle, written multiplicatively: $c_{gh}=c_g\,g(c_h)$. By linear independence there is $a\in K$ with $b=\sum_hc_h\,h(a)\ne0$. Then
 \[
 g(b)=\sum_hg(c_h)\,gh(a)=c_g\inv\sum_hc_{gh}\,gh(a)=c_g\inv b,
 \]
-so $c_g=b/g(b)=g(b\inv)/b\inv$ is a coboundary. For the additive group, choose $a\in K$ with $\tr(a)=1$, which exists because $K/k$ is separable. For $i=1$ and a cocycle $c$ put $b=\sum_hc(h)\,h(a)$. Then $g(b)=\sum_h\bigl(c(gh)-c(g)\bigr)gh(a)=b-c(g)$, so $c(g)=g(-b)-(-b)$. The same trick works for $i>1$ (equivalently, $K\cong k[G]$ is an induced module by the normal basis theorem). Now pass to the limit.
+so $c_g=b/g(b)=g(b\inv)/b\inv$ is a coboundary.
+
+\emph{$K$.} By linear independence $\tr=\sum_hh\colon K\to k$ is not $0$, and it is $k$-linear, so there is $a\in K$ with $\tr(a)=1$. Let $c$ be an $i$-cocycle with values in $K$, and put
+\[
+b(g_1,\dots,g_{i-1})=\sum_{h\in G}c(g_1,\dots,g_{i-1},h)\cdot(g_1\cdots g_{i-1}h)(a).
+\]
+Multiply the equation $(dc)(g_1,\dots,g_i,h)=0$ by $(g_1\cdots g_ih)(a)$ and sum over $h$. The first term is $g_1$ applied to a summand of $b(g_2,\dots,g_i)$, in the middle terms the product $g_1\cdots g_ih$ is not changed, and in the last but one we replace $g_ih$ by $h$. The result is
+\[
+(db)(g_1,\dots,g_i)+(-1)^{i+1}c(g_1,\dots,g_i)\cdot(g_1\cdots g_i)(\tr(a))=0 .
+\]
+As $\tr(a)=1$, $c$ is a coboundary. The statements for $k$ follow from \cref{colimgroup}.
 \end{proof}
 
 \begin{theorem}[Kummer theory]\label{kummer}
-Let $n$ be invertible in $k$. Then $k^\times/(k^\times)^n\cong H^1(k,\mu_n)$, where $a$ corresponds to the cocycle $\sigma\mapsto\sigma(\alpha)/\alpha$ with $\alpha^n=a$. If $\mu_n\subset k$, then
+Let $n$ be invertible in $k$.
 \begin{enumerate}
-\item $k^\times/(k^\times)^n\cong\Hom_{\mathrm{cont}}(G_k,\mu_n)$, and every cyclic extension of $k$ of degree dividing $n$ is $k(\sqrt[n]a)$ for some $a$;
-\item for a subgroup $(k^\times)^n\subset\Delta\subset k^\times$ and $K=k(\sqrt[n]\Delta)$, the pairing
+\item $k^\times/(k^\times)^n\cong H^1(k,\mu_n)$, where $a$ corresponds to the cocycle $\sigma\mapsto\sigma(\alpha)/\alpha$ for any $\alpha\in k_s$ with $\alpha^n=a$.
+\item Let $\mu_n(k_s)\subset k$. Then $k^\times/(k^\times)^n\cong\Hom_{\mathrm{cont}}(G_k,\mu_n)$. Every finite abelian extension $K/k$ whose Galois group is killed by $n$ is of the form $K=k(\sqrt[n]\Delta)$ with $\Delta=\{a\in k^\times:a\text{ is an $n$-th power in }K\}$.
+\item Let $\mu_n(k_s)\subset k$ and let $\Delta$ be a group with $(k^\times)^n\subset\Delta\subset k^\times$ and $\Delta/(k^\times)^n$ finite. Then $K=k(\sqrt[n]\Delta)$, the field generated by all $n$-th roots of elements of $\Delta$, is a finite abelian extension of $k$, and the pairing
 \[
 \Gal(K/k)\times\Delta/(k^\times)^n\to\mu_n,\qquad(\sigma,a)\mapsto\sigma(\sqrt[n]a)/\sqrt[n]a
 \]
-is perfect. In particular $K/k$ is finite if and only if $\Delta/(k^\times)^n$ is.
+is \defn[perfect pairing]{perfect}: it identifies each group with the group of homomorphisms from the other one to $\mu_n$. In particular $[K:k]=\#\Delta/(k^\times)^n$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-The long exact sequence of $1\to\mu_n\to k_s^\times\xto nk_s^\times\to1$ is
+(a) For $a\in k_s^\times$ the polynomial $T^n-a$ is separable, as $n$ is invertible, so $x\mapsto x^n$ is surjective on $k_s^\times$. The long exact sequence (\cref{lesgroup}) of $1\to\mu_n(k_s)\to k_s^\times\xto nk_s^\times\to1$ is
 \[
-k^\times\xto{n}k^\times\xto{\ \delta\ }H^1(k,\mu_n)\to H^1(k,\Gm)=0 .
+k^\times\xto{n}k^\times\xto{\ \delta\ }H^1(k,\mu_n)\to H^1(k,\Gm)=0 ,
 \]
-(The map $n$ is surjective on $k_s^\times$, since $T^n-a$ is separable.) If $\mu_n\subset k$, the action on $\mu_n$ is trivial and $H^1=\Hom$. A cyclic extension $K/k$ with an injection $\Gal(K/k)\hookrightarrow\mu_n$ gives a homomorphism $G_k\to\mu_n$, which is $\sigma\mapsto\sigma(\alpha)/\alpha$ for some $\alpha$ with $\alpha^n=a\in k$. Its kernel fixes exactly $k(\alpha)$, so $K=k(\alpha)$. For (b): $\sigma$ acting trivially on all $\sqrt[n]a$ is the identity on $K$, and $a\in\Delta$ with $\sigma(\sqrt[n]a)=\sqrt[n]a$ for all $\sigma$ is an $n$-th power in $k$. So both kernels are trivial. For finite groups this means perfect, and the general case is a limit.
+with the last group $0$ by \cref{h90}.
+
+(b) If $\mu_n(k_s)\subset k$, then $G_k$ acts trivially on $\mu_n$, and $H^1$ is $\Hom_{\mathrm{cont}}$. Let $K/k$ be as in the statement and $\Gamma=\Gal(K/k)$. Then $k(\sqrt[n]\Delta)\subset K$. If this inclusion is proper, there is $\sigma\neq1$ in $\Gamma$ that is trivial on $k(\sqrt[n]\Delta)$. As $\Gamma$ is a finite abelian group killed by $n$, there is a homomorphism $\chi\colon\Gamma\to\mu_n$ with $\chi(\sigma)\neq1$. The composition $G_k\to\Gamma\to\mu_n$ is of the form $\tau\mapsto\tau(\alpha)/\alpha$ with $\alpha^n=a\in k^\times$, by (a). It is trivial on $\Gal(k_s/K)$, so $\alpha\in K$ and $a\in\Delta$. But $\sigma(\alpha)/\alpha=\chi(\sigma)\neq1$, a contradiction.
+
+(c) $K$ is generated by finitely many roots, since $\sqrt[n]{a b^n}=b\sqrt[n]a$ up to $\mu_n\subset k$. It contains all conjugates $\zeta\sqrt[n]a$, so it is Galois over $k$. Let $\Gamma=\Gal(K/k)$. The expression $\sigma(\sqrt[n]a)/\sqrt[n]a$ does not depend on the choice of the root and is multiplicative in $\sigma$, because $\sigma$ fixes $\mu_n$. If $\sigma$ pairs trivially with all of $\Delta$, it fixes $K$, so $\sigma=1$. So $\Gamma\hookrightarrow\Hom(\Delta/(k^\times)^n,\mu_n)$, and $\Gamma$ is abelian and killed by $n$. If $a\in\Delta$ pairs trivially with $\Gamma$, then $\sqrt[n]a\in k$. So $\Delta/(k^\times)^n\hookrightarrow\Hom(\Gamma,\mu_n)$. A finite abelian group $A$ killed by $n$ satisfies $\#\Hom(A,\mu_n)=\#A$, because $\mu_n$ is cyclic of order $n$. So both injections are between groups of the same order, and they are bijective.
 \end{proof}
 
 \begin{wrong}
-\emph{Without $\mu_n\subset k$}, $k(\sqrt[n]a)$ need not be Galois: $\Q(\sqrt[3]2)$. The isomorphism with $H^1(k,\mu_n)$ still holds, but a class in $H^1$ is now not a homomorphism. \emph{If $p\mid n$}, then $H^1(k,\mu_p(k_s))=0$ because $\mu_p(k_s)=1$, although $k^\times/(k^\times)^p$ can be large. The correct group is $H^1_{\mathrm{fppf}}(k,\mu_p)=k^\times/(k^\times)^p$. Cyclic extensions of degree $p$ in characteristic $p$ come from Artin--Schreier: $H^1(k,\Z/p)=k/\{x^p-x\}$.
+\emph{Without $\mu_n\subset k$}, $k(\sqrt[n]a)$ need not be Galois: $\Q(\sqrt[3]2)$. The isomorphism (a) still holds, but a class in $H^1(k,\mu_n)$ is now not a homomorphism. \emph{If $n=p$ is the characteristic}, then $H^1(k,\mu_p(k_s))=0$ because $\mu_p(k_s)=1$, although $k^\times/(k^\times)^p$ can be large. The correct group is $H^1_{\mathrm{fppf}}(k,\mu_p)=k^\times/(k^\times)^p$, see \cref{h1mun}. Cyclic extensions of degree $p$ in characteristic $p$ come from the Artin--Schreier sequence: by \cref{basicseq}(c) and \cref{h90}, $H^1(k,\Z/p)=k/\{x^p-x:x\in k\}$.
 \end{wrong}
 
-\section{Cohomology of sheaves and torsors}
+\section{\texorpdfstring{Torsors and $H^1$}{Torsors and H1}}
 
-On each site the category of sheaves of abelian groups has enough injectives, and $H^i_\tau(S,F)$ are the derived functors of $F\mapsto F(S)$, for $\tau=\mathrm{Zar},\text{ét},\mathrm{fppf}$. The group $H^1$ has a geometric meaning.
+Let $\tau$ be the Zariski, étale or fppf topology on $S$, and let $F$ be a sheaf of abelian groups for $\tau$. A family $\{T_i\to S\}$ is a covering if and only if $\{\bigsqcup T_i\to S\}$ is one (for the Zariski topology we also allow these disjoint unions), and $F(\bigsqcup T_i)=\prod F(T_i)$. So we may work with coverings $T\to S$ by one morphism. For a covering $T\to S$ and $a\in F(T\times_ST)$ we write $a(t_1,t_2)$ for $a$, and $a(t_2,t_3)$ etc.\ for its pull-backs to $T\times_ST\times_ST$. This is just the notation of $T'$-valued points.
 
-\begin{definition}
-Let $G$ be a commutative group scheme over $S$. A \emph{$G$-torsor} over $S$ is an $S$-scheme (or a sheaf) $P$ with an action of $G$ such that for some covering $S'\to S$ there is a $G$-equivariant isomorphism $P_{S'}\cong G_{S'}$. Equivalently: $P$ has a section locally, and $G\times P\to P\times P$, $(g,x)\mapsto(x,gx)$, is an isomorphism.
+\begin{definition}\label{def:torsor}
+An \defn[torsor]{$F$-torsor} over $S$ is a sheaf of sets $P$ with an action $F\times P\to P$, $(a,x)\mapsto x+a$, such that
+\begin{enumerate}
+\item for each $U$ with $P(U)\neq\varnothing$ the group $F(U)$ acts simply transitively on $P(U)$;
+\item there is a covering $T\to S$ with $P(T)\neq\varnothing$. We say that $T$ \emph{trivialises} $P$.
+\end{enumerate}
+A morphism of torsors is a morphism of sheaves that commutes with the action. $H^1_\tau(S,F)$ is the set of isomorphism classes of $F$-torsors over $S$. The \defn{trivial torsor} is $P=F$ with the action by addition.
+\end{definition}
+
+A morphism of torsors $P\to P'$ is always an isomorphism: over a covering that trivialises $P$ it is a morphism $F\to F$ of the form $a\mapsto a+a_0$. For $s\in P(S)$ the map $F\to P$, $a\mapsto s+a$, is an isomorphism. So \emph{a torsor is trivial if and only if it has a section over $S$.}
+
+\begin{definition}\label{def:cechcocycle}
+Let $T\to S$ be a covering. Let $Z^1(T/S,F)$ be the group of all $c\in F(T\times_ST)$ with
+\begin{equation}\label{cocycle}
+c(t_1,t_3)=c(t_1,t_2)+c(t_2,t_3),
+\end{equation}
+and $B^1(T/S,F)$ the subgroup of all $c(t_1,t_2)=b(t_2)-b(t_1)$ with $b\in F(T)$. The \defn{Čech cohomology group} of the covering is $\Hc^1(T/S,F)=Z^1(T/S,F)/B^1(T/S,F)$.
 \end{definition}
 
 \begin{theorem}\label{torsorsh1}
-$H^1_\tau(S,G)$ is the group of isomorphism classes of (sheaf) $G$-torsors that are locally trivial for $\tau$. A torsor is trivial if and only if it has a section over $S$.
+\begin{enumerate}
+\item $\Hc^1(T/S,F)$ is in bijection with the set of isomorphism classes of $F$-torsors that are trivialised by $T$. The torsor $P$ corresponds to the class of the cocycle $c$ with $s(t_2)=s(t_1)+c(t_1,t_2)$, for any $s\in P(T)$.
+\item For a morphism $T'\to T$ of coverings of $S$ the pull-back $\Hc^1(T/S,F)\to\Hc^1(T'/S,F)$ corresponds to the inclusion of sets of torsors. So $H^1_\tau(S,F)=\varinjlim_T\Hc^1(T/S,F)$ is an abelian group.
+\item Let $S=\Spec k$ and $T=\Spec K$ with $K/k$ finite Galois with group $G$. Then $\Hc^1(T/S,F)=H^1(G,F(K))$. So $H^1_{\text{ét}}(\Spec k,F)=H^1(k,F(k_s))$. The class of a torsor $P$ is given by $g(s)=s+c_g$ for any $s\in P(K)$.
+\end{enumerate}
 \end{theorem}
-\begin{proof}[Proof via cocycles]
-A section $s\in P(S)$ gives $G\iso P$, $g\mapsto gs$. In general choose a covering $S'\to S$ and $s\in P(S')$. On $S'\times_SS'$ the two pull-backs differ by a unique $c\in G(S'\times_SS')$: $p_2^*s=c\cdot p_1^*s$. It satisfies the cocycle condition on the triple product, and another choice of $s$ changes $c$ by a coboundary. Conversely, by descent for sheaves a cocycle glues $G_{S'}$ to a torsor. This identifies the torsors that are trivial over $S'$ with the Čech group $\check H^1(S'/S,G)$, and in every topology $H^1=\varinjlim\check H^1$. For $S=\Spec k$ and $S'=\Spec K$, by \eqref{galcover} $c$ is a function $\Gal(K/k)\to G(K)$, and we get the cocycles of group cohomology: $\sigma(s)=c_\sigma s$.
+\begin{plan}
+The difference of the two pull-backs of a local section is a cocycle. Conversely a cocycle $c$ defines a torsor $P_c$: its sections are the ``functions $x$ on $T$ with $x(t_2)=x(t_1)-c(t_1,t_2)$''.
+\end{plan}
+\begin{proof}
+(a) Let $P$ be a torsor and $s\in P(T)$. As $F(T\times_ST)$ acts simply transitively on $P(T\times_ST)$, there is a unique $c$ with $s(t_2)=s(t_1)+c(t_1,t_2)$. Comparing $s(t_1),s(t_2),s(t_3)$ on the triple product we get \eqref{cocycle}. Another section is $s+b$ with $b\in F(T)$, and it changes $c$ by $b(t_2)-b(t_1)$. So the class of $c$ depends only on the isomorphism class of $P$. If $P$ and $P'$ have the same class, we can choose $s\in P(T)$, $s'\in P'(T)$ with the same cocycle. Then $s+a\mapsto s'+a$ is an isomorphism over $T$ whose two pull-backs to $T\times_ST$ agree. So it descends to an isomorphism $P\to P'$, because $P$ and $P'$ are sheaves.
+
+Conversely let $c\in Z^1(T/S,F)$. For $U\to S$ put
+\[
+P_c(U)=\{x\in F(U\times_ST):\ x(u,t_2)=x(u,t_1)-c(t_1,t_2)\text{ on }U\times_ST\times_ST\}.
+\]
+This is a sheaf, since $F$ is one. $F(U)$ acts on $P_c(U)$ by addition. The difference $a=x-y$ of two elements of $P_c(U)$ satisfies $a(u,t_1)=a(u,t_2)$, so it comes from a unique element of $F(U)$ by the sheaf condition for the covering $U\times_ST\to U$. So (a) of the definition holds. For $U=T$ the element $s(u,t)=-c(u,t)$ is in $P_c(T)$ by \eqref{cocycle}. So $P_c$ is a torsor trivialised by $T$. Its cocycle is $s(u_2,t)-s(u_1,t)=c(u_1,t)-c(u_2,t)=c(u_1,u_2)$.
+
+(b) If $s\in P(T)$ has the cocycle $c$, then $s|_{T'}$ has the cocycle $c|_{T'\times_ST'}$. So the maps are compatible, and they are injective homomorphisms. Two coverings $T_1,T_2$ have the common refinement $T_1\times_ST_2$. So the set of all classes is the directed union of the groups $\Hc^1(T/S,F)$.
+
+(c) By \eqref{galcover} an element $c\in F(T\times_ST)=\prod_gF(K)$ is a function $g\mapsto c_g$, and the two pull-backs of $b\in F(K)$ are $(b)_g$ and $(g(b))_g$. In the same way $T\times_ST\times_ST=\bigsqcup_{g,h}\Spec K$ by $a\otimes b\otimes d\mapsto(a\,g(b)\,gh(d))_{g,h}$. On the component $(g,h)$ the pull-backs $c(t_1,t_2)$, $c(t_1,t_3)$, $c(t_2,t_3)$ are $c_g$, $c_{gh}$ and $g(c_h)$. So \eqref{cocycle} is $c_{gh}=c_g+g(c_h)$. For the last claim use that the $\Spec K$ are cofinal among all étale coverings (\cref{etaleoverk}), and \cref{colimgroup}.
+\end{proof}
+
+\begin{theorem}[Long exact sequence]\label{lestorsor}
+Let $0\to F'\to F\xto fF''\to0$ be an exact sequence of sheaves of abelian groups for $\tau$. There is an exact sequence
+\[
+0\to F'(S)\to F(S)\to F''(S)\xto{\ \delta\ }H^1_\tau(S,F')\to H^1_\tau(S,F)\to H^1_\tau(S,F'').
+\]
+For $s\in F''(S)$ the class $\delta(s)$ is the torsor $f\inv(s)$ of local lifts of $s$: $U\mapsto\{x\in F(U):f(x)=s|_U\}$.
+\end{theorem}
+\begin{proof}
+Exactness at $F'(S)$ and $F(S)$ is clear. $f\inv(s)$ is an $F'$-torsor: $F'(U)$ acts simply transitively on the lifts of $s|_U$, if there are any, and lifts exist locally. In terms of cocycles: choose $T$ and a lift $x\in F(T)$ of $s$. Then $\delta(s)$ is the class of $x(t_2)-x(t_1)\in F'(T\times_ST)$. So $\delta$ is a homomorphism.
+
+\emph{At $F''(S)$:} $f\inv(s)$ is trivial if and only if it has a section over $S$, i.e.\ $s$ lifts to $F(S)$.
+
+\emph{At $H^1(F')$:} the image of $\delta(s)$ in $H^1(S,F)$ is the class of the coboundary $x(t_2)-x(t_1)$. Conversely let $c'\in Z^1(T/S,F')$ become a coboundary in $F$, after refining $T$: $c'=x(t_2)-x(t_1)$ with $x\in F(T)$. Then $f(x)\in F''(T)$ has equal pull-backs to $T\times_ST$, so it comes from $s\in F''(S)$, and $\delta(s)$ is the class of $c'$.
+
+\emph{At $H^1(F)$:} the composition is $0$. Let $c\in Z^1(T/S,F)$ and suppose $f(c)=b''(t_2)-b''(t_1)$ with $b''\in F''(T)$, after refining $T$. After refining $T$ again there is $b\in F(T)$ with $f(b)=b''$. Then $c(t_1,t_2)-b(t_2)+b(t_1)$ is in the same class as $c$ and has values in $F'$.
 \end{proof}
 
 \begin{example}\label{torsorex}
 \begin{enumerate}
-\item An isogeny $f\colon X\to Y$ is a $\Ker f$-torsor over $Y$ (\cref{torsor}). Its fibre over $P\in Y(k)$ is the $\Ker f$-torsor $f\inv(P)$ over $k$, and it is trivial if and only if $P\in f(X(k))$. The map $P\mapsto[f\inv(P)]$ is the connecting homomorphism $Y(k)\to H^1(k,\Ker f)$.
-\item $\{x^n=a\}$ is the $\mu_n$-torsor over $k$ that corresponds to $a\in k^\times/(k^\times)^n$.
-\item A smooth complete curve $C$ of genus $1$ over $k$ is a torsor under its Jacobian $E$. It is trivial if and only if $C(k)\neq\varnothing$. Selmer's curve $3x^3+4y^3+5z^3=0$ over $\Q$ is a non-trivial torsor, although it has points over $\R$ and all $\Q_p$.
+\item Let $f\colon X\to Y$ be an isogeny of abelian varieties over $k$. For $P\in Y(k)$ the class $\delta(P)$ is the $\Ker f$-torsor $f\inv(P)$. It is trivial if and only if $P\in f(X(k))$.
+\item $U\mapsto\{x\in\Gamma(U,\OO_U):x^n=a\}$ is the $\mu_n$-torsor over $k$ that corresponds to $a\in k^\times/(k^\times)^n$.
 \end{enumerate}
 \end{example}
 
 \begin{theorem}[Comparison]\label{comparison}
+Let $S$ be a locally noetherian scheme.
 \begin{enumerate}
-\item For a quasi-coherent sheaf, $H^i_{\mathrm{Zar}}(S,\cF)=H^i_{\text{ét}}(S,\cF)=H^i_{\mathrm{fppf}}(S,\cF)$.
-\item \emph{(Hilbert 90, general form.)} $H^1_{\mathrm{Zar}}(S,\Gm)=H^1_{\text{ét}}(S,\Gm)=H^1_{\mathrm{fppf}}(S,\Gm)=\Pic(S)$.
-\item Let $G$ be a smooth commutative group scheme over $S$, for example quasi-projective. Then $H^i_{\text{ét}}(S,G)=H^i_{\mathrm{fppf}}(S,G)$ for all $i$.
+\item $H^1_{\mathrm{Zar}}(S,\Gm)=H^1_{\text{ét}}(S,\Gm)=H^1_{\mathrm{fppf}}(S,\Gm)=\Pic(S)$.
+\item $H^1_{\mathrm{Zar}}(S,\Ga)=H^1_{\text{ét}}(S,\Ga)=H^1_{\mathrm{fppf}}(S,\Ga)=H^1(S,\OO_S)$. If $S$ is affine, these groups are $0$.
 \end{enumerate}
 \end{theorem}
+\begin{plan}
+A $\Gm$-cocycle for a covering $T\to S$ is a descent datum on $\OO_T$, so it defines a line bundle on $S$, and this is trivial already for a Zariski covering. A $\Ga$-cocycle over an affine scheme is a coboundary, because the Amitsur complex is exact.
+\end{plan}
 \begin{proof}
-(a) For $S=\Spec A$ and $A\to B$ faithfully flat, the complex $0\to M\to M\otimes B\to M\otimes B\otimes B\to\cdots$ is exact: this is the continuation of \cref{fflat}, with the same proof. So Čech cohomology of affines vanishes, and this gives the claim by the usual spectral sequence argument. (b) An fppf $\Gm$-torsor is a descent datum for the trivial line bundle, hence a line bundle on $S$ by \cref{sheafdescent}, and this is Zariski-locally trivial. For $S=\Spec k$ we get \cref{h90} again. (c) is a theorem of Grothendieck, see Milne, \emph{Étale Cohomology}, Ch.~III, §3. For $i=1$: a torsor under a smooth group is smooth over $S$ by descent, so it has sections étale-locally.
+(a) To a line bundle $L$ on $S$ we associate the fppf sheaf $P_L$ whose sections over $u\colon U\to S$ are the isomorphisms $\OO_U\to u^*L$. It is a sheaf by \cref{repsheaf}(b), and a $\Gm$-torsor that is trivialised by a Zariski covering. $L$ is trivial if and only if $P_L$ has a section over $S$, and $L\mapsto P_L$ is a homomorphism (compare cocycles). So $\Pic(S)\to H^1_\tau(S,\Gm)$ is injective for all $\tau$. We show that it is surjective for fppf. Then it is so for the other topologies, because $H^1_{\mathrm{Zar}}\subset H^1_{\text{ét}}\subset H^1_{\mathrm{fppf}}$. Let $P$ be an fppf torsor. As in the proof of \cref{sheafcheck}, $S$ is covered by affine open sets $V$ with an affine $W\to V$, flat, surjective and of finite type, such that $P(W)\neq\varnothing$. The cocycle $c\in\Gamma(W\times_VW,\OO)^\times$ of $P|_V$ is a descent datum on $\OO_W$, and \eqref{cocycle} is the cocycle condition. By \cref{sheafdescent} it defines a line bundle $L_V$ on $V$ with an isomorphism $\OO_W\cong L_V|_W$ that has (up to the sign of the exponent, which we fix by replacing $L_V$ by its inverse) the cocycle $c$. So $P|_V\cong P_{L_V}$. As $L_V$ is trivial on a Zariski covering of $V$, $P$ is trivial on a Zariski covering of $S$. So $P$ is given by a cocycle for this covering, i.e.\ by a line bundle on $S$ (\cref{pich1prop}).
+
+(b) Let $S=\Spec A$ be affine and $P$ an fppf $\Ga$-torsor. By quasi-compactness it is trivialised by an affine $T=\Spec B$ that is faithfully flat of finite type over $S$. Its cocycle is an element $c\in B\otimes_AB$, and \eqref{cocycle} says that $d(c)=0$ in the Amitsur complex for $M=A$. By \cref{fflat} $c=d(b)$ with $b\in B$, so $c$ is a coboundary and $P$ is trivial. For general $S$ it follows that every fppf $\Ga$-torsor is trivial on every affine open set. So it is trivialised by a Zariski covering, and the three groups agree. For an affine open cover $\cU$ of $S$ we have $H^1_{\mathrm{Zar}}(S,\Ga)=\Hc^1(\cU,\OO_S)$. For separated noetherian $S$ this is $H^1(S,\OO_S)$ by \cref{cech}, and in general see \Hart{Ex.~III.4.4}.
 \end{proof}
 
-\section{Kummer theory on a variety, and $H^1$ of an abelian variety}
+For $S=\Spec k$ we get \cref{h90} for $i=1$ again: $\Pic(\Spec k)=0$ and $H^1(\Spec k,\OO)=0$.
+
+\begin{remark}[Higher cohomology]\label{highercoh}
+The groups $H^i_\tau(S,F)$ for all $i\geq0$ are defined as the derived functors of $F\mapsto F(S)$. This is possible because sheaves of abelian groups on a site form an abelian category with enough injective objects [Stacks, Tag 01DP]. For $i=1$ one gets the group defined above [Stacks, Tag 03AG]. For $i\geq0$ and smooth commutative quasi-projective group schemes the étale and fppf cohomology groups agree (Grothendieck, see [Mil1, Ch.~III, Thm.~3.9]). We do not use higher cohomology of sheaves.
+\end{remark}
+
+\section{\texorpdfstring{Kummer theory on a variety, and $H^1$ of an abelian variety}{Kummer theory on a variety, and H1 of an abelian variety}}
 
 \begin{theorem}\label{h1mun}
-For every scheme $S$ and $n\ge1$ there is an exact sequence
+For every locally noetherian scheme $S$ and $n\ge1$ there is an exact sequence
 \[
 0\to\Gamma(S,\OO_S)^\times/n\to H^1_{\mathrm{fppf}}(S,\mu_n)\to\Pic(S)[n]\to0,
 \]
 and one may replace fppf by étale if $n$ is invertible on $S$. If $X$ is a complete variety over $k=\kbar$, then $H^1_{\mathrm{fppf}}(X,\mu_n)=\Pic(X)[n]$.
 \end{theorem}
 \begin{proof}
-Take the long exact sequence of the Kummer sequence and use $H^1(S,\Gm)=\Pic(S)$. If $X$ is complete over $\kbar$, then $\Gamma(X,\OO_X)^\times=\kbar^\times$ is $n$-divisible.
+\cref{lestorsor} for the Kummer sequence, with $H^1(S,\Gm)=\Pic(S)$, is
+\[
+\Gamma(S,\OO_S)^\times\xto n\Gamma(S,\OO_S)^\times\to H^1(S,\mu_n)\to\Pic(S)\xto n\Pic(S).
+\]
+If $X$ is complete over $k=\kbar$, then $\Gamma(X,\OO_X)^\times=k^\times$, and every element of $k$ has an $n$-th root.
 \end{proof}
 
 Concretely, a $\mu_n$-torsor is a line bundle $L$ with an isomorphism $L^n\cong\OO_S$. If $D$ is a divisor with $nD=\dv(f)$, it is the covering obtained by adjoining $\sqrt[n]f$.
@@ -253,97 +416,173 @@ Concretely, a $\mu_n$-torsor is a line bundle $L$ with an isomorphism $L^n\cong\
 \begin{theorem}\label{h1av}
 Let $X$ be an abelian variety of dimension $g$ over $k=\kbar$ and $n$ invertible in $k$. Then
 \[
-H^1_{\text{ét}}(X,\mu_n)=\Pic(X)[n]=X^\vee[n]\cong\Hom(X[n],\mu_n)\cong(\Z/n)^{2g} .
+H^1_{\text{ét}}(X,\mu_n)=\Pic(X)[n]=X^\vee[n](k)=\Ker\bigl([n]^*\colon\Pic(X)\to\Pic(X)\bigr)\cong\Hom(X[n](k),\mu_n(k))\cong(\Z/n)^{2g} .
 \]
 \end{theorem}
 \begin{proof}
-The first equality is \cref{h1mun}. By \cref{ex:nstorsion}, $\Pic(X)[n]\subset\Pic^0(X)=X^\vee(k)$, so $\Pic(X)[n]=X^\vee[n](k)$. We compare it with the kernel of $[n]^*$ on $\Pic(X)$. If $L^n\cong\OO_X$, then $L\in\Pic^0(X)$, so $[n]^*L\cong L^n\cong\OO_X$ (\cref{ex:pic0prim}). Conversely, \cref{kernelpic} for the quotient map $[n]\colon X\to X$ by $X[n]$ gives $\Ker[n]^*\cong\Hom(X[n],k^\times)$. This group is killed by $n$, so $\Ker[n]^*\subset\Pic(X)[n]$. Together $\Pic(X)[n]=\Ker[n]^*\cong\Hom(X[n],\mu_n)$. Now use \cref{degn}.
+The first equality is \cref{h1mun}. If $L^n\cong\OO_X$, then $L\in\Pic^0(X)$ by \cref{pic0facts}(d). As $\Pic^0(X)=X^\vee(k)$ (\cref{picsmooth}), $\Pic(X)[n]=X^\vee[n](k)$. For such $L$ we have $[n]^*L\cong L^n\cong\OO_X$ by \cref{pic0facts}(b). So $\Pic(X)[n]\subset\Ker[n]^*$. Conversely, $[n]\colon X\to X$ is the quotient by the group $X[n](k)$, acting freely by translations (see the proof of \cref{nOX}). So \cref{kernelpic} gives $\Ker[n]^*\cong\Hom(X[n](k),k^\times)$. This group is killed by $n$, so $\Ker[n]^*\subset\Pic(X)[n]$. Finally $X[n](k)\cong(\Z/n)^{2g}$ by \cref{degn}.
 \end{proof}
 
 \begin{corollary}[The Weil pairing]\label{weilpairing}
-For $n$ invertible in $k=\kbar$ there is a canonical perfect pairing
+For $n$ invertible in $k=\kbar$ let $e_n(x,L)=\chi_L(x)$ for $x\in X[n](k)$ and $L\in X^\vee[n](k)$, where $\chi_L$ is the character that corresponds to $L$ by \cref{h1av}. This is a perfect pairing
 \[
-e_n\colon X[n]\times X^\vee[n]\to\mu_n .
+e_n\colon X[n](k)\times X^\vee[n](k)\to\mu_n(k).
 \]
-Explicitly: let $L=\OO_X(D)\in X^\vee[n]$. Then $[n]^*D=\dv(h)$ for a rational function $h$, and $e_n(x,L)=h(z+x)/h(z)$, which does not depend on $z$ (up to the choice of sign convention).
+Explicitly, let $L=\OO_X(D)$. Then $[n]^*D=\dv(h)$ for a rational function $h$, and
+\[
+e_n(x,L)=\frac{h(z+x)}{h(z)},
+\]
+which does not depend on $z$. If $X$ is defined over a subfield $k_0\subset k$ with $k=\overline{k_0}$, then $e_n(\sigma x,\sigma L)=\sigma(e_n(x,L))$ for all $\sigma\in\Aut(k/k_0)$.
 \end{corollary}
 \begin{proof}
-The pairing is the isomorphism $X^\vee[n]\cong\Hom(X[n],\mu_n)$ of \cref{h1av}. The divisor $[n]^*D$ is invariant under translation by $x\in X[n]$, so $h(z+x)/h(z)$ has no zeros and poles and is constant. It is the character by which $X[n]$ acts on the trivialisation of $[n]^*L$, as in the proof of \cref{kernelpic}.
+By \cref{h1av} $X^\vee[n](k)\to\Hom(X[n](k),\mu_n)$ is an isomorphism. Both groups $X[n](k)$ and $X^\vee[n](k)$ are isomorphic to $(\Z/n)^{2g}$. For a finite abelian group $A$ killed by $n$ the map $A\to\Hom(\Hom(A,\mu_n),\mu_n)$ is an isomorphism. So $X[n](k)\to\Hom(X^\vee[n](k),\mu_n)$ is an isomorphism too, and the pairing is perfect.
+
+\emph{The formula.} $[n]^*L=\OO_X([n]^*D)$ is trivial, so $[n]^*D=\dv(h)$, and $[n]^*L=\OO_X\cdot h\inv$ inside the constant sheaf $k(X)$. The group $X[n](k)$ acts on $[n]^*L\subset k(X)$ by $a\mapsto a\circ t_x\inv$, as this is the action that fixes the pull-backs of sections of $L$. Under the isomorphism $\OO_X\to[n]^*L$, $1\mapsto h\inv$, the element $x$ maps $1$ to $u_x$ with $h(z-x)\inv=u_xh(z)\inv$. So $u_x=h(z)/h(z-x)$. In the proof of \cref{kernelpic} we have seen that $u_x$ is a constant and that $\chi_L(x)=u_x$. Replacing $z$ by $z+x$ gives the formula. The last claim follows by applying $\sigma$ to the coefficients of $h$.
 \end{proof}
 
-If $X$ is defined over a non-closed field $k$, everything is $G_k$-equivariant: $e_n(\sigma x,\sigma L)=\sigma(e_n(x,L))$. For general $n$ one gets that $X^\vee[n]$ is the Cartier dual of $X[n]$ \EGM{Thm.~7.5}. With a polarisation $\lambda\colon X\to X^\vee$ one obtains a pairing on $X[n]$, which is alternating.
+If $n$ is divisible by the characteristic, then $X^\vee[n]$ is the Cartier dual of the group scheme $X[n]$ \EGM{Thm.~7.5}. We do not use this.
 
-\begin{remark}[Étale cohomology and the Tate module]\label{ladic}
-Let $\ell\neq\operatorname{char}k$ be a prime and $k=\kbar$. The groups
+\begin{example}[$p$-torsion coefficients in characteristic $p$]\label{ptorsion}
+Let $k=\kbar$ have characteristic $p$ and let $X$ be a complete variety. Let $\Phi$ be the additive map on $H^1(X,\OO_X)$ induced by $a\mapsto a^p$ on $\OO_X$. It satisfies $\Phi(\lambda\xi)=\lambda^p\Phi(\xi)$. On $\Gamma(X,\OO_X)=k$ the maps $a\mapsto a^p-a$ and $a\mapsto a^p$ are surjective. So \cref{lestorsor}, applied to \cref{basicseq}(c),(d), and \cref{comparison}(b) give
 \[
-T_\ell X=\varprojlim_mX[\ell^m](k)\cong\Z_\ell^{2g},\qquad H^i(X,\Z_\ell)=\varprojlim_mH^i_{\text{ét}}(X,\Z/\ell^m)
+H^1_{\text{ét}}(X,\Z/p)=\{\xi\in H^1(X,\OO_X):\Phi(\xi)=\xi\},\qquad H^1_{\mathrm{fppf}}(X,\alpha_p)=\Ker\Phi .
 \]
-play the role of $H_1(X(\C),\Z)$ and $H^i(X(\C),\Z)$. The theorem of Serre and Lang says that every connected finite étale covering of $X$ is an isogeny from an abelian variety, and is dominated by some $[n]$ \Mum{§18, p.~167}. So the étale fundamental group is $\varprojlim_nX[n](k)$, and
-\[
-H^1(X,\Z_\ell)=\Hom(T_\ell X,\Z_\ell),\qquad H^i(X,\Z_\ell)=\textstyle\bigwedge^iH^1(X,\Z_\ell).
-\]
-The limit is necessary: étale cohomology with coefficients in $\Z$ or $\Q$ themselves is not the right object. For example $H^1_{\text{ét}}(X,\Z)=\Hom_{\mathrm{cont}}(\pi_1(X),\Z)=0$, as a profinite group has no non-trivial continuous homomorphism to the discrete group $\Z$.
-\end{remark}
-
-\begin{example}[$p$-torsion in characteristic $p$]\label{ptorsion}
-Let $k=\kbar$ have characteristic $p$ and $X$ be a complete variety. The Artin--Schreier sequence and the sequence for $\alpha_p$ give, with $F$ the $p$-linear Frobenius on $H^1(X,\OO_X)$,
-\[
-H^1_{\text{ét}}(X,\Z/p)=H^1(X,\OO_X)^{F=1},\qquad H^1_{\mathrm{fppf}}(X,\alpha_p)=\Ker\bigl(F\text{ on }H^1(X,\OO_X)\bigr).
-\]
-For an elliptic curve $H^1(E,\OO_E)=k$. Either $F$ is bijective, and there is a non-trivial étale $\Z/p$-covering ($E$ is \emph{ordinary}), or $F=0$, and there is a non-trivial $\alpha_p$-torsor ($E$ is \emph{supersingular}).
+For an elliptic curve $E$ we have $H^1(E,\OO_E)=k\xi$, and $\Phi(\xi)=a\xi$. If $a\neq0$, then $\lambda\xi$ with $\lambda^{p-1}=a\inv$ is fixed by $\Phi$, so there is a non-trivial étale $\Z/p$-torsor over $E$. Then $E$ is called \defn[ordinary elliptic curve]{ordinary}. If $a=0$, there is none, but there are non-trivial $\alpha_p$-torsors, and $E$ is called \defn[supersingular elliptic curve]{supersingular}.
 \end{example}
+
+\begin{remark}[The Tate module]\label{ladic}
+Let $\ell\neq\operatorname{char}k$ be a prime and $k=\kbar$. The \defn{Tate module} of $X$ is
+\[
+T_\ell X=\varprojlim_mX[\ell^m](k),\qquad\text{with the transition maps }\ell\colon X[\ell^{m+1}](k)\to X[\ell^m](k).
+\]
+By \cref{degn}, $X[\ell^m](k)\cong(\Z/\ell^m)^{2g}$, and the transition maps are surjective, so $T_\ell X\cong\Z_\ell^{2g}$. It plays the role of $H_1(X(\C),\Z)=\Lambda$ for $X(\C)=\C^g/\Lambda$. By \cref{h1av}, for the constant group $\Z/\ell^m\cong\mu_{\ell^m}$, $\varprojlim_mH^1_{\text{ét}}(X,\Z/\ell^m)\cong\Hom(T_\ell X,\Z_\ell)$. The following facts complete the picture. We do not prove or use them. \emph{(Lang--Serre)} Every connected finite étale covering of $X$ is an isogeny from an abelian variety \Mum{§18, p.~167}, \EGM{Thm.~10.36}. \emph{(Cohomology)} The $\ell$-adic cohomology $\varprojlim_m H^i_{\text{ét}}(X,\Z/\ell^m)$ is $\Lambda^i$ of $H^1$ \EGM{Cor.~10.39}.
+\end{remark}
 
 \section{Rational points: the descent sequence}
 
-Let $X$ be an abelian variety over a field $k$ and $n$ invertible in $k$. Taking Galois cohomology of $0\to X[n]\to X\xto nX\to0$ gives the most important sequence in the arithmetic of abelian varieties.
+Let $X$ be an abelian variety over a field $k$. Galois cohomology of $0\to X[n]\to X\xto nX\to0$ gives the most important sequence in the arithmetic of abelian varieties.
 
 \begin{theorem}[Kummer sequence of an abelian variety]\label{kummerAV}
-The sequence
+Let $n$ be invertible in $k$. The sequence
 \[
 0\to X(k)/nX(k)\xto{\ \delta\ }H^1(k,X[n])\to H^1(k,X)[n]\to0
 \]
 is exact. Here $\delta(P)$ is the class of $\sigma\mapsto\sigma(Q)-Q$, for any $Q\in X(k_s)$ with $nQ=P$. Geometrically, $\delta(P)$ is the $X[n]$-torsor $[n]\inv(P)$.
 \end{theorem}
 \begin{proof}
-$[n]$ is étale and surjective, so $X(k_s)\xto nX(k_s)$ is surjective. The claim is the long exact sequence of \cref{lesgroup}, cut off at $X(k)\xto nX(k)$ and $H^1(k,X)\xto nH^1(k,X)$.
+$[n]$ is étale and surjective (\cref{netale}), so for $P\in X(k_s)$ the scheme $[n]\inv(P)$ is non-empty and étale over $k_s$. By \cref{etaleoverk} it has a $k_s$-point. So $n\colon X(k_s)\to X(k_s)$ is surjective, with kernel $X[n](k_s)$. By \cref{lesgroup}
+\[
+X(k)\xto nX(k)\xto\delta H^1(k,X[n])\to H^1(k,X)\xto nH^1(k,X)
+\]
+is exact. This is the claim. The geometric description is \cref{lestorsor}.
 \end{proof}
 
-The group $H^1(k,X)$ is the \emph{Weil--Châtelet group}. Its elements are the $X$-torsors over $k$: varieties that become isomorphic to $X$ over $\kbar$ but may have no $k$-point.
+The group $H^1(k,X)$ is called the \defn{Weil--Châtelet group} of $X$. By \cref{torsorsh1} its elements are the $X$-torsors over $k$ (for the étale topology).
+
+\begin{proposition}\label{torsorvariety}
+Every $X$-torsor $P$ over $k$ for the étale topology is represented by a smooth complete variety over $k$ (denoted by $P$ too) with $P_K\cong X_K$ for some finite Galois extension $K/k$.
+\end{proposition}
+\begin{proof}
+Let $s\in P(K)$ with $K/k$ finite Galois with group $G$, and $g(s)=s+c_g$. We view $P$ as a sheaf on all locally noetherian $k$-schemes $U$, by the formula for $P_c$ in the proof of \cref{torsorsh1}.
+
+For $g\in G$ let $a_g\colon\Spec K\to\Spec K$ be the automorphism given by $g\colon K\to K$. Then $a_ha_g=a_{gh}$. For a $k$-scheme $U$, a $U$-valued point of the $k$-scheme $X_K=X\times\Spec K$ is a pair $(x,\alpha)$ with $x\in X(U)$ and $\alpha\colon U\to\Spec K$. We let $G$ act from the right on $X_K$ by
+\[
+(x,\alpha)\cdot g=(x-\alpha^*c_g,\ a_g\circ\alpha).
+\]
+This is an action: $((x,\alpha)\cdot g)\cdot h=(x-\alpha^*c_g-\alpha^*g(c_h),a_ha_g\alpha)=(x,\alpha)\cdot gh$, because $c_{gh}=c_g+g(c_h)$. (With $g\cdot z=z\cdot g\inv$ we get a left action.) It is free, because $G$ acts freely on $\Spec K$ (\cref{galoisdescent}). As $X_K$ is quasi-projective over $k$, the quotient $P'=X_K/G$ exists (\cref{quotient}), and $\pi\colon X_K\to P'$ is finite étale with $X_K\times_{P'}X_K=\bigsqcup_GX_K$ (\cref{freequotient}).
+
+\emph{$P'$ represents $P$.} The morphism $X_K\to P$, $(x,\alpha)\mapsto\alpha^*s+x$, is invariant under $G$, because $(a_g\alpha)^*s=\alpha^*(g(s))=\alpha^*s+\alpha^*c_g$. Two points of $X_K(U)$ have the same image in $P(U)$ if and only if, locally on $U$, they are in the same $G$-orbit: locally on $U$ the points $\alpha,\alpha'$ of $\Spec K$ satisfy $\alpha'=a_g\alpha$ for some $g$ by \eqref{galcover}, and then $x'$ is determined by $x$. And $X_K\to P$ is surjective for the étale topology, because over the covering $U\times\Spec K\to U$ every $y\in P(U)$ is of the form $\alpha^*s+x$, with $\alpha$ the second projection. The morphism $X_K\to P'$ has the same two properties. So a section of $P$ or of $P'$ over $U$ is in both cases a compatible family of local sections of $X_K$ up to the action of $G$. Hence $P\cong P'$ as étale sheaves on the category of locally noetherian $k$-schemes.
+
+As $P$ has a $K$-point, $P_K$ is the trivial torsor $X_K$. So $P$ is a smooth complete variety, because these properties can be checked after a field extension.
+\end{proof}
 
 \begin{theorem}[Lang]\label{lang}
-Let $X$ be an abelian variety over a finite field $\F_q$. Then $H^1(\F_q,X)=0$: every $X$-torsor has a rational point. Moreover $\#X(\F_q)=\deg(1-\pi)$, where $\pi\colon X\to X$ is the $q$-Frobenius.
+Let $X$ be an abelian variety over a finite field $\F_q$. Then $H^1(\F_q,X)=0$: every $X$-torsor has a rational point. Moreover $\#X(\F_q)=\deg(1-\pi)$, where $\pi\colon X\to X$ is the $q$-Frobenius, i.e.\ the morphism that is the identity on points and $a\mapsto a^q$ on functions.
 \end{theorem}
+\begin{plan}
+The derivative of $\pi$ is $0$, so $1-\pi$ is étale, and hence surjective on $\kbar$-points. For a cocycle $c$ we solve $c(\phi)=\phi(b)-b$ for the Frobenius automorphism $\phi$, which generates the Galois group.
+\end{plan}
 \begin{proof}
-$\pi$ is a homomorphism (it fixes $0$) with $d\pi=0$. So $d(1-\pi)=1$, and $1-\pi$ is étale. Its image is an abelian subvariety of dimension $\dim X$, so $1-\pi$ is an isogeny, and it is separable. Its kernel on $\kbar$-points is $\{x:\pi(x)=x\}=X(\F_q)$, with $\deg(1-\pi)$ elements.
+Let $k=\F_q$. The map $a\mapsto a^q$ is $\F_q$-linear, so $\pi$ is a morphism over $\F_q$. It commutes with every morphism $X\times X\to X$ over $\F_q$, so it is a homomorphism. $d\pi=0$, because $d(a^q)=0$. So $d(1-\pi)_0=\id$ by \cref{liegroup}(a). Hence $\Lie\Ker(1-\pi)=0$, so $\Ker(1-\pi)$ is finite and étale, and $1-\pi$ is an étale isogeny (\cref{isogeny}). On $X(\kbar)$ the map $\pi$ raises the coordinates of a point to the $q$-th power. So $\pi$ acts on $X(\kbar)$ as the Frobenius automorphism $\phi\colon a\mapsto a^q$ of $\kbar$ over $\F_q$. The fixed points are $X(\F_q)$. So $X(\F_q)=\Ker(1-\pi)(\kbar)$, and this group has $\deg(1-\pi)$ elements.
 
-Let $P$ be a torsor and $x\in P(\kbar)$. Then $\pi(x)=x+a$ for some $a\in X(\kbar)$, where $\pi$ also denotes the Frobenius of $P$, and $\pi(x+b)=\pi(x)+\pi(b)$. Choose $b\in X(\kbar)$ with $(1-\pi)(b)=a$. Then $\pi(x+b)=x+a+\pi(b)=x+b$, so $x+b\in P(\F_q)$.
+Let $c\colon G_k\to X(\kbar)$ be a continuous cocycle. As $1-\pi$ is surjective on $X(\kbar)$, there is $b\in X(\kbar)$ with $c(\phi)=\phi(b)-b$. The cocycle $c'(\sigma)=c(\sigma)-(\sigma(b)-b)$ satisfies $c'(\phi)=0$. Hence $c'(\phi^m)=0$ for all $m\geq0$ by the cocycle condition. The powers of $\phi$ are dense in $G_k$, since $\Gal(\F_{q^r}/\F_q)$ is generated by $\phi$ for all $r$, and $c'$ is locally constant. So $c'=0$, and $c$ is a coboundary.
+\end{proof}
+
+\section{The weak Mordell--Weil theorem}
+
+Let $k$ be a number field and $\OO_k$ its ring of integers. The maximal ideals $v$ of $\OO_k$ are the \defn[finite place]{finite places} of $k$. We also write $v\colon k^\times\to\Z$ for the corresponding valuation, and $\OO_v$ for the localisation of $\OO_k$ at $v$, a discrete valuation ring. For a finite set $S$ of finite places let
+\[
+\OO_{k,S}=\{a\in k:v(a)\geq0\text{ for all }v\notin S\}\cup\{0\}.
+\]
+An algebraic extension $L/k$ is \defn[unramified extension]{unramified} at $v$ if for every finite extension $K$ of $k$ in $L$ and every maximal ideal $w$ of the integral closure of $\OO_v$ in $K$ the ideal $v$ generates $w$ locally at $w$. In other words, a generator of the maximal ideal of $\OO_v$ has valuation $1$ at $w$.
+
+\begin{fact}\label{ntfacts}
+\begin{enumerate}
+\item The class group of $k$, i.e.\ the group of fractional ideals of $\OO_k$ modulo principal ideals, is finite. [Neu, Ch.~I, §6]
+\item \emph{(Dirichlet.)} $\OO_k^\times$ is a finitely generated abelian group. [Neu, Ch.~I, §7]
+\item If $K_1,K_2$ are finite extensions of $k$ unramified at $v$, then so are $K_1K_2$ and every subfield of $K_1$ that contains $k$. [Neu, Ch.~II, §7]
+\end{enumerate}
+\end{fact}
+
+\begin{lemma}\label{Sunits}
+Let $n\geq1$ and let $S$ be a finite set of finite places. The group
+\[
+k(S,n)=\{a\in k^\times:\ n\mid v(a)\text{ for all }v\notin S\}/(k^\times)^n
+\]
+is finite.
+\end{lemma}
+\begin{proof}
+$k(S,n)$ becomes larger if $S$ does. The class group is generated by the classes of finitely many maximal ideals. We add these to $S$. Then every maximal ideal $v\notin S$ is, modulo a product of powers of ideals in $S$, a principal ideal, so $v\OO_{k,S}$ is principal. So $\OO_{k,S}$ is a principal ideal domain. Let $a\in k^\times$ with $n\mid v(a)$ for all $v\notin S$. Then the fractional ideal $a\OO_{k,S}$ is an $n$-th power $(b\OO_{k,S})^n$, so $a=ub^n$ with $u\in\OO_{k,S}^\times$. So $k(S,n)$ is a quotient of $\OO_{k,S}^\times/n$. The kernel of $\OO_{k,S}^\times\to\Z^S$, $u\mapsto(v(u))_{v\in S}$, is $\OO_k^\times$. So $\OO_{k,S}^\times$ is finitely generated by Dirichlet's theorem, and $\OO_{k,S}^\times/n$ is finite.
+\end{proof}
+
+\begin{lemma}\label{unramified}
+Let $X$ be an abelian variety over the number field $k$ and $n\geq1$. There is a finite set $S$ of finite places such that for all $P\in X(k)$ and all $Q\in X(\kbar)$ with $nQ=P$ the field $k(Q)$ is unramified over $k$ outside $S$.
+\end{lemma}
+\begin{plan}
+$[n]\colon X\to X$ is a finite étale covering given by finitely many equations. So it extends to a finite étale covering $\cY\to\cX$ over $\OO_{k,S}$ for some $S$, with $\cX$ projective. A rational point $P$ extends to an integral point by properness. The fibre of $\cY$ over it is finite étale over $\OO_v$, and this means unramified.
+\end{plan}
+\begin{proof}
+\emph{Models.} Embed $X\subset\P^N_k$. Let $\cX$ be the closed subscheme of $\P^N_{\OO_k}$ defined by all homogeneous polynomials with coefficients in $\OO_k$ that vanish on $X$. Then $\cX$ is projective over $\OO_k$ and $\cX\times\Spec k=X$. By \cref{netale} $[n]$ is finite and étale. Cover $X$ by finitely many affine open sets $\Spec R_i$ such that $[n]_*\OO_X$ is free over $\Spec R_i$, with $R_i$-algebra $A_i$. The multiplication table of $A_i$ in a basis $e_{i1},\dots,e_{ir}$ consists of finitely many elements of $R_i$, and the glueing on overlaps is given by invertible matrices of functions. As $A_i$ is étale over $R_i$, the determinant of the matrix $(\tr(e_{ij}e_{il}))_{j,l}$ is a unit in $R_i$: this can be checked in the geometric fibres $\kbar^r$ of $A_i$, where the trace form is a sum of squares in the standard basis. All these data, their relations and the inverses of the determinants involve only finitely many elements of $k$ as coefficients. So for a suitable finite $S$ they are defined over $\OO_{k,S}$: there are an open cover of $\cX_S=\cX\times\Spec\OO_{k,S}$ (the closed complement of the open sets has no points over $\Spec k$, so its image in $\Spec\OO_k$ is a finite set of closed points, which we add to $S$) and a finite locally free morphism $h\colon\cY\to\cX_S$ of rank $r$ with invertible discriminant, whose restriction to $X$ is $[n]$. A finite free algebra over a field with invertible discriminant is reduced after every field extension: an element of its nilradical is in the kernel of the trace form. So all geometric fibres of $h$ are reduced, and $h$ is étale.
+
+\emph{Points.} Let $P\in X(k)$ and $v\notin S$. As $\cX$ is proper over $\OO_k$, the point $P\colon\Spec k\to\cX$ extends to a morphism $\Spec\OO_v\to\cX_S$ (\cref{valuative}). Let $\Spec B$ be the pull-back of $\cY$ along it. Then $B$ is a finite étale $\OO_v$-algebra, and $B\otimes k$ is the algebra of functions on $[n]\inv(P)$. By \cref{regular}(c) $B$ is regular, so it is a finite product of normal domains $B_j$. The fraction field $K_j$ of $B_j$ is one of the fields $k(Q)$ with $nQ=P$, and all of these occur. $B_j$ is the integral closure of $\OO_v$ in $K_j$. As $B_j/vB_j$ is étale over the residue field, it is reduced, so $v$ generates every maximal ideal of $B_j$ locally. So $K_j$ is unramified at $v$.
 \end{proof}
 
 \begin{theorem}[Weak Mordell--Weil]\label{weakmw}
-Let $X$ be an abelian variety over a number field $k$ and $n\ge2$. Then $X(k)/nX(k)$ is finite.
+Let $X$ be an abelian variety over a number field $k$ and $n\ge1$. Then $X(k)/nX(k)$ is finite.
 \end{theorem}
+\begin{plan}
+After a finite extension of $k$ we have $X[n]\subset X(k)$ and $\mu_n\subset k$. Then the Kummer sequence embeds $X(k)/n$ into $\Hom(\Gal(L/k),X[n])$, where $L$ is generated by all $n$-division points of rational points. $L/k$ is abelian, killed by $n$ and unramified outside a finite set. By Kummer theory and the finiteness theorems of number theory it is a finite extension.
+\end{plan}
 \begin{proof}
-\emph{Step 1: we may enlarge $k$.} Let $k'/k$ be finite Galois. The kernel of $X(k)/n\to X(k')/n$ embeds into $H^1(\Gal(k'/k),X[n](k'))$: to $P=nQ$ with $Q\in X(k')$ assign $\sigma\mapsto\sigma(Q)-Q$. This group is finite, since both the group and the module are finite. So we may assume that $X[n](\bar k)\subset X(k)$ and $\mu_n\subset k$.
+\emph{Step 1: we may enlarge $k$.} Let $k'/k$ be finite Galois with group $\Gamma$. Let $P\in X(k)$ with $P=nQ$, $Q\in X(k')$. The map $\sigma\mapsto\sigma(Q)-Q$ is a function $\Gamma\to X[n](k')$. If $P_1,P_2$ give the same function for choices $Q_1,Q_2$, then $Q_1-Q_2\in X(k)$ and $P_1-P_2\in nX(k)$. So the kernel of $X(k)/n\to X(k')/n$ is not larger than the finite set of all functions $\Gamma\to X[n](k')$. So if $X(k')/n$ is finite, then $X(k)/n$ is finite. We may therefore assume that $X[n](\kbar)=X[n](k)$ and $\mu_n(\kbar)\subset k$.
 
-\emph{Step 2: a field extension.} Now $H^1(k,X[n])=\Hom(G_k,X[n])$. Let $L$ be the field generated over $k$ by the coordinates of all $Q\in X(\bar k)$ with $nQ\in X(k)$. By \cref{kummerAV}, $X(k)/n$ embeds into $\Hom(\Gal(L/k),X[n])$, and $\Gal(L/k)$ is abelian and killed by $n$. It suffices to show that $L/k$ is finite.
+\emph{Step 2: a field extension.} Now $G_k$ acts trivially on $X[n]$. Let $L\subset\kbar$ be the field generated over $k$ by the fields $k(Q)$ for all $Q\in X(\kbar)$ with $nQ\in X(k)$. By \cref{kummerAV} $P\mapsto(\sigma\mapsto\sigma(Q)-Q)$ is an injective homomorphism
+\[
+X(k)/n\hookrightarrow\Hom(\Gal(L/k),X[n](k)).
+\]
+An element $\sigma\in\Gal(L/k)$ is determined by the elements $\sigma(Q)-Q\in X[n](k)$ for all $Q$. So $\Gal(L/k)$ embeds into a product of copies of $X[n](k)$, and it is abelian and killed by $n$. It suffices to show that $L/k$ is finite.
 
-\emph{Step 3: ramification.} Let $S$ be a finite set of places of $k$ containing the infinite ones, those dividing $n$, and those where $X$ has bad reduction. Outside $S$, $X$ extends to an abelian scheme $\mathcal X$ over the ring of integers $\OO_v$. Its fibres are abelian varieties in which $n$ is invertible, so $[n]\colon\mathcal X\to\mathcal X$ is finite étale (fibrewise by \cref{netale}, and flat by the fibre criterion). A point $P\in X(k_v)$ extends to $\mathcal X(\OO_v)$ by properness, and $[n]\inv(P)$ is finite étale over $\OO_v$. So $L/k$ is unramified outside $S$.
-
-\emph{Step 4: Kummer theory.} Since $\mu_n\subset k$, $L\subset k(\sqrt[n]\Delta)$, where $\Delta$ is the group of $a\in k^\times$ such that $k(\sqrt[n]a)$ is unramified outside $S$. For $v\notin S$ this implies $n\mid v(a)$. Enlarge $S$ by finitely many places such that $\OO_{k,S}$ is a principal ideal domain (possible since the class number is finite). Then $a=u\,b^n$ with $u\in\OO_{k,S}^\times$. So $\Delta/(k^\times)^n$ is a quotient of $\OO_{k,S}^\times/n$, which is finite by Dirichlet's unit theorem. By \cref{kummer}(b), $L/k$ is finite.
+\emph{Step 3: Kummer theory.} Let $S$ be the set of \cref{unramified}, enlarged by all places dividing $n$. By \cref{unramified,ntfacts} $L$ is unramified outside $S$. Let $K\subset L$ be a finite extension of $k$. By \cref{kummer}(b) $K=k(\sqrt[n]\Delta)$ with $\Delta=\{a\in k^\times:a\text{ is an $n$-th power in }K\}$. Let $a=\alpha^n\in\Delta$ with $\alpha\in K$, let $v\notin S$ and $w$ a maximal ideal over $v$ as in the definition of unramified. Then $v(a)=w(a)=n\,w(\alpha)$ is divisible by $n$. So $\Delta/(k^\times)^n\subset k(S,n)$, which is a finite group by \cref{Sunits}. By \cref{kummer}(c) $[K:k]=\#\Delta/(k^\times)^n\le\#k(S,n)$. As this bound holds for all finite $K\subset L$, $L/k$ is finite.
 \end{proof}
 
-With the theory of heights this implies the \emph{Mordell--Weil theorem}: $X(k)$ is finitely generated \Mum{App.~II, p.~261}.
+With the theory of heights this implies the \emph{Mordell--Weil theorem}: $X(k)$ is a finitely generated group. This is proved in \Mum{Appendix~II, p.~261}, and we do not use it.
 
-\begin{definition}
-For a number field $k$, with $v$ running over all places,
+\begin{definition}\label{def:selmer}
+Let $k$ be a number field. For a finite place $v$ let $k_v$ be the completion of $k$, and for each embedding $k\to\R$ or $k\to\C$ let $k_v=\R$ or $\C$. An embedding $\kbar\to\overline{k_v}$ defines $G_{k_v}\to G_k$ and restriction maps $H^1(k,-)\to H^1(k_v,-)$. The \defn{Selmer group} and the \defn{Tate--Shafarevich group} of $X$ are
 \begin{align*}
 \mathrm{Sel}_n(X/k)&=\Ker\Bigl(H^1(k,X[n])\to\prod_vH^1(k_v,X)\Bigr),\\
 \Sha(X/k)&=\Ker\Bigl(H^1(k,X)\to\prod_vH^1(k_v,X)\Bigr).
 \end{align*}
 \end{definition}
-From \cref{kummerAV} one gets an exact sequence
-\[0\to X(k)/nX(k)\to\mathrm{Sel}_n(X/k)\to\Sha(X/k)[n]\to0.\]
- The Selmer group is finite and computable, and $\Sha$ consists of the torsors with points everywhere locally. Selmer's cubic in \cref{torsorex} is an element of order $3$ in some $\Sha$.
+
+\begin{proposition}\label{selmer}
+There is an exact sequence $0\to X(k)/nX(k)\to\mathrm{Sel}_n(X/k)\to\Sha(X/k)[n]\to0$.
+\end{proposition}
+\begin{proof}
+By \cref{kummerAV} an element of $H^1(k,X[n])$ is in $\mathrm{Sel}_n(X/k)$ if and only if its image in $H^1(k,X)[n]$ is in $\Sha(X/k)$. So $\mathrm{Sel}_n(X/k)$ is the inverse image of $\Sha(X/k)[n]$ under the surjection $H^1(k,X[n])\to H^1(k,X)[n]$, whose kernel is $X(k)/n$.
+\end{proof}
+
+So $\Sha(X/k)$ consists of the $X$-torsors that have points over all $k_v$. A famous non-trivial example is Selmer's curve $3x^3+4y^3+5z^3=0$ over $\Q$, which has points over $\R$ and all $\Q_p$, but none over $\Q$ (E.~Selmer, \emph{Acta Math.}\ 85 (1951), 203--362). The Selmer group is finite. For elliptic curves this is [Sil], Thm.~X.4.2. We do not use these facts.
 
 \begin{center}
 \begin{tikzpicture}[font=\small,b/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,fill=blue!4},>=Stealth]
@@ -370,11 +609,11 @@ From \cref{kummerAV} one gets an exact sequence
 \bottomrule
 \endfoot
 \examrow{$h_Z$ is an fppf (hence étale) sheaf (\ref{repsheaf})}{none on $Z$}{$M\to M\otimes B\rightrightarrows M\otimes B\otimes B$ is exact for $A\to B$ faithfully flat}{surjectivity of the cover}
-\examrow{$0\to N\to G\to H\to0$ is exact (\ref{fppfexact})}{$G\to H$ faithfully flat, loc.\ fin.\ pres.; for étale: smooth}{lift $h$ over the cover $U\times_HG\to U$}{$x\mapsto x^p$ is not étale-surjective in char.\ $p$}
-\examrow{Étale sheaves on $\Spec k$ $=$ discrete $G_k$-modules (\ref{etalefield})}{any field; $k_s$, not $\kbar$}{$K\otimes_kK=\prod_GK$}{continuity of the action}
+\examrow{$0\to N\to G\to H\to0$ is exact (\ref{fppfexact})}{$G\to H$ faithfully flat, loc.\ of finite type; for étale: étale (smooth is enough)}{lift $h$ over the cover $U\times_HG\to U$}{$x\mapsto x^p$ is not étale-surjective in char.\ $p$}
+\examrow{Étale sheaves on $\Spec k$ $=$ discrete $G_k$-modules (\ref{etalefield})}{any field; $k_s$, not $\kbar$}{$K\otimes_kK=\prod_GK$ for $K/k$ Galois}{continuity of the action}
 \examrow{$\#G$ kills $H^i(G,M)$, $i>0$ (\ref{groupfacts})}{$G$ finite}{average the cocycle}{$G$ infinite; no conclusion if $\#G$ is not invertible on $M$}
 \examrow{Hilbert 90: $H^1(k,\Gm)=0$, $H^i(k,\Ga)=0$ (\ref{h90})}{Galois action on $k_s$}{independence of characters; element of trace $1$}{$H^2(k,\Gm)=\mathrm{Br}(k)\neq0$ in general}
-\examrow{$\Pic(S)=H^1_{\mathrm{fppf}}(S,\Gm)$ (\ref{comparison})}{none}{descent of line bundles}{for $\mathrm{PGL}_n$: conics are not Zariski-locally trivial}
+\examrow{$\Pic(S)=H^1_{\mathrm{fppf}}(S,\Gm)$ (\ref{comparison})}{$S$ locally noetherian}{a cocycle is a descent datum for a line bundle}{for $\mathrm{PGL}_n$: conics are not Zariski-locally trivial}
 \examrow{$k^\times/n\cong H^1(k,\mu_n)$ (\ref{kummer})}{$n$ invertible in $k$ (else use fppf)}{Kummer sequence and Hilbert 90}{$p\mid n$: $\mu_p(k_s)=1$}
 \examrow{Cyclic extensions are $k(\sqrt[n]a)$ (\ref{kummer})}{$n$ invertible \emph{and} $\mu_n\subset k$}{$H^1(k,\mu_n)=\Hom(G_k,\mu_n)$}{$\Q(\sqrt[3]2)$ is not Galois}
 \examrow{$H^1(S,G)=\{G\text{-torsors}\}$; trivial iff there is a section (\ref{torsorsh1})}{the topology in which $P$ is locally trivial}{difference of two local sections is a cocycle}{$\alpha_p$-torsors need fppf: étale-locally they are not trivial}
