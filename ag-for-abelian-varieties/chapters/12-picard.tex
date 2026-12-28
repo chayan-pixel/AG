@@ -64,6 +64,9 @@ For a smooth complete curve $C$ over $k=\kbar$ the group $\Pic_{C/k}(k)=\Pic(C)$
 \begin{theorem}\label{tangentpic}
 There is an isomorphism of vector spaces $T_0\Pic_{X/k}\cong H^1(X,\OO_X)$. So $\dim\Pic^0_{X/k}\le\dim_kH^1(X,\OO_X)$, with equality if and only if $\Pic^0_{X/k}$ is smooth.
 \end{theorem}
+\begin{plan}
+Tangent vectors are $k[\eps]$-valued points, so they are line bundles on $X[\eps]$ that are trivial modulo $\eps$. These were computed in \cref{h1pic}. For the dimension compare with the tangent space at $0$ and translate.
+\end{plan}
 \begin{proof}
 By \eqref{tangent}, $T_0\Pic_{X/k}=\Ker\bigl(\Pic_{X/k}(k[\eps])\to\Pic_{X/k}(k)\bigr)$. As $\Pic(\Spec k[\eps])=0$, this is $\Ker(\Pic(X[\eps])\to\Pic(X))$, and by \cref{h1pic} this group is $H^1(X,\OO_X)$. Multiplication by $c\in k$ on the tangent space is induced by $\eps\mapsto c\eps$. It takes the cocycle $1+\eps a_{ij}$ to $1+\eps ca_{ij}$. So the isomorphism is $k$-linear.
 
@@ -284,6 +287,9 @@ The bundle $p_1^*L\otimes\cP$ on $X\times X^\vee$ is a family over the connected
 \begin{lemma}\label{nOX}
 Let $k=\kbar$ and let $n\geq1$ be prime to the characteristic. Then $[n]_*\OO_X\cong\bigoplus_{j=1}^{n^{2g}}E_j$ with line bundles $E_j\in\Pic^0(X)$, and $E_1=\OO_X$.
 \end{lemma}
+\begin{plan}
+$[n]$ is the quotient by the finite commutative group $X[n](k)$. So $[n]_*\OO_X$ splits into eigenspaces for the characters of this group, and each eigenspace is a line bundle that is torsion in $\Pic(X)$.
+\end{plan}
 \begin{proof}
 Let $G=X[n](k)$, a group of order $n^{2g}$ (\cref{degn}). As $X[n]$ is étale, it is the constant group scheme $G$, and $[n]\colon X\to X$ is the quotient by $G$ (\cref{freequotient,isogsub}). So $G$ acts on $\pi_*\OO_X$, where $\pi=[n]$. For a homomorphism $\chi\colon G\to k^\times$ let $E_\chi\subset\pi_*\OO_X$ be the subsheaf of sections $a$ with $g(a)=\chi(g)a$ for all $g\in G$. As $\#G$ is invertible in $k$ and $k$ contains the $n$-th roots of unity, $\pi_*\OO_X=\bigoplus_\chi E_\chi$. The projection to $E_\chi$ is $\frac1{\#G}\sum_g\chi(g)\inv g$. The sheaf $E_\chi$ is $(\pi_*\cF)^G$ for the $G$-sheaf $\cF$ that is $\OO_X$ with the action $a\mapsto\chi(g)\inv g(a)$. By \cref{Gsheaves} $E_\chi$ is a line bundle with $\pi^*E_\chi\cong\OO_X$, and in \cref{kernelpic} it corresponds to the character $\chi\inv$. So $E_\chi^n\cong\OO_X$ because $\chi^n=1$. By \cref{pic0facts}(d) $E_\chi\in\Pic^0(X)$. For $\chi=1$ we have $E_1=\OO_X$. There are $\#G=n^{2g}$ characters.
 \end{proof}

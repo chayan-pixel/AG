@@ -230,6 +230,9 @@ For $X=\Spec A$ this is an $A$-module $N$ with an additive action of $G$ such th
 \begin{theorem}\label{Gsheaves}
 $\cG\mapsto\pi^*\cG$ is an equivalence between quasi-coherent sheaves on $Y$ and $G$-sheaves on $X$. The inverse is $\cF\mapsto(\pi_*\cF)^G$. Line bundles on $Y$ correspond to $G$-sheaves that are line bundles on $X$.
 \end{theorem}
+\begin{plan}
+Work on affines. The elements $x_i,y_i$ of the last proof write every $n\in N$ as a combination of traces, which are invariant. The same formula gives injectivity.
+\end{plan}
 \begin{proof}
 Let $X=\Spec A$, $B=A^G$, and $x_i,y_i$ as in Step 1 of the proof of \cref{freequotient}. Let $N$ be an $A$-module with semilinear $G$-action. We show that $N^G\otimes_BA\to N$, $n\otimes a\mapsto an$, is an isomorphism. For $n\in N$ put $\tr(n)=\sum_gg(n)\in N^G$. Then
 \[
@@ -259,6 +262,9 @@ Let $X$ be a complete variety over $k=\kbar$ and $G$ a finite group acting freel
 \Ker\bigl(\pi^*\colon\Pic(Y)\to\Pic(X)\bigr)\cong\Hom(G,k^\times).
 \]
 \end{proposition}
+\begin{plan}
+A bundle in the kernel is $\OO_X$ with some action of $G$. The action is determined by the images of the section $1$, and these are constants, because $X$ is complete.
+\end{plan}
 \begin{proof}
 By \cref{Gsheaves} the kernel is the group of isomorphism classes of $G$-sheaves whose underlying sheaf is $\OO_X$. Given such a structure, let $u_g=g(1)$. This is an element of $\Gamma(X,\OO_X)^\times=k^\times$, as $g$ is invertible. $G$ acts trivially on the constants $k\subset\Gamma(X,\OO_X)$, so $u_{gh}=g(u_h\cdot1)=u_hu_g$. So $u\colon G\to k^\times$ is a homomorphism. It determines the structure, since $g(a)=g(a)_{\OO}\,u_g$, where $g(a)_{\OO}=a\circ g\inv$, and every homomorphism $u$ defines a structure in this way. An isomorphism between the structures of $u$ and $u'$ is multiplication by a constant $c\in k^\times$ with $c\,u_g=u'_g\,c$. So $u=u'$. Tensor products correspond to products of homomorphisms.
 \end{proof}
@@ -289,7 +295,7 @@ Let $X$ be an abelian variety over $k$. For every finite subgroup scheme $N\subs
 The quotient $Y=X/N$ exists by \cref{gsquotient}. We check that $Y$ is a complete variety. Then the group law descends, because $X\times X\to Y\times Y$ is faithfully flat.
 \end{plan}
 \begin{proof}
-$N$ acts freely on $X$ by translations, and $X$ is projective (\cref{projective}), so \cref{gsquotient} applies by \cref{orbitaffine}. Let $Y=X/N$. \emph{$Y$ is a complete variety:} $\pi\times\pi$ is finite, so the diagonal of $Y$, being the image of the diagonal of $X$, is closed, and $Y$ is separated. As $\pi$ is faithfully flat, $\OO_Y\to\pi_*\OO_X$ is injective, and this holds after field extension. So $Y_{\kbar}$ is reduced, and it is irreducible as the image of $X_{\kbar}$. For a $T$-scheme $Y_T$, the image of a closed subset $W$ in $T$ is the image of its inverse image in $X_T$, so it is closed. So $Y$ is complete. \emph{$Y$ is a group:} for $a,b\in N(T)$ and $x,y\in X(T)$ we have $\pi(x+a+y+b)=\pi(x+y)$. The points of $(X\times X)\times_{Y\times Y}(X\times X)$ are the pairs $((x,y),(x+a,y+b))$. So by \cref{morphdescent} for $\pi\times\pi$ there is a unique $m_Y\colon Y\times Y\to Y$ with $m_Y(\pi\times\pi)=\pi m_X$. In the same way the inverse descends, and the unit is $\pi(0)$. The group axioms hold on $Y$, because they hold after composition with products of $\pi$, and by uniqueness in \cref{morphdescent}. \emph{Kernel:} $\Ker\pi=\{0\}\times_YX\cong N\times\{0\}$ by the isomorphism in \cref{gsquotient}. \emph{Uniqueness:} if $f\colon X\to Y'$ is an isogeny with kernel $N$, then \cref{factorhom} gives homomorphisms $Y\to Y'$ and $Y'\to Y$, inverse to each other.
+$N$ acts freely on $X$ by translations, and $X$ is projective (\cref{projective}), so \cref{gsquotient} applies by \cref{orbitaffine}. Let $Y=X/N$. \emph{$Y$ is a complete variety:} $\pi\times\pi$ is finite, so the diagonal of $Y$, being the image of the diagonal of $X$, is closed, and $Y$ is separated. As $\pi$ is faithfully flat, $\OO_Y\to\pi_*\OO_X$ is injective, and this holds after field extension. So $Y_{\kbar}$ is reduced, and it is irreducible as the image of $X_{\kbar}$. For a $k$-scheme $T$ and a closed subset $W\subset Y\times T$, the image of $W$ in $T$ is equal to the image of the inverse image of $W$ in $X\times T$, so it is closed. So $Y$ is complete. \emph{$Y$ is a group:} for $a,b\in N(T)$ and $x,y\in X(T)$ we have $\pi(x+a+y+b)=\pi(x+y)$. The points of $(X\times X)\times_{Y\times Y}(X\times X)$ are the pairs $((x,y),(x+a,y+b))$. So by \cref{morphdescent} for $\pi\times\pi$ there is a unique $m_Y\colon Y\times Y\to Y$ with $m_Y(\pi\times\pi)=\pi m_X$. In the same way the inverse descends, and the unit is $\pi(0)$. The group axioms hold on $Y$, because they hold after composition with products of $\pi$, and by uniqueness in \cref{morphdescent}. \emph{Kernel:} $\Ker\pi=\{0\}\times_YX\cong N\times\{0\}$ by the isomorphism in \cref{gsquotient}. \emph{Uniqueness:} if $f\colon X\to Y'$ is an isogeny with kernel $N$, then \cref{factorhom} gives homomorphisms $Y\to Y'$ and $Y'\to Y$, inverse to each other.
 \end{proof}
 
 \section*{Exercises}

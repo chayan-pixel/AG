@@ -160,7 +160,9 @@ h(s,t)=h(s,t_0)\,h(s_0,t).
 \]
 \end{corollary}
 \begin{proof}
-Put $q\colon S\times T\to G$, $q(s,t)=h(s,t_0)\inv\, h(s,t)\, h(s_0,t)\inv$. Then $q(s,t_0)=h(s,t_0)\inv h(s,t_0)\,e=e$, so $q$ maps $S\times\{t_0\}$ to the point $e$. By \cref{rigidity} with $X=S$, $Y=T$ we get
+Consider the morphism
+\[q\colon S\times T\to G,\qquad q(s,t)=h(s,t_0)\inv\, h(s,t)\, h(s_0,t)\inv.\]
+Since $h(s_0,t_0)=e$, we have $q(s,t_0)=h(s,t_0)\inv h(s,t_0)=e$, so $q$ maps $S\times\{t_0\}$ to the point $e$. By \cref{rigidity} with $X=S$, $Y=T$ we get
 \[q(s,t)=q(s_0,t)=h(s_0,t_0)\inv h(s_0,t)h(s_0,t)\inv=e.\]
 \end{proof}
 
@@ -177,7 +179,7 @@ Apply \cref{splitproduct} to $h=f\circ m\colon X\times X\to G$, $h(x,y)=f(xy)$, 
 An abelian variety is commutative. If $(X,e)$ is a complete variety with a point, there is at most one group law on $X$ with identity $e$.
 \end{corollary}
 \begin{proof}
-The inverse $i\colon X\to X$ fixes $e$, so it is a homomorphism, So $(xy)\inv=x\inv y\inv$ on $T$-valued points, which says $y\inv x\inv=x\inv y\inv$, and the group is commutative. If $m,n$ are two group laws with identity $e$, then $\id\colon(X,m)\to(X,n)$ maps $e$ to $e$, so it is a homomorphism.
+The inverse $i\colon X\to X$ fixes $e$, so it is a homomorphism. So $(xy)\inv=x\inv y\inv$ on $T$-valued points, which says $y\inv x\inv=x\inv y\inv$, and the group is commutative. If $m,n$ are two group laws with identity $e$, then $\id\colon(X,m)\to(X,n)$ maps $e$ to $e$, so it is a homomorphism.
 \end{proof}
 
 \begin{wrong}
