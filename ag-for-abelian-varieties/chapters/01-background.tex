@@ -282,13 +282,15 @@ Let $K/k$ be a finitely generated field extension.
 Snake lemma, five lemma, the long exact cohomology sequence of a short exact sequence of complexes, homotopies and the additivity of dimensions in exact sequences are used without a reference.
 
 \begin{fact}[Tor]\label{torfact}
-$\Tor_i^A(M,N)$ is the $i$-th homology of $F_\bullet\otimes_AN$ for any resolution $F_\bullet\to M$ by free (or flat) modules. A short exact sequence in either variable gives a long exact sequence. $\Tor_i^A(M,N)=\Tor_i^A(N,M)$, and $M$ is flat if and only if $\Tor_1^A(M,N)=0$ for all $N$. [Mat, App.~B]
+$\Tor_i^A(M,N)$ is the $i$-th homology of $F_\bullet\otimes_AN$ for any resolution $F_\bullet\to M$ by free (or flat) modules. A short exact sequence in either variable gives a long exact sequence. $\Tor_i^A(M,N)=\Tor_i^A(N,M)$, and $M$ is flat if and only if $\Tor_1^A(M,N)=0$ for all $N$. Similarly $\Ext^i_A(M,N)$ is the $i$-th cohomology of $\Hom_A(F_\bullet,N)$ for any resolution $F_\bullet\to M$ by free modules. [Mat, App.~B]
 \end{fact}
 
 \begin{fact}[Koszul complex]\label{koszul}
 Let $A$ be a ring, $a_1,\dots,a_n\in A$ and $E=A^n$ with basis $e_1,\dots,e_n$. The \defn{Koszul complex} is
 \[
-K_\bullet(a_1,\dots,a_n):\quad 0\to\Lambda^nE\to\dots\to\Lambda^2E\to E\to A\to0,\qquad
+K_\bullet(a_1,\dots,a_n):\quad 0\to\Lambda^nE\to\dots\to\Lambda^2E\to E\to A\to0,
+\]
+\[
 \partial(e_{i_1}\wedge\dots\wedge e_{i_p})=\sum_{j}(-1)^{j-1}a_{i_j}\,e_{i_1}\wedge\dots\widehat{e_{i_j}}\dots\wedge e_{i_p}.
 \]
 If $a_1,\dots,a_n$ is an $A$-regular sequence, then $K_\bullet$ is a free resolution of $A/(a_1,\dots,a_n)$. \GWb{Cor.~19.13}, [Mat, Thm.~16.5]
@@ -301,7 +303,8 @@ Let $F$ be a left exact additive functor from an abelian category with enough in
 \begin{fact}[Composition of functors]\label{leray}
 Let $G$ and $F$ be left exact functors that can be composed, and suppose $G$ takes injective objects to $F$-acyclic objects. There is a spectral sequence $E_2^{pq}=R^pF(R^qG(M))\Rightarrow R^{p+q}(FG)(M)$. We use only the following consequences.
 \begin{enumerate}
-\item There is an exact sequence $0\to R^1F(GM)\to R^1(FG)(M)\to F(R^1G(M))\to R^2F(GM)\to R^2(FG)(M)$.
+\item There is an exact sequence
+\[0\to R^1F(GM)\to R^1(FG)(M)\to F(R^1G(M))\to R^2F(GM)\to R^2(FG)(M).\]
 \item If $R^qG(M)=0$ for all $q\ge1$, then $R^p(FG)(M)=R^pF(GM)$ for all $p$.
 \item If $R^qG(M)=0$ for $1\le q<n$, then $R^nF(GM)\to R^n(FG)(M)$ is injective, and $R^p(FG)(M)=R^pF(GM)$ for $p<n$.
 \end{enumerate}

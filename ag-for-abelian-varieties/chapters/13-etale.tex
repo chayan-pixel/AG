@@ -285,6 +285,9 @@ Let $n$ be invertible in $k$.
 is \defn[perfect pairing]{perfect}: it identifies each group with the group of homomorphisms from the other one to $\mu_n$. In particular $[K:k]=\#\Delta/(k^\times)^n$.
 \end{enumerate}
 \end{theorem}
+\begin{plan}
+(a) is the long exact sequence of $1\to\mu_n\to k_s^\times\to k_s^\times\to1$ together with Hilbert 90. In (b) and (c) the action on $\mu_n$ is trivial, so classes are homomorphisms. We compare the orders of finite groups that are embedded into each other's duals.
+\end{plan}
 \begin{proof}
 (a) For $a\in k_s^\times$ the polynomial $T^n-a$ is separable, as $n$ is invertible, so $x\mapsto x^n$ is surjective on $k_s^\times$. The long exact sequence (\cref{lesgroup}) of $1\to\mu_n(k_s)\to k_s^\times\xto nk_s^\times\to1$ is
 \[
@@ -416,9 +419,13 @@ Concretely, a $\mu_n$-torsor is a line bundle $L$ with an isomorphism $L^n\cong\
 \begin{theorem}\label{h1av}
 Let $X$ be an abelian variety of dimension $g$ over $k=\kbar$ and $n$ invertible in $k$. Then
 \[
-H^1_{\text{ét}}(X,\mu_n)=\Pic(X)[n]=X^\vee[n](k)=\Ker\bigl([n]^*\colon\Pic(X)\to\Pic(X)\bigr)\cong\Hom(X[n](k),\mu_n(k))\cong(\Z/n)^{2g} .
+H^1_{\text{ét}}(X,\mu_n)=\Pic(X)[n]=X^\vee[n](k)\cong\Hom(X[n](k),\mu_n(k))\cong(\Z/n)^{2g} ,
 \]
+and $\Pic(X)[n]$ is the kernel of $[n]^*\colon\Pic(X)\to\Pic(X)$.
 \end{theorem}
+\begin{plan}
+By the Kummer sequence $H^1$ is $\Pic(X)[n]$. We show that this is the kernel of $[n]^*$. By descent along the quotient map $[n]$ this kernel is the group of characters of $X[n]$.
+\end{plan}
 \begin{proof}
 The first equality is \cref{h1mun}. If $L^n\cong\OO_X$, then $L\in\Pic^0(X)$ by \cref{pic0facts}(d). As $\Pic^0(X)=X^\vee(k)$ (\cref{picsmooth}), $\Pic(X)[n]=X^\vee[n](k)$. For such $L$ we have $[n]^*L\cong L^n\cong\OO_X$ by \cref{pic0facts}(b). So $\Pic(X)[n]\subset\Ker[n]^*$. Conversely, $[n]\colon X\to X$ is the quotient by the group $X[n](k)$, acting freely by translations (see the proof of \cref{nOX}). So \cref{kernelpic} gives $\Ker[n]^*\cong\Hom(X[n](k),k^\times)$. This group is killed by $n$, so $\Ker[n]^*\subset\Pic(X)[n]$. Finally $X[n](k)\cong(\Z/n)^{2g}$ by \cref{degn}.
 \end{proof}
@@ -482,6 +489,9 @@ The group $H^1(k,X)$ is called the \defn{Weil--Châtelet group} of $X$. By \cref
 \begin{proposition}\label{torsorvariety}
 Every $X$-torsor $P$ over $k$ for the étale topology is represented by a smooth complete variety over $k$ (denoted by $P$ too) with $P_K\cong X_K$ for some finite Galois extension $K/k$.
 \end{proposition}
+\begin{plan}
+$P$ becomes $X$ over $K$, with the Galois action twisted by the cocycle. So $P$ is the quotient of the scheme $X_K$ by a free action of the finite group $\Gal(K/k)$.
+\end{plan}
 \begin{proof}
 Let $s\in P(K)$ with $K/k$ finite Galois with group $G$, and $g(s)=s+c_g$. We view $P$ as a sheaf on all locally noetherian $k$-schemes $U$, by the formula for $P_c$ in the proof of \cref{torsorsh1}.
 
@@ -576,7 +586,8 @@ Let $k$ be a number field. For a finite place $v$ let $k_v$ be the completion of
 \end{definition}
 
 \begin{proposition}\label{selmer}
-There is an exact sequence $0\to X(k)/nX(k)\to\mathrm{Sel}_n(X/k)\to\Sha(X/k)[n]\to0$.
+There is an exact sequence
+\[0\to X(k)/nX(k)\to\mathrm{Sel}_n(X/k)\to\Sha(X/k)[n]\to0.\]
 \end{proposition}
 \begin{proof}
 By \cref{kummerAV} an element of $H^1(k,X[n])$ is in $\mathrm{Sel}_n(X/k)$ if and only if its image in $H^1(k,X)[n]$ is in $\Sha(X/k)$. So $\mathrm{Sel}_n(X/k)$ is the inverse image of $\Sha(X/k)[n]$ under the surjection $H^1(k,X[n])\to H^1(k,X)[n]$, whose kernel is $X(k)/n$.

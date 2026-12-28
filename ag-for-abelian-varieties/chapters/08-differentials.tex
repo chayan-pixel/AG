@@ -305,8 +305,9 @@ We do not prove this theorem, because the proof takes a chapter of its own (it n
 Let $X$ be a projective abelian variety of dimension $g$ and $L$ a line bundle. Then $\dim H^i(X,L)=\dim H^{g-i}(X,L\inv)$ and $\chi(L\inv)=(-1)^g\chi(L)$.
 \end{corollary}
 \begin{proof}
-$\omega_X\cong\OO_X$ by \cref{invforms}. (Every abelian variety is projective, see \cref{projective}.)
+$\omega_X\cong\OO_X$ by \cref{invforms}. Now use \cref{serre} for $\cE=L$.
 \end{proof}
+(Every abelian variety is projective, as we will prove in \cref{projective}.)
 
 \section{Types of morphisms: the complete picture}\label{sec:allmorphisms}
 
@@ -330,7 +331,8 @@ Now all types have been defined. The arrows are implications.
 
 \noindent The blue types describe finiteness and compactness of the fibres (\cref{ch:morphisms}). The green types describe how fibres \emph{vary}, and whether they are smooth. The most useful converses are
 \begin{align*}
-\text{finite}&=\text{proper}+\text{affine}=\text{proper}+\text{quasi-finite}&&\text{(\cref{affineproper,zmt})},\\
+\text{finite}&=\text{proper}+\text{affine}&&\text{(\cref{affineproper})}\\
+&=\text{proper}+\text{quasi-finite}&&\text{(\cref{zmt})},\\
 \text{closed immersion}&=\text{proper}+\text{monomorphism}&&\text{(\cref{ex:propermono})},\\
 \text{étale}&=\text{flat}+\text{unramified}=\text{smooth of relative dimension }0&&\text{(\cref{ex:etaleeq})}.
 \end{align*}

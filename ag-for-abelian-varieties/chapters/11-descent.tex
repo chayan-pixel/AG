@@ -5,10 +5,10 @@ A statement about $Y$ can often be proved on a cover $X\to Y$. For open covers t
 \section{Faithfully flat descent}
 
 Let $A\to B$ be a ring homomorphism and $M$ an $A$-module. We write $B^{\otimes r}=B\otimes_A\cdots\otimes_AB$ ($r$ factors) and consider the maps
-\[
-d\colon M\otimes_AB^{\otimes r}\to M\otimes_AB^{\otimes(r+1)},\qquad
+\begin{gather*}
+d\colon M\otimes_AB^{\otimes r}\to M\otimes_AB^{\otimes(r+1)},\\
 d(m\otimes b_1\otimes\cdots\otimes b_r)=\sum_{i=0}^r(-1)^i\,m\otimes b_1\otimes\cdots\otimes b_i\otimes1\otimes b_{i+1}\otimes\cdots\otimes b_r .
-\]
+\end{gather*}
 For $r=0$ this is $m\mapsto m\otimes1$, and for $r=1$ it is $m\otimes b\mapsto m\otimes1\otimes b-m\otimes b\otimes1$. One checks $d^2=0$ as for Čech cochains. The complex $0\to M\to M\otimes B\to M\otimes B^{\otimes2}\to\cdots$ is called the \defn{Amitsur complex}.
 
 \begin{lemma}\label{fflat}
@@ -285,6 +285,9 @@ The proof is not given here. It is in \EGM{Thm.~4.16, steps 4.18--4.26} and in \
 \begin{corollary}\label{isogsub}
 Let $X$ be an abelian variety over $k$. For every finite subgroup scheme $N\subset X$ there is an isogeny $\pi\colon X\to X/N$ with kernel $N$. It is unique up to a unique isomorphism of the target. So finite subgroup schemes of $X$ correspond to isogenies with source $X$, up to isomorphism.
 \end{corollary}
+\begin{plan}
+The quotient $Y=X/N$ exists by \cref{gsquotient}. We check that $Y$ is a complete variety. Then the group law descends, because $X\times X\to Y\times Y$ is faithfully flat.
+\end{plan}
 \begin{proof}
 $N$ acts freely on $X$ by translations, and $X$ is projective (\cref{projective}), so \cref{gsquotient} applies by \cref{orbitaffine}. Let $Y=X/N$. \emph{$Y$ is a complete variety:} $\pi\times\pi$ is finite, so the diagonal of $Y$, being the image of the diagonal of $X$, is closed, and $Y$ is separated. As $\pi$ is faithfully flat, $\OO_Y\to\pi_*\OO_X$ is injective, and this holds after field extension. So $Y_{\kbar}$ is reduced, and it is irreducible as the image of $X_{\kbar}$. For a $T$-scheme $Y_T$, the image of a closed subset $W$ in $T$ is the image of its inverse image in $X_T$, so it is closed. So $Y$ is complete. \emph{$Y$ is a group:} for $a,b\in N(T)$ and $x,y\in X(T)$ we have $\pi(x+a+y+b)=\pi(x+y)$. The points of $(X\times X)\times_{Y\times Y}(X\times X)$ are the pairs $((x,y),(x+a,y+b))$. So by \cref{morphdescent} for $\pi\times\pi$ there is a unique $m_Y\colon Y\times Y\to Y$ with $m_Y(\pi\times\pi)=\pi m_X$. In the same way the inverse descends, and the unit is $\pi(0)$. The group axioms hold on $Y$, because they hold after composition with products of $\pi$, and by uniqueness in \cref{morphdescent}. \emph{Kernel:} $\Ker\pi=\{0\}\times_YX\cong N\times\{0\}$ by the isomorphism in \cref{gsquotient}. \emph{Uniqueness:} if $f\colon X\to Y'$ is an isogeny with kernel $N$, then \cref{factorhom} gives homomorphisms $Y\to Y'$ and $Y'\to Y$, inverse to each other.
 \end{proof}

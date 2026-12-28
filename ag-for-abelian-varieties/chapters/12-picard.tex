@@ -92,6 +92,9 @@ We will see in \cref{picsmooth} that $\Pic^0(X)$ is the group of $k$-points of $
 \item Let $T$ be a variety over $k$, $M$ a line bundle on $X\times T$, and $M_{t_0}\in\Pic^0(X)$ for one $t_0\in T(k)$. Then $M_t\in\Pic^0(X)$ for all $t\in T(k)$.
 \end{enumerate}
 \end{proposition}
+\begin{plan}
+(a) is the seesaw principle for $\Lambda(L)$, and (b) is a formal consequence. (c), (d), (e) are computations with the homomorphism $\varphi_L$ of the theorem of the square. (f) is the theorem of the cube on $X\times X\times T$.
+\end{plan}
 \begin{proof}
 (a) Let $L\in\Pic^0(X)$. The bundle $\Lambda(L)=m^*L\otimes p_1^*L\inv\otimes p_2^*L\inv$ is trivial on $X\times\{x\}$ for all $x\in X(k)$ and on $\{0\}\times X$. So it is trivial by \cref{seesawprinciple}. Conversely, restrict $m^*L\cong p_1^*L\otimes p_2^*L$ to $X\times\{x\}$.
 
@@ -243,7 +246,9 @@ Together with the next term $H^{i+1}(K^\bullet)$ they show that $H^i(\bar K^\bul
 Let $X$ be an abelian variety of dimension $g$ over $k=\kbar$. Then
 \begin{enumerate}
 \item $R^iq_*\cP=0$ for $i\neq g$, and $R^gq_*\cP$ is the skyscraper sheaf $k(0)$ with stalk $k$ at $0\in X^\vee$. So $H^i(X\times X^\vee,\cP)$ is $k$ for $i=g$ and $0$ otherwise.
-\item $\dim_kH^i(X,\OO_X)=\binom gi$ for all $i$, and the cup product induces an isomorphism $\Lambda^\bullet H^1(X,\OO_X)\cong H^\bullet(X,\OO_X)$. This holds over every field $k$.
+\item $\dim_kH^i(X,\OO_X)=\binom gi$ for all $i$, and the cup product induces an isomorphism
+\[\Lambda^\bullet H^1(X,\OO_X)\cong H^\bullet(X,\OO_X).\]
+This holds over every field $k$.
 \end{enumerate}
 \end{theorem}
 \begin{plan}
