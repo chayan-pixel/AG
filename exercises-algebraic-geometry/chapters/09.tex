@@ -1,0 +1,234 @@
+\chapter{Riemann surfaces and Riemann--Hurwitz}
+
+\begin{exo}{9.6.1}{$\CP^n$ is compact}
+The closed unit polydisk in $\C^n$ is the set of $(z_1,\dots,z_n)$ with $|z_i|\leq1$ for all $i$. Show that $\CP^n$ is covered by the closed unit polydisks in the standard affine opens $U_0,\dots,U_n$. Show that $\CP^n$ is compact.
+\end{exo}
+\begin{idea}
+Divide by the coordinate with the largest absolute value.
+\end{idea}
+\begin{sol}
+Let $P=(a_0:\dots:a_n)\in\CP^n$, and choose $i$ with $|a_i|=\max_j|a_j|$. Then $a_i\neq0$, so $P\in U_i$. The coordinates of $P$ in $U_i\cong\C^n$ are the $a_j/a_i$ with $j\neq i$, of absolute value $\leq1$. So $P$ lies in the closed unit polydisk $\Delta_i$ of $U_i$.
+
+$\Delta_i$ is closed and bounded in $\C^n$, so it is compact. The chart $\varphi_i\inv\colon\C^n\to\CP^n$ is continuous, so $\varphi_i\inv(\Delta_i)$ is a compact subset of $\CP^n$. So $\CP^n=\bigcup_{i=0}^n\varphi_i\inv(\Delta_i)$ is a finite union of compact subsets, hence compact.
+\end{sol}
+\begin{exa}
+For $n=1$: $\CP^1$ is the union of the discs $|z|\leq1$ and $|1/z|\leq1$, which are the two hemispheres in \X{8.5.4}.
+\end{exa}
+
+\begin{exo}{9.6.2}{Euler characteristics}
+\begin{parts}
+\item Prove that $\chi(S^2)=2$, for example with a tetrahedron, an octahedron and an icosahedron.
+\item Prove that $\chi(T)=\chi(K)=0$ and $\chi(\R\P^2)=1$ (Example~9.3.6).
+\item Let $S$ be a doughnut with two holes. Prove that $\chi(S)=-2$.
+\end{parts}
+\end{exo}
+\begin{idea}
+For (ii) and (iii) we use one triangulation that works for every polygon whose sides are glued in pairs. The only danger is that two triangles meet in too much after the glueing. This is avoided by cutting each side into three pieces and putting a collar of triangles along the boundary. The Euler characteristic then depends only on the number of sides and the number of points into which the corners are glued.
+\end{idea}
+\begin{sol}
+\pt{i} Let $Q$ be a tetrahedron with the origin in its interior and vertices on $S^2$. Radial projection $x\mapsto x/|x|$ is a homeomorphism from the surface of $Q$ to $S^2$, because every ray from the origin meets the surface of the convex body $Q$ in exactly one point, and a continuous bijection from a compact space to a Hausdorff space is a homeomorphism. Two different faces meet in an edge. So the images of the faces triangulate $S^2$, and
+\[
+\chi(S^2)=V-E+F=4-6+4=2 .
+\]
+The octahedron gives $6-12+8=2$ and the icosahedron $12-30+20=2$. In these cases two faces meet in an edge, in a vertex or not at all.
+
+\step{The collar triangulation.} Let $\Pi$ be a convex polygon with $2m$ sides ($m\geq2$) that are glued in pairs by affine maps. Let $X$ be the quotient, which is a compact surface. Cut each side into three equal parts. This gives $N=6m$ boundary points $b_0,\dots,b_{N-1}$ in cyclic order (indices modulo $N$). Inside $\Pi$ take a ring of points $c_0,\dots,c_{N-1}$, with $c_i$ near the middle of the edge $b_ib_{i+1}$, and a centre $o$. The triangles are
+\[
+\text{(1)}\ b_ib_{i+1}c_i,\qquad\text{(2)}\ b_{i+1}c_ic_{i+1},\qquad\text{(3)}\ c_ic_{i+1}o\qquad(0\leq i<N).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\foreach \i/\x/\y in {0/-1/-1,1/-0.333/-1,2/0.333/-1,3/1/-1,4/1/-0.333,5/1/0.333,6/1/1,7/0.333/1,8/-0.333/1,9/-1/1,10/-1/0.333,11/-1/-0.333}
+ \coordinate (b\i) at (\x,\y);
+\foreach \i in {0,...,11}{\pgfmathtruncatemacro{\j}{mod(\i+1,12)}
+ \coordinate (m\i) at ($0.5*(b\i)+0.5*(b\j)$);\coordinate (c\i) at ($0.58*(m\i)$);}
+\foreach \i in {0,...,11}{\pgfmathtruncatemacro{\j}{mod(\i+1,12)}
+ \draw (b\i)--(c\i)--(b\j) (c\i)--(c\j) (c\i)--(0,0);\draw[very thick,blue] (b\i)--(b\j);}
+\foreach \i in {0,...,11}{\fill[blue] (b\i) circle(1.1pt);\fill (c\i) circle(0.9pt);}
+\fill (0,0) circle(1.1pt);
+\begin{scope}[xshift=3.6cm]
+\foreach \k in {0,...,7} \coordinate (v\k) at ({1.25*cos(22.5+45*\k)},{1.25*sin(22.5+45*\k)});
+\draw[very thick,blue] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--(v6)--(v7)--cycle;
+\draw[dashed,red,thick] (v0)--(v4);
+\foreach \a/\b/\l in {0/1/a,1/2/b,3/2/a,4/3/b,4/5/c,5/6/d,7/6/c,0/7/d}{
+ \draw[blue,very thick,-{Stealth[length=6pt]}] (v\a)--($(v\a)!0.62!(v\b)$);
+ \node[blue] at ($1.16*($0.5*(v\a)+0.5*(v\b)$)$){\small$\l$};}
+\node[red] at (0,0.12){\small};
+\end{scope}
+\end{tikzpicture}
+
+\small Left: the collar triangulation of a square ($m=2$). Right: the octagon of (iii), with the cut that shows it is two tori.
+\end{center}
+
+\step{It is a triangulation of $X$.} After glueing we have to check the condition of Def.~9.3.2. Points in the interior of $\Pi$ are not identified with other points. Interior division points of a side are identified only with one interior division point of the partner side, and corners only with corners.
+
+\emph{Each triangle is embedded in $X$.} At most two of its vertices are on the boundary, and then they are $b_i,b_{i+1}$. At least one of these is an interior division point of a side, and the other is a corner or the other division point of the same side. So they are not identified, and neither are other points of the edge $b_ib_{i+1}$.
+
+\emph{Different edges in $X$ have different pairs of endpoints.} For two edges on the boundary: let $p,q$ be the division points in $X$ of a pair of glued sides, and $K,K'$ the images of the corners. The three edges $\{K,p\},\{p,q\},\{q,K'\}$ are different sets, and $p,q$ occur in no other boundary edges. Edges with exactly one endpoint in the interior are $b_ic_i$ and $b_{i+1}c_i$; for given $c_i$ they have different second endpoints. Edges with both endpoints in the interior are not affected by the glueing.
+
+\emph{Different triangles have different vertex sets.} A triangle of type (1) has the single interior vertex $c_i$, which determines it. One of type (2) has the interior vertices $c_i,c_{i+1}$ and not $o$, which determine it. One of type (3) lies in the interior.
+
+Now let $D\neq D'$ be triangles in $X$. $X$ is the disjoint union of the vertices, the open edges and the open triangles. So $D\cap D'$ is a union of common vertices and common edges. They have at most two common vertices, since otherwise the vertex sets would be equal. If there are exactly two, the edge of $D$ and the edge of $D'$ between them have the same endpoints, so they are equal, and $D\cap D'$ is this edge. Otherwise $D\cap D'$ is a vertex or empty.
+
+\step{Counting.} Let $c$ be the number of points of $X$ that are images of corners of $\Pi$. Then
+\begin{align*}
+F&=3N=18m,\\
+E&=\tfrac N2\ (\text{boundary})+N\,(b_ic_i)+N\,(b_{i+1}c_i)+N\,(c_ic_{i+1})+N\,(c_io)=27m,\\
+V&=c+2m\ (\text{division points})+N+1=c+8m+1,
+\end{align*}
+\[
+\boxed{\ \chi(X)=V-E+F=1-m+c\ }
+\]
+
+\pt{ii} Here $\Pi$ is the square, $m=2$, so $\chi=c-1$. We determine the classes of corners.
+\begin{itemize}
+\item \emph{Torus:} $(0,y)\sim(1,y)$ and $(x,0)\sim(x,1)$ identify all four corners. $c=1$ and $\chi(T)=0$.
+\item \emph{Klein bottle:} $(0,y)\sim(1,y)$ gives $(0,0)\sim(1,0)$ and $(0,1)\sim(1,1)$. $(x,0)\sim(1-x,1)$ gives $(0,0)\sim(1,1)$. So $c=1$ and $\chi(K)=0$.
+\item \emph{Projective plane:} $(0,y)\sim(1,1-y)$ gives $(0,0)\sim(1,1)$ and $(0,1)\sim(1,0)$. $(x,0)\sim(1-x,1)$ gives the same identifications. So $c=2$ and $\chi(\R\P^2)=1$.
+\end{itemize}
+
+\pt{iii} Glue the sides of an octagon with corners $v_0,\dots,v_7$ according to the pattern $a\,b\,a\inv b\inv\,c\,d\,c\inv d\inv$, as in the picture. The diagonal from $v_0$ to $v_4$ cuts it into two pentagons. In each of them, glueing the four sides $a,b,a\inv,b\inv$ (or $c,d,c\inv,d\inv$) gives a torus with a disc removed, whose boundary is the diagonal: a pentagon is a square with one corner cut off, and the cut becomes a closed curve. So the octagon gives two tori, each with a disc removed, glued along the boundary circle. This is the doughnut with two holes.
+
+\emph{Corners.} Comparing the starting points and the endpoints of equally labelled arrows:
+\[
+a:\ v_0\sim v_3,\ v_1\sim v_2;\quad b:\ v_1\sim v_4,\ v_2\sim v_3;\quad c:\ v_4\sim v_7,\ v_5\sim v_6;\quad d:\ v_5\sim v_0,\ v_6\sim v_7 .
+\]
+So all corners are identified and $c=1$. With $m=4$, $\chi(S)=1-4+1=-2$.
+\end{sol}
+\begin{rem}
+The hint in the lecture notes glues opposite sides of the octagon by translations. Then $v_i\sim v_{i+5}$ for all $i$ modulo $8$, so again $c=1$ and $\chi=-2$. By the classification of compact surfaces both constructions give the same orientable surface of genus $2$. In general $\chi=2-2g$ for a doughnut with $g$ holes: use $4g$ sides, so $m=2g$ and $c=1$.
+\end{rem}
+\begin{cex}
+One has to subdivide. Cutting the square of the torus by a diagonal into two triangles is not a triangulation in the sense of Def.~9.3.2: after the glueing all vertices coincide, and the two triangles meet in all three edges. (The naive count $1-3+2=0$ gives the right answer, which can be justified with more general cell decompositions.)
+\end{cex}
+
+\begin{exo}{9.6.3}{Fermat curves}
+Let $F_d\subset\P^2_\C$ be given by $x^d+y^d=z^d$ with $d\geq1$.
+\begin{parts}
+\item Prove that $F_d$ is an irreducible smooth projective curve.
+\item Prove that $f\colon F_d\to\P^1$, $(x:y:z)\mapsto(x:z)$ is a well-defined morphism of varieties.
+\end{parts}
+\end{exo}
+\begin{idea}
+Read the equation as a polynomial in $y$ and apply Eisenstein's criterion. Smoothness is a computation of partial derivatives, and for (ii) we check that $x$ and $z$ never vanish together.
+\end{idea}
+\begin{sol}
+\pt{i} \emph{Irreducible.} We have $x^d+y^d-z^d=y^d+\prod_{i=0}^{d-1}(x-\zeta^iz)$ with $\zeta$ a primitive $d$-th root of unity. The $d$ linear factors are pairwise not proportional. So the prime $x-z$ divides $x^d-z^d$ exactly once, and by Eisenstein (\F{gauss}(b)) the polynomial is irreducible in $\C[x,z][y]$. So $F_d$ is irreducible, and it has dimension $1$ by Prop.~4.6.11.
+
+\emph{Smooth.} The partial derivatives $dx^{d-1}$, $dy^{d-1}$, $-dz^{d-1}$ have no common zero in $\P^2$ (for $d=1$ they are non-zero constants). So $F_d$ is smooth by \X{11.4.3}(ii), whose solution is independent of this one.
+
+\pt{ii} If $x=z=0$ at a point of $F_d$, then $y^d=0$, so $x=y=z=0$, which is impossible. So the linear forms $x,z$ have no common zero on $F_d$, and $f$ is a morphism by \F{toPn}(b).
+\end{sol}
+\begin{cex}
+On all of $\P^2$ the formula $(x:z)$ is not defined at $(0:1:0)$, and no morphism $\P^2\to\P^1$ extends it, by \X{10.3.2}. In characteristic $p$ the equation for $d=p$ is $(x+y-z)^p=0$, so $F_p$ is a line counted $p$ times.
+\end{cex}
+
+\begin{exo}{9.6.4}{Coverings of the sphere by itself}
+Let $f\colon\P^1\to\P^1$ be a map of complex varieties such that $f^\an\colon\CP^1\to\CP^1$ is a topological covering of degree $d$. What are the possible values of $d$?
+\end{exo}
+\begin{idea}
+Euler characteristics are multiplied by $d$ under a covering, and $\chi(S^2)=2$ is not zero.
+\end{idea}
+\begin{sol}
+Only $d=1$. By Theorem~9.3.8, $\chi(\CP^1)=d\,\chi(\CP^1)$, and $\chi(\CP^1)=\chi(S^2)=2\neq0$ by \X{8.5.4} and \X{9.6.2}. So $d=1$. This value occurs, for instance for $f=\id$. (By \X{7.7.18} the $f$ with $d=1$ are exactly the elements of $\PGL_2(\C)$.)
+\end{sol}
+\begin{exa}
+$z\mapsto z^d$ has degree $d$, but for $d\geq2$ it is not a covering: it is ramified at $0$ and $\infty$. In Riemann--Hurwitz: $2=2d-(d-1)-(d-1)$. On the torus, where $\chi=0$, coverings of every degree exist.
+\end{exa}
+
+\begin{exo}{9.6.5}{The double cover given by an elliptic curve}
+Let $a,b,c\in\C$ be distinct and let $C\subset\P^2_\C$ be the curve $y^2=(x-a)(x-b)(x-c)$. Define $\pi\colon C\to\P^1$ by $(X:Y:Z)\mapsto(X:Z)$ if $(X:Y:Z)\neq(0:1:0)$ and $(0:1:0)\mapsto(1:0)$.
+\begin{parts}
+\item Verify that $\pi$ is a map of complex varieties.
+\item Verify that $\pi^\an$ satisfies the hypotheses of Theorem~9.4.1 for some $d$. Take care with the point at $Z=0$.
+\item Compute the genus of $C$.
+\end{parts}
+\end{exo}
+\begin{idea}
+$\pi$ is the projection to the $x$-axis, so there are two points over a general $x$, and one point over $a,b,c$ and $\infty$. At infinity we rewrite the equation in the chart $Y=1$.
+\end{idea}
+\begin{sol}
+With $e_1=a+b+c$, $e_2=ab+ac+bc$, $e_3=abc$ the homogeneous equation is
+\[
+Y^2Z=X^3-e_1X^2Z+e_2XZ^2-e_3Z^3 .
+\]
+If $Z=0$, then $X=0$. So $O=(0:1:0)$ is the only point with $Z=0$, and also the only one with $X=Z=0$.
+
+\pt{i} On $C\ms\{O\}$ the map is a morphism by \F{toPn}(b). Near $O$ use the chart $Y=1$ with coordinates $X,Z$. The equation becomes
+\[
+Z\,w=X^3\quad\text{with }w=1+e_1X^2-e_2XZ+e_3Z^2 .\tag{$*$}
+\]
+Let $W=\{w\neq0\}\subset C\cap\{Y\neq0\}$, an open neighbourhood of $O$. On $W$ we have $Z=X^3/w$. If $X=0$ then $Z=0$, so $O$ is the only point of $W$ with $X=0$. At points of $W$ with $X\neq0$,
+\[
+\pi=(X:Z)=(1:Z/X)=(1:X^2/w),
+\]
+and at $O$ the last expression gives $(1:0)=\pi(O)$. So $\pi|_W=(1:X^2/w)$ is a morphism by \F{toPn}(a). By \X{4.7.5}, $\pi$ is a morphism.
+
+\pt{ii} \step{$C$ is a smooth irreducible projective curve.} The affine equation $y^2-g(x)$ with $g=(x-a)(x-b)(x-c)$ is irreducible, since $\deg g$ is odd (see \X{6.7.3}). So $C\ms\{O\}$ is irreducible. $O$ lies in its closure, because by $(*)$ the curve $C\cap\{Y\neq0\}$ has no isolated points (Prop.~4.6.11). So $C$ is irreducible. \emph{Smooth on the affine part:} a singular point would have $2y=0$ and $g(x)=g'(x)=0$, but $g$ has simple roots. \emph{Smooth at $O$:} the derivative of $Zw-X^3$ with respect to $Z$ at $(0,0)$ is $1$. Use \F{smooth}.
+
+So $C^\an$ and $\CP^1$ are compact Riemann surfaces. The map $\pi^\an$ is holomorphic, and it is surjective by \X{7.7.18}(i), since it is not constant.
+
+\step{Degree.} The fibre over $(x:1)$ consists of the points $(x,y)$ with $y^2=g(x)$. It has $2$ points if $x\notin\{a,b,c\}$ and one point if $x\in\{a,b,c\}$. The fibre over $(1:0)$ is $\{O\}$. Outside finitely many points $\pi^\an$ is a covering of degree $d$ (Fact~1 in Section~9.4). So $d=2$.
+
+\step{Ramification.} Near $(a,0)$, $y$ is a local coordinate by the implicit function theorem, since $\pp{}x(y^2-g(x))=-g'(a)\neq0$, and $x-a=y^2/((x-b)(x-c))$ is $y^2$ times a non-vanishing holomorphic function. So the ramification index is $2$. The same holds at $(b,0)$ and $(c,0)$. Near $O$, $X$ is a local coordinate by $(*)$, and in the coordinate $v=Z/X$ of $\P^1$ at $(1:0)$ the map is $v=X^2/w$ with $w(O)=1$. So the ramification index is $2$ again. At all other points $(x_0,y_0)$, $y_0\neq0$ and $x$ is a local coordinate, so there is no ramification.
+
+\pt{iii} Riemann--Hurwitz gives
+\[
+\chi(C^\an)=2\cdot\chi(\CP^1)-4\cdot(2-1)=4-4=0 .
+\]
+By Theorem~9.3.9, $0=2-2g$, so $g=1$.
+\end{sol}
+\begin{rem}
+The same computation for $y^2=g(x)$ with $\deg g=2m-1$ or $2m$ and distinct roots gives (after adding suitable smooth points at infinity) $2m$ ramification points and $2-2g=4-2m$, so $g=m-1$. These are the hyperelliptic curves.
+\end{rem}
+
+\begin{exo}{9.6.6}{A continuous map that is not algebraic}
+Give an example of a continuous map $\CP^1\to\CP^1$ that is not the analytification of a map of varieties $\P^1_\C\to\P^1_\C$.
+\end{exo}
+\begin{idea}
+Complex conjugation agrees with the identity on the real line, which is infinite. Two different morphisms from an irreducible curve can agree only at finitely many points.
+\end{idea}
+\begin{sol}
+Let $\sigma(x_0:x_1)=(\bar x_0:\bar x_1)$. It is well defined and continuous: in the charts $\C$ it is $z\mapsto\bar z$. (On the sphere it is the reflection in the plane through the poles and the real axis.)
+
+Suppose $\sigma=f^\an$ for a morphism $f\colon\P^1\to\P^1$. The set $E=\{P:f(P)=P\}=(f,\id)\inv(\Delta_{\P^1})$ is Zariski closed, because $\P^1$ is separated. It contains the infinitely many points $(r:1)$ with $r\in\R$. So $E=\P^1$ (\F{finite}), and $f=\id$. But $\sigma(i:1)=(-i:1)\neq(i:1)$, a contradiction.
+\end{sol}
+
+\begin{exo}{9.6.7}{A curve of genus $2$}
+Let $k=\C$ and let $X\subset\P^1\times\P^1$ be the zero set of $(x_0^3+x_1^3)y_0^2+(x_0^3-x_1^3)y_1^2$. Consider $f\colon X\to\P^1$, $((a_0:a_1),(b_0:b_1))\mapsto(a_0:a_1)$.
+\begin{parts}
+\item Prove that $X$ is a smooth curve.
+\item Determine the degree of $f$ and use Riemann--Hurwitz to show that the genus of $X$ is $2$.
+\item Let $P\in X$. Show that every divisor $D$ on $X$ satisfies $\deg D\leq\dim\Hh^0(X,D+P)$.
+\end{parts}
+\end{exo}
+\begin{idea}
+For fixed $(x_0:x_1)$ the equation is quadratic in $(y_0:y_1)$, so $f$ has degree $2$, and it is ramified where one of the two coefficients vanishes. Each coefficient is a binary cubic, so there are $3+3=6$ such points.
+\end{idea}
+\begin{sol}
+Write $A=x_0^3+x_1^3$ and $B=x_0^3-x_1^3$. They have no common zero in $\P^1$, because $A+B=2x_0^3$ and $A-B=2x_1^3$. The equation is $Ay_0^2+By_1^2=0$.
+
+\pt{i} \emph{Smooth.} $\P^1\times\P^1$ is covered by four charts $\cong\A^2$. In each we set one $x_i$ and one $y_j$ equal to $1$. Let $x,y$ be the two remaining coordinates. In the chart we get $F=\alpha(x)y^2+\beta(x)$, where
+\[
+(\alpha,\beta)=\pm(x^3+1,\,x^3-1)\quad\text{or}\quad\pm(x^3-1,\,x^3+1),
+\]
+up to the sign of one of the two entries. At a singular point of $Z(F)$:
+\[
+F=\alpha y^2+\beta=0,\qquad\pp Fy=2\alpha y=0,\qquad\pp Fx=\alpha'y^2+\beta'=0 .
+\]
+If $\alpha=0$, then $\beta=0$ by the first equation, which is impossible. So $y=0$, and then $\beta=0$ and $\beta'=\pm3x^2=0$. But $x=0$ is not a zero of $\beta=\pm(x^3\pm1)$. So there are no singular points, and $X$ is smooth of dimension $1$ by \F{smooth}. $X$ is closed in $\P^1\times\P^1$, since it is closed in each chart. So it is projective (Theorem~5.2.10).
+
+\emph{Irreducible.} (This is needed to speak of the genus.) In the chart $x_1=y_1=1$ we have $F=(x^3+1)y^2+(x^3-1)$. Its coefficients in $\C[x]$ have no common factor. If $F$ were reducible, then by \F{gauss}(a), $-\frac{x^3-1}{x^3+1}$ would be a square in $\C(x)$. It is not, because it has simple zeros. So $X_{11}=X\cap\{x_1y_1\neq0\}$ is irreducible. The other points of $X$ have $x_1=0$, hence $y_0^2+y_1^2=0$ ($2$ points), or $y_1=0$, hence $A=0$ ($3$ points). Since every component of $X$ has dimension $1$, these finitely many points lie in the closure of $X_{11}$. So $X=\overline{X_{11}}$ is irreducible.
+
+\pt{ii} The fibre of $f$ over $(x_0:x_1)$ is the set of $(y_0:y_1)$ with $Ay_0^2+By_1^2=0$. If $AB\neq0$, it has two points. If $A=0$ it is $\{(1:0)\}$, and if $B=0$ it is $\{(0:1)\}$. So $f$ is surjective of degree $2$. Exactly $6$ fibres have one point, namely those over the zeros of $AB=x_0^6-x_1^6$, which are distinct.
+
+\emph{Ramification.} For a point $Q$ of the target, $\sum_{P\in f\inv(Q)}e_P=d$: by Fact~2 in Section~9.4, a point $Q'\neq Q$ close to $Q$ has exactly $e_P$ preimages near each $P\in f\inv(Q)$, and by compactness no others, and $\#f\inv(Q')=d$. So the $6$ one-point fibres have $e_P=2$, and the other points have $e_P=1$. Riemann--Hurwitz gives
+\[
+\chi(X^\an)=2\cdot2-6\cdot1=-2=2-2g,\qquad g=2 .
+\]
+
+\pt{iii} By Riemann--Roch
+\[
+\dim\Hh^0(X,D+P)=\dim\Hh^1(X,D+P)+1-g+\deg(D+P)\geq1-2+\deg D+1=\deg D .
+\]
+\end{sol}

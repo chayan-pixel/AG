@@ -1,0 +1,394 @@
+\chapter{The category of algebraic varieties}
+
+\begin{exo}{5.5.1}{$\P^n$ is not affine}
+Show that $\P^n$ is not affine if $n>0$.
+\end{exo}
+\begin{idea}
+An affine variety has enough regular functions to separate its points. Projective space has only constants.
+\end{idea}
+\begin{sol}
+$\P^n$ is irreducible, hence connected, so $\OO_{\P^n}(\P^n)=k$ by Cor.~5.3.5. Suppose $\varphi\colon\P^n\iso Y$ with $Y\subset\A^m$ closed. Each coordinate $x_i$ of $\A^m$ gives a regular function $x_i\circ\varphi$ on $\P^n$, which is constant. So $\varphi$ is constant. But $\P^n$ has more than one point for $n>0$, so $\varphi$ is not injective, a contradiction.
+\end{sol}
+
+\begin{exo}{5.5.2}{Surjective on functions = closed embedding}
+Let $f\colon X\to Y$ be a morphism of affine varieties such that $f^*\colon\OO_Y(Y)\to\OO_X(X)$ is surjective.
+\begin{parts}
+\item Show that $\ker(f^*)$ is a radical ideal in $\OO_Y(Y)$.
+\item Let $Z\subset Y$ be the closed subvariety corresponding to $\ker(f^*)$ (\X{4.7.8}). Show that $f^*$ induces an isomorphism $\OO_Z(Z)\to\OO_X(X)$.
+\item Show that $f=i\circ f'$ with $i\colon Z\to Y$ the inclusion and $f'\colon X\to Z$ an isomorphism.
+\end{parts}
+\end{exo}
+\begin{idea}
+Affine varieties and reduced finitely generated $k$-algebras are the same thing with arrows reversed (Theorem~5.1.3). The factorisation of $f^*$ as quotient map followed by isomorphism translates into the factorisation of $f$.
+\end{idea}
+\begin{sol}
+\pt{i} $\OO_Y(Y)/\ker(f^*)\cong\OO_X(X)$ is a ring of functions, so it is reduced. Hence $\ker(f^*)$ is radical (Remark~1.2.5).
+
+\pt{ii} By \X{4.7.8} the restriction $i^*\colon\OO_Y(Y)\to\OO_Z(Z)$ is surjective with kernel $\ker(f^*)$. So
+\[
+\OO_Z(Z)\xleftarrow[\ i^*\ ]{\sim}\OO_Y(Y)/\ker(f^*)\xrightarrow[\ f^*\ ]{\sim}\OO_X(X),
+\]
+which gives an isomorphism $h\colon\OO_Z(Z)\to\OO_X(X)$ with $h\circ i^*=f^*$.
+
+\pt{iii} $X$ and $Z$ are affine. By Theorem~5.1.3 there is a unique morphism $f'\colon X\to Z$ with $(f')^*=h$, and it is an isomorphism because $h$ is. Then $(i\circ f')^*=(f')^*\circ i^*=h\circ i^*=f^*$. By the injectivity in Prop.~5.1.2, $i\circ f'=f$.
+\end{sol}
+\begin{exa}
+$f\colon\A^1\to\A^2$, $t\mapsto(t,t^2)$: $f^*\colon k[x,y]\to k[t]$ is surjective with kernel $(y-x^2)$, and $f$ is an isomorphism onto the parabola. On the other hand $t\mapsto(t^3,t^2)$ has $f^*$ with image $k[t^2,t^3]\neq k[t]$, and it is not an isomorphism onto its closed image (\X{4.7.11}).
+\end{exa}
+
+\begin{exo}{5.5.3}{Injective on functions = dense image}
+Let $f\colon X\to Y$ be a morphism of affine varieties such that $f^*\colon\OO_Y(Y)\to\OO_X(X)$ is injective. Show that $fX$ is dense in $Y$. Give an example with $fX\neq Y$.
+\end{exo}
+\begin{idea}
+If the image lies in a proper closed subset, some non-zero function vanishes on that subset. This function is killed by $f^*$.
+\end{idea}
+\begin{sol}
+Let $C=\overline{fX}$ and suppose $C\neq Y$. By \X{4.7.8}(iii) the kernel $J$ of $\OO_Y(Y)\to\OO_C(C)$ differs from the kernel for $C=Y$, which is $0$. So there is $h\neq0$ in $\OO_Y(Y)$ with $h|_C=0$. Then $f^*h=h\circ f=0$, contradicting injectivity.
+
+\emph{Example:} $X=Z(xy-1)\subset\A^2$, $Y=\A^1$, $f(x,y)=x$. Here $f^*\colon k[x]\to A(X)$ is injective: if $p\in k[x]$ vanishes on $fX=\A^1\ms\{0\}$, an infinite set, then $p=0$. But $0\notin fX$.
+\end{sol}
+\begin{rem}
+The converse also holds: if $fX$ is dense and $f^*h=0$, then $h$ vanishes on the dense set $fX$, so $h=0$.
+\end{rem}
+
+\begin{exo}{5.5.4}{The punctured plane is not affine}
+Let $X=\A^2\ms\{0\}$ with embedding $i\colon X\to\A^2$, and let $k[x_1,x_2]$ be the coordinate ring of $\A^2$.
+\begin{parts}
+\item Let $U_1=D(x_1)$ and $U_2=D(x_2)$. Verify that $X=U_1\cup U_2$ and show that $\OO_X(X)=\OO_X(U_1)\cap\OO_X(U_2)$ inside $K(X)$.
+\item Show that $\OO_X(X)=k[x_1,x_2]$ and that $i^*\colon\OO_{\A^2}(\A^2)\to\OO_X(X)$ is an isomorphism.
+\item Deduce that $X$ is not an affine variety.
+\end{parts}
+\end{exo}
+\begin{idea}
+A function on the punctured plane has denominators that are powers of $x_1$ and at the same time powers of $x_2$. By unique factorisation it has no denominator at all. So the missing point cannot be detected by functions, while for affine varieties functions detect everything.
+\end{idea}
+\begin{sol}
+\pt{i} $(a_1,a_2)\neq0$ if and only if $a_1\neq0$ or $a_2\neq0$, so $X=U_1\cup U_2$. $X$ is irreducible, so restriction embeds $\OO_X(X)$, $\OO_X(U_1)$, $\OO_X(U_2)$ and $\OO_X(U_1\cap U_2)$ in $K(X)$ (\F{ident}). Clearly $\OO_X(X)\subset\OO_X(U_1)\cap\OO_X(U_2)$. Conversely an element of the intersection is given by $f_1\in\OO_X(U_1)$ and $f_2\in\OO_X(U_2)$ that agree in $K(X)$, hence on $U_1\cap U_2$. Since $\OO_X$ is a sheaf, they glue to an element of $\OO_X(X)$.
+
+\pt{ii} By Prop.~4.1.9, $\OO_X(U_i)=k[x_1,x_2][1/x_i]$. Let $f$ be in both rings: $f=g/x_1^r=h/x_2^s$ with $g,h\in k[x_1,x_2]$, and $r\geq0$ chosen minimal. Then $x_2^sg=x_1^rh$. If $r>0$, then the prime element $x_1$ divides $x_2^sg$, so it divides $g$, and $r$ was not minimal. So $r=0$ and $f=g\in k[x_1,x_2]$. This shows that $i^*$, which is restriction, is surjective. It is injective by \F{ident}.
+
+\pt{iii} If $X$ were affine, then $i\colon X\to\A^2$ would be a morphism of affine varieties with $i^*$ an isomorphism. By Theorem~5.1.3 $i$ would be an isomorphism, in particular surjective. But $0\notin i(X)$.
+\end{sol}
+\begin{exa}
+Removing a \emph{curve} $Z(f)$ from $\A^2$ leaves the affine variety $D(f)$, and removing a point from $\A^1$ leaves the affine variety $D(x)$. The phenomenon is about removing something of codimension at least $2$; it is the algebraic form of Hartogs' theorem.
+\end{exa}
+
+\begin{exo}{5.5.5}{Pythagorean triples}
+Assume $\charp k\neq2$.
+\begin{parts}
+\item Give an isomorphism between $\P^1$ and $C=\Zp(x^2+y^2-z^2)\subset\P^2$.
+\item Parametrise all rational solutions of $x^2+y^2=z^2$.
+\item Parametrise all integer solutions of $x^2+y^2=z^2$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Write the equation as $y^2=(z-x)(z+x)$. In the coordinates $z+x,\,y,\,z-x$ this is the conic $X_1^2=X_0X_2$, which is $\P^1$ by \X{4.7.10}. The formulas have coefficients in the prime field, so they also parametrise the rational points. For integers we have to control common factors, and the only subtle prime is $2$.
+\end{idea}
+\begin{sol}
+\pt{i} The linear map $(x,y,z)\mapsto(X_0,X_1,X_2)=(z+x,\,y,\,z-x)$ is invertible because $\charp k\neq2$. It maps $C$ onto $\Zp(X_1^2-X_0X_2)$, since $X_0X_2-X_1^2=z^2-x^2-y^2$. Compose its inverse with the isomorphism $(s:t)\mapsto(s^2:st:t^2)$ of \X{4.7.10}: $z+x=s^2$, $y=st$, $z-x=t^2$. After multiplying all coordinates by $2$:
+\[
+\varphi\colon\P^1\iso C,\qquad(s:t)\mapsto(s^2-t^2:2st:s^2+t^2),
+\]
+with inverse $(x:y:z)\mapsto(z+x:y)=(y:z-x)$, whichever is defined.
+
+\pt{ii} \emph{Claim:} the solutions in $\Q^3$ are exactly the triples
+\[
+(x,y,z)=\lambda\,(s^2-t^2,\ 2st,\ s^2+t^2),\qquad\lambda\in\Q,\ s,t\in\Z\text{ coprime}.
+\]
+These are solutions, because $(s^2-t^2)^2+(2st)^2=(s^2+t^2)^2$. Conversely let $(x,y,z)\neq0$ be a rational solution. It defines a point of $C$ (with $k=\overline\Q$). Its image $(z+x:y)$ or $(y:z-x)$ under $\varphi\inv$ has rational coordinates, and we can scale them to coprime integers $s,t$. Then $(x:y:z)=\varphi(s:t)$, so $(x,y,z)=\lambda(s^2-t^2,2st,s^2+t^2)$. Here $\lambda\in\Q$, because all entries are rational and $s^2+t^2\neq0$. The zero solution is $\lambda=0$.
+
+\pt{iii} \emph{Claim:} up to exchanging $x$ and $y$, the solutions in $\Z^3$ are exactly the triples
+\[
+(x,y,z)=d\,(m^2-n^2,\ 2mn,\ m^2+n^2),\qquad d\in\Z,\ m,n\in\Z\text{ coprime and not both odd}.
+\]
+These are integer solutions. Conversely let $(x,y,z)$ be a non-zero integer solution. Dividing by the greatest common divisor, we may assume that $x,y,z$ have no common prime factor; we have to show that then the formula holds with $d=\pm1$.
+
+\step{Parity.} $x$ and $y$ are not both even, since then $z$ would be even too. They are not both odd, since then $z^2\equiv2\pmod 4$, which is impossible. Exchanging $x$ and $y$ if necessary, let $x$ be odd and $y$ even; then $z$ is odd. By (ii), $(x,y,z)=\lambda(m^2-n^2,2mn,m^2+n^2)$ with coprime integers $m,n$ and $\lambda\in\Q^\times$.
+
+\step{$m,n$ not both odd.} Let $p$ be a prime dividing $m^2-n^2$, $2mn$ and $m^2+n^2$. Then $p$ divides $2m^2$ and $2n^2$, so $p=2$ as $m,n$ are coprime. But $m^2+n^2$ is odd. So $(m^2-n^2,2mn,m^2+n^2)$ is an integer vector without common prime factor. So is $(x,y,z)$, and hence $\lambda=\pm1$.
+
+\step{$m,n$ both odd cannot happen.} Put $u=\frac{m+n}2$ and $v=\frac{m-n}2$. These are coprime integers, because $m=u+v$ and $n=u-v$ are coprime, and not both odd, because $u+v=m$ is odd. We compute
+\[
+(m^2-n^2,\ 2mn,\ m^2+n^2)=2\,(2uv,\ u^2-v^2,\ u^2+v^2).
+\]
+By the previous step the vector on the right has no common prime factor, so $2\lambda=\pm1$ and $y=\pm(u^2-v^2)$ is odd. This contradicts the choice of $y$.
+\end{sol}
+\begin{exa}
+$(m,n)=(2,1)$ gives $(3,4,5)$, $(3,2)$ gives $(5,12,13)$, and $(4,1)$ gives $(15,8,17)$. Geometrically, $(s:t)$ is the slope parameter of lines through the point $(-1:0:1)$ of the circle:
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\draw[->,gray] (-1.5,0)--(1.6,0);\draw[->,gray] (0,-1.25)--(0,1.4);
+\draw[thick,blue] (0,0) circle(1);
+\draw[red,thick] (-1.35,-0.175)--(1.15,1.075);
+\fill (-1,0) circle(1.6pt) node[below left=3pt]{$(-1,0)$};
+\fill (0.6,0.8) circle(1.6pt) node[above=3pt]{$(\frac35,\frac45)$};
+\node[red] at (1.95,0.75){slope $\frac ts=\frac12$};
+\end{tikzpicture}
+\end{center}
+In characteristic $2$ the conic $x^2+y^2=z^2$ is the double line $(x+y+z)^2=0$, so the hypothesis $\charp k\neq2$ is needed for the formula. (The zero set is then a line, which is still isomorphic to $\P^1$.)
+\end{exa}
+
+\begin{exo}{5.5.6}{The Frobenius morphism}
+Let $q$ and $n$ be positive integers.
+\begin{parts}
+\item Show that $f\colon\P^n\to\P^n$, $(a_0:\dots:a_n)\mapsto(a_0^q:\dots:a_n^q)$ is a morphism of varieties.
+\item Assume from here on that $\charp k=p>0$ and $q=p^d$ with $d>0$. Show that $f$ is bijective but not an isomorphism.
+\item Find all $P\in\P^n$ with $f(P)=P$.
+\end{parts}
+\end{exo}
+\begin{idea}
+In characteristic $p$ the map $a\mapsto a^q$ is a field automorphism of $k$, hence bijective, but its inverse $a\mapsto a^{1/q}$ is not given by polynomials. Its fixed points are the elements of $\FF_q$.
+\end{idea}
+\begin{sol}
+\pt{i} The forms $x_0^q,\dots,x_n^q$ are homogeneous of the same degree and have no common zero on $\P^n$. So $f$ is a morphism by \F{toPn}(b).
+
+\pt{ii} The map $F\colon k\to k$, $a\mapsto a^q$ is a ring morphism, because $(a+b)^p=a^p+b^p$. It is injective since $k$ is a field, and surjective since $k$ is algebraically closed.
+
+\emph{$f$ is surjective:} $(b_0:\dots:b_n)=f(F\inv b_0:\dots:F\inv b_n)$. \emph{$f$ is injective:} if $a_i^q=\lambda b_i^q$ for all $i$, with $\lambda=\mu^q$, then $a_i^q=(\mu b_i)^q$, so $a_i=\mu b_i$ for all $i$.
+
+\emph{$f$ is not an isomorphism:} $f\inv(U_0)=U_0$. If $f$ were an isomorphism, then so would be its restriction $U_0\to U_0$, hence also the pullback on $\OO(U_0)=k[y_1,\dots,y_n]$, $y_j=x_j/x_0$. This pullback sends $y_j\mapsto y_j^q$, so its image is $k[y_1^q,\dots,y_n^q]$. This does not contain $y_1$, since $n\geq1$ and $q>1$.
+
+\pt{iii} \emph{Claim:} $f(P)=P$ if and only if $P\in\P^n(\FF_q)$, that is, $P$ has homogeneous coordinates in $\FF_q=\{a\in k:a^q=a\}$. If $P=(a_0:\dots:a_n)$ with $a_i\in\FF_q$, then clearly $f(P)=P$. Conversely let $f(P)=P$ and normalise some coordinate $a_i=1$. Then $a_j^q=\lambda a_j$ for all $j$, and $j=i$ gives $\lambda=1$. So $a_j^q=a_j$ for all $j$. The number of fixed points is
+\[
+\#\P^n(\FF_q)=\frac{q^{n+1}-1}{q-1}=1+q+\dots+q^n .
+\]
+\end{sol}
+\begin{exa}
+For $q=p=2$ and $n=1$ the fixed points are $(1:0)$, $(0:1)$ and $(1:1)$, the three points of $\P^1(\mathbb F_2)$.
+\end{exa}
+
+\begin{exo}{5.5.7}{Extending morphisms of affine varieties}
+Let $X\subset\A^m$ and $Y\subset\A^n$ be closed and $f\colon X\to Y$ a morphism. Show that $f$ extends to a morphism $\bar f\colon\A^m\to\A^n$.
+\end{exo}
+\begin{idea}
+A morphism to $\A^n$ is an $n$-tuple of regular functions, and every regular function on $X$ is the restriction of a polynomial.
+\end{idea}
+\begin{sol}
+Write $f=(f_1,\dots,f_n)$. By Prop.~4.3.9, $f_i\in\OO_X(X)$. By Theorem~4.1.8 there are polynomials $F_i\in k[x_1,\dots,x_m]$ with $F_i|_X=f_i$. Then $\bar f=(F_1,\dots,F_n)\colon\A^m\to\A^n$ is a morphism by Prop.~4.3.9, and $\bar f|_X=f$.
+\end{sol}
+\begin{cex}
+The extension is not unique (add elements of $I(X)$). For $X$ not closed it can fail: $x\mapsto1/x$ on $\A^1\ms\{0\}$ does not extend to $\A^1$. For projective varieties it can fail even for closed $X$; see \X{10.3.3}.
+\end{cex}
+
+\begin{exo}{5.5.8}{Slices, and functions on products}
+Let $X$ and $Y$ be varieties.
+\begin{parts}
+\item Let $P\in X$. Show that $Y\to X\times Y$, $Q\mapsto(P,Q)$ is a morphism.
+\item Assume $\OO_X(X)=k$. Show that $\OO_{X\times Y}(X\times Y)\cong\OO_Y(Y)$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Restrict a function on $X\times Y$ to the slices $X\times\{Q\}$. Each restriction is constant by hypothesis, so the function depends only on $Q$.
+\end{idea}
+\begin{sol}
+\pt{i} The constant map $c_P\colon Y\to X$ is a morphism: it is a composition $Y\to\mathrm{pt}\to X$ (\X{4.7.2}). By the universal property of the product (Theorem~5.2.9), $(c_P,\id_Y)\colon Y\to X\times Y$ is a morphism, and it sends $Q$ to $(P,Q)$.
+
+\pt{ii} Consider $p_2^*\colon\OO_Y(Y)\to\OO_{X\times Y}(X\times Y)$, $g\mapsto g\circ p_2$, a $k$-algebra morphism. $X\neq\emptyset$, because $\OO_\emptyset(\emptyset)=0\neq k$; fix $P_0\in X$.
+
+\emph{Injective:} $p_2$ is surjective because $X\neq\emptyset$, so $g\circ p_2=0$ implies $g=0$.
+
+\emph{Surjective:} let $F\in\OO_{X\times Y}(X\times Y)$. For $Q\in Y$, the function $P\mapsto F(P,Q)$ on $X$ is regular, by (i) with the roles of $X$ and $Y$ exchanged. So it is constant, and $F(P,Q)=F(P_0,Q)=:g(Q)$ for all $P$. By (i), $g$ is the pullback of $F$ along $Q\mapsto(P_0,Q)$, so $g\in\OO_Y(Y)$. And $F=p_2^*g$.
+\end{sol}
+\begin{rem}
+This is the easy relative of the rigidity lemma for abelian varieties: on a product with a projective connected factor, functions do not depend on that factor.
+\end{rem}
+
+\begin{exo}{5.5.9}{Fibre products of affine varieties}
+Let $X\subset\A^n$, $Y\subset\A^m$ and $S\subset\A^\ell$ be closed, and let $f\colon X\to S$, $g\colon Y\to S$ be morphisms.
+\begin{parts}
+\item Show that $X\times_SY:=\{(x,y)\in X\times Y:f(x)=g(y)\}\subset\A^{n+m}$ is closed.
+\item Show that the projections $p\colon X\times_SY\to X$ and $q\colon X\times_SY\to Y$ are morphisms.
+\item Show that $X\times_SY$ is the fibre product: for every variety $Z$ and all morphisms $\varphi\colon Z\to X$, $\psi\colon Z\to Y$ with $f\circ\varphi=g\circ\psi$ there is a unique morphism $h\colon Z\to X\times_SY$ with $p\circ h=\varphi$ and $q\circ h=\psi$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Inside the product, ``$f(x)=g(y)$'' is a system of polynomial equations. The universal property of the product does the rest.
+\end{idea}
+\begin{sol}
+\pt{i} By \X{5.5.7} extend $f,g$ to polynomial maps $\bar f=(F_1,\dots,F_\ell)\colon\A^n\to\A^\ell$ and $\bar g=(G_1,\dots,G_\ell)\colon\A^m\to\A^\ell$. Then
+\[
+X\times_SY=(X\times Y)\cap Z\bigl(F_1(x)-G_1(y),\dots,F_\ell(x)-G_\ell(y)\bigr),
+\]
+which is closed in $\A^{n+m}$, since $X\times Y$ is.
+
+\pt{ii} $p$ is the composition of the inclusion $X\times_SY\to X\times Y$, a morphism by \X{4.7.7}, with $p_1$. The same holds for $q$.
+
+\pt{iii} \emph{Uniqueness:} $h(z)$ must be $(\varphi(z),\psi(z))$. \emph{Existence:} the map $h(z)=(\varphi(z),\psi(z))$ is a morphism $Z\to X\times Y$ by Theorem~5.2.6. Its image lies in $X\times_SY$, because $f(\varphi(z))=g(\psi(z))$. By \X{4.7.7} it is a morphism $Z\to X\times_SY$.
+\end{sol}
+\begin{exa}
+If $S$ is a point, $X\times_SY=X\times Y$. If $Y=\{s\}\hookrightarrow S$, then $X\times_SY$ is the fibre $f\inv(s)$. If $X,Y\subset S$ are closed subsets, then $X\times_SY\cong X\cap Y$.
+
+In the category of schemes the fibre product can have nilpotent functions. For $f\colon\A^1\to\A^1$, $x\mapsto x^2$ and $s=0$ the variety $f\inv(0)$ is a reduced point, while the scheme-theoretic fibre is $\Spec k[x]/(x^2)$.
+\end{exa}
+
+\begin{exo}{5.5.10}{Compact spaces and closed projections}
+Let $X$ be a compact topological space and $Y$ an arbitrary topological space. Show that the projection $\pi\colon X\times Y\to Y$ is closed.
+\end{exo}
+\begin{idea}
+Show that the complement of the image is open. If the slice over $y$ misses a closed set, then by compactness a whole tube around the slice misses it (the ``tube lemma'').
+\end{idea}
+\begin{sol}
+Let $C\subset X\times Y$ be closed and $y\in Y\ms\pi(C)$. For every $x\in X$, $(x,y)\notin C$. So there are open $U_x\ni x$ in $X$ and $V_x\ni y$ in $Y$ with $(U_x\times V_x)\cap C=\emptyset$. By compactness $X=U_{x_1}\cup\dots\cup U_{x_r}$. Put $V=V_{x_1}\cap\dots\cap V_{x_r}$, an open neighbourhood of $y$. Then $(X\times V)\cap C=\emptyset$, since every point of $X\times V$ lies in some $U_{x_i}\times V_{x_i}$. So $V\cap\pi(C)=\emptyset$, and $Y\ms\pi(C)$ is open. (If $X=\emptyset$ there is nothing to show.)
+\end{sol}
+\begin{cex}
+For $X=\R$, not compact, the projection of the closed hyperbola $\{xy=1\}\subset\R\times\R$ is $\R\ms\{0\}$, which is not closed.
+\end{cex}
+
+\begin{exo}{5.5.11}{Products and closed subvarieties of complete varieties}
+Show that the product of two complete varieties is complete. Show that a closed subvariety of a complete variety is complete.
+\end{exo}
+\begin{idea}
+The composition of closed maps is closed, and the restriction of a closed map to a closed subset is closed.
+\end{idea}
+\begin{sol}
+\step{Products.} Let $X_1,X_2$ be complete and $Y$ a variety. The projection $(X_1\times X_2)\times Y\to Y$ is the composition
+\[
+(X_1\times X_2)\times Y\cong X_1\times(X_2\times Y)\to X_2\times Y\to Y .
+\]
+The first map is an isomorphism, since both sides have the universal property of the triple product. The second is closed because $X_1$ is complete (applied to the variety $X_2\times Y$), and the third because $X_2$ is complete. So the composition is closed.
+
+\step{Closed subvarieties.} Let $X$ be complete, $X'\subset X$ closed and $Y$ a variety. Let $T=p_1\inv(X')\subset X\times Y$, a closed subset, with its structure of closed subvariety. \emph{Claim:} $T$, with the two projections, is the product $X'\times Y$. Let $Z$ be a variety with morphisms $a\colon Z\to X'$ and $b\colon Z\to Y$. Then $(a,b)\colon Z\to X\times Y$ is a morphism with image in $T$, so it is a morphism to $T$ by \X{4.7.7}. It is clearly the unique one with components $a$ and $b$. This proves the claim. Now let $C\subset X'\times Y=T$ be closed. Then $C$ is closed in $X\times Y$, and its image in $Y$ is closed because $X$ is complete.
+\end{sol}
+\begin{cex}
+Closedness is needed: $\A^1$ is an open subvariety of the complete variety $\P^1$, and it is not complete (\X{5.5.12}).
+\end{cex}
+
+\begin{exo}{5.5.12}{$\A^n$ is not complete}
+Show that $\A^n$ is complete if and only if $n=0$.
+\end{exo}
+\begin{idea}
+Reduce to $\A^1$, where the hyperbola is the counterexample.
+\end{idea}
+\begin{sol}
+For $n=0$, $\A^0$ is a point and $\pi\colon\A^0\times Y\to Y$ is an isomorphism, so it is closed.
+
+For $n>0$, the line $Z(x_2,\dots,x_n)\subset\A^n$ is a closed subvariety isomorphic to $\A^1$. If $\A^n$ were complete, then $\A^1$ would be complete by \X{5.5.11}. But the projection of the closed set $Z(xy-1)\subset\A^1\times\A^1$ to the second factor is $\A^1\ms\{0\}$, which is not closed (Example~5.3.3).
+\end{sol}
+
+\begin{exo}{5.5.13}{Products of projective varieties; separatedness}
+Let $\Psi\colon\P^{m-1}\times\P^{n-1}\to\P^{mn-1}$, $\bigl((a_1:\dots:a_m),(b_1:\dots:b_n)\bigr)\mapsto(a_1b_1:\dots:a_mb_n)$ be the Segre map. Let $X\subset\P^{m-1}$ and $Y\subset\P^{n-1}$ be closed.
+\begin{parts}
+\item Show that $\Psi$ is a morphism of varieties.
+\item Show that $\Psi(\P^{m-1}\times\P^{n-1})$ is closed in $\P^{mn-1}$.
+\item Show that $\Psi$ is an isomorphism from the product variety $\P^{m-1}\times\P^{n-1}$ to the projective variety $\Psi(\P^{m-1}\times\P^{n-1})$.
+\item Show that $\Psi$ restricts to an isomorphism from the product variety $X\times Y$ to the projective variety $\Psi(X\times Y)$.
+\item Show that the diagonal $\Delta_{\P^{n-1}}$ is closed in $\P^{n-1}\times\P^{n-1}$.
+\item Show that quasi-projective varieties are separated.
+\end{parts}
+\end{exo}
+\begin{idea}
+The set-theoretic work was done in \X{3.6.6}. What remains is to see that $\Psi$ and its inverse are given by regular functions. The inverse is easy: a rank-one matrix determines $a$ as any non-zero column and $b$ as any non-zero row. Closedness of the diagonal is then the equation ``the matrix is symmetric''.
+\end{idea}
+\begin{sol}
+Let $z_{ij}$ be the coordinates on $\P^{mn-1}$, $W_{ij}=\{z_{ij}\neq0\}$, $U_i=\{a_i\neq0\}\subset\P^{m-1}$, $V_j=\{b_j\neq0\}\subset\P^{n-1}$ and $Q=\operatorname{im}\Psi$.
+
+\pt{i} $\Psi(U_i\times V_j)\subset W_{ij}$. In the affine coordinates $z_{kl}/z_{ij}$ of $W_{ij}$ the map is
+\[
+\frac{z_{kl}}{z_{ij}}=\frac{a_k}{a_i}\cdot\frac{b_l}{b_j},
+\]
+a product of regular functions on $U_i\times V_j$. So $\Psi|_{U_i\times V_j}$ is a morphism by Prop.~4.3.9. The $U_i\times V_j$ form an open cover of $\P^{m-1}\times\P^{n-1}$, so $\Psi$ is a morphism by \X{4.7.5}.
+
+\pt{ii} This is \X{3.6.6}(iii).
+
+\pt{iii} By \X{3.6.6}(ii), $\Psi\colon\P^{m-1}\times\P^{n-1}\to Q$ is bijective, and it is a morphism to the closed subvariety $Q$ by \X{4.7.7}. By the proof of \X{3.6.6}(iii), on $Q\cap W_{ij}$ the inverse is
+\[
+z\mapsto\bigl((z_{1j}:\dots:z_{mj}),\ (z_{i1}:\dots:z_{in})\bigr).
+\]
+Both components are morphisms by \F{toPn}(b), since $z_{ij}\neq0$ occurs in both. So the inverse is a morphism on each $Q\cap W_{ij}$ by the universal property of the product, and it is a morphism by \X{4.7.5}.
+
+\pt{iv} $X\times Y=p_1\inv X\cap p_2\inv Y$ is closed in $\P^{m-1}\times\P^{n-1}$. The product variety $X\times Y$ is the corresponding closed subvariety, by the argument in \X{5.5.11} applied to both factors. By (iii) $\Psi$ is an isomorphism onto $Q$. So $\Psi(X\times Y)$ is closed in $Q$, hence in $\P^{mn-1}$, and $\Psi$ restricts to an isomorphism of closed subvarieties. This proves Theorem~5.2.10.
+
+\pt{v} Let $m=n$. Since $\Psi$ is continuous, $\Psi\inv\bigl(\bigcap_{i,j}\Zp(z_{ij}-z_{ji})\bigr)=\{(a,b):a_ib_j=a_jb_i\text{ for all }i,j\}$ is closed. The condition says that all $2\times2$ minors of the matrix with rows $a$ and $b$ vanish, that is, $a$ and $b$ are proportional. So this set is $\Delta_{\P^{n-1}}$.
+
+\pt{vi} Let $X$ be quasi-projective, so $X$ is isomorphic to an open subvariety of a closed $\bar X\subset\P^{n-1}$. The inclusion $j\colon X\to\P^{n-1}$ is a morphism, hence so is $j\times j\colon X\times X\to\P^{n-1}\times\P^{n-1}$ by the universal property. Since $j$ is injective, $\Delta_X=(j\times j)\inv(\Delta_{\P^{n-1}})$, which is closed by (v).
+\end{sol}
+
+\begin{exo}{5.5.14}{Glueing two varieties}
+Let $X_1,X_2$ be varieties, $U_1\subset X_1$, $U_2\subset X_2$ open and $\varphi\colon U_1\iso U_2$ an isomorphism. Let $X=(X_1\sqcup X_2)/{\sim}$ with $x\sim\varphi(x)$ for $x\in U_1$, with the quotient topology, and let $\iota_i\colon X_i\to X$ be the natural maps. For $U\subset X$ open let $\OO_X(U)$ be the ring of functions $f\colon U\to k$ with $f\circ\iota_i\in\OO_{X_i}(\iota_i\inv U)$ for $i=1,2$. Show that $(X,\OO_X)$ is an algebraic variety.
+\end{exo}
+\begin{idea}
+Show that each $\iota_i$ identifies $X_i$ with an open subset of $X$, including its regular functions. Then $X$ is covered by two varieties, and being a variety is a local condition.
+\end{idea}
+\begin{sol}
+\step{$\iota_i$ is a homeomorphism onto an open subset.} Each equivalence class is $\{x,\varphi(x)\}$ with $x\in U_1$, or a single point. So $\iota_1$ and $\iota_2$ are injective. By definition of the quotient topology, $W\subset X$ is open if and only if $\iota_1\inv W$ and $\iota_2\inv W$ are open. So the $\iota_i$ are continuous. Let $V\subset X_1$ be open. Then $\iota_1\inv(\iota_1V)=V$ and $\iota_2\inv(\iota_1V)=\varphi(V\cap U_1)$, and both are open. So $\iota_1V$ is open in $X$. Hence $\iota_1$ is an open embedding. The same holds for $\iota_2$ with $\varphi\inv$.
+
+\step{$(X,\OO_X)$ is a $k$-space.} $\OO_X(U)$ is a $k$-algebra of functions, because the $f\mapsto f\circ\iota_i$ are compatible with sums, products and constants. Conditions (i) and (ii) of Def.~4.3.1 follow from those for $X_1$ and $X_2$: if $f$ is regular on a neighbourhood $U_P$ of every $P\in U$, then $f\circ\iota_i$ is regular on the sets $\iota_i\inv(U_P)$, which cover $\iota_i\inv U$.
+
+\step{$\iota_1$ is an isomorphism of $k$-spaces $X_1\iso(\iota_1X_1,\OO_X|)$.} Let $V\subset X_1$ be open and $f\colon\iota_1V\to k$ a function. We must show that $f\in\OO_X(\iota_1V)$ if and only if $f\circ\iota_1\in\OO_{X_1}(V)$. ``Only if'' is the definition. Conversely let $g=f\circ\iota_1$ be regular on $V$. On $\iota_2\inv(\iota_1V)=\varphi(V\cap U_1)$ we have $\iota_2=\iota_1\circ\varphi\inv$, so $f\circ\iota_2=g\circ\varphi\inv$ there. This is regular because $\varphi\inv$ is a morphism. So $f\in\OO_X(\iota_1V)$. The same holds for $\iota_2$.
+
+\step{Conclusion.} $X=\iota_1X_1\cup\iota_2X_2$ is a union of two open subsets that are varieties. So every point of $X$ has an open neighbourhood isomorphic to a closed subset of some $\A^n$, and $X$ is a variety.
+\end{sol}
+
+\begin{exo}{5.5.15}{Glueing two lines to $\P^1$}
+In \X{5.5.14} take $X_1=X_2=\A^1$, $U_1=U_2=\A^1\ms\{0\}$ and $\varphi(a)=a\inv$. Show that the resulting variety $X$ is isomorphic to $\P^1$.
+\end{exo}
+\begin{idea}
+$\P^1$ is covered by two affine lines with coordinates $x$ and $1/x$. This is exactly the glueing datum.
+\end{idea}
+\begin{sol}
+Define $\psi_1\colon X_1\to\P^1$, $a\mapsto(a:1)$ and $\psi_2\colon X_2\to\P^1$, $b\mapsto(1:b)$. These are isomorphisms onto the standard opens $\{x_1\neq0\}$ and $\{x_0\neq0\}$ (Prop.~4.3.6). For $a\in U_1$, $\psi_2(\varphi(a))=(1:a\inv)=(a:1)=\psi_1(a)$. So they induce a map $\psi\colon X\to\P^1$ with $\psi\circ\iota_i=\psi_i$.
+
+$\psi$ is surjective, because the two standard opens cover $\P^1$. It is injective: each $\psi_i$ is injective, and if $\psi_1(a)=\psi_2(b)$, then $(a:1)=(1:b)$, so $ab=1$, which means $b=\varphi(a)$ and $\iota_1(a)=\iota_2(b)$.
+
+$\psi$ and $\psi\inv$ are morphisms, because on the open covers $\{\iota_iX_i\}$ of $X$ and $\{\psi_iX_i\}$ of $\P^1$ they are the isomorphisms $\psi_i\circ\iota_i\inv$ and their inverses (\X{4.7.5}).
+\end{sol}
+\begin{cex}
+The glueing map matters. With $\varphi(a)=a$ instead of $\varphi(a)=a\inv$ the result is the line with two origins, which is not separated (\X{5.5.16}).
+\end{cex}
+
+\begin{exo}{5.5.16}{The line with two origins}
+In \X{5.5.14} take $X_1=X_2=\A^1$, $U_1=U_2=\A^1\ms\{0\}$ and $\varphi(a)=a$. Show that the resulting variety $X$ is not separated.
+\end{exo}
+\begin{idea}
+Two points ``with the same neighbours'' cannot be separated. To prove it, run through $X\times X$ along the curve $a\mapsto(\iota_1(a),\iota_2(a))$. It lies on the diagonal for $a\neq0$ and leaves it at $a=0$.
+\end{idea}
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (-2.5,0)--(-0.08,0) (0.08,0)--(2.5,0);
+\fill (0,0.13) circle(1.9pt) node[above]{$\iota_1(0)$};\fill (0,-0.13) circle(1.9pt) node[below]{$\iota_2(0)$};
+\end{tikzpicture}
+\end{center}
+\begin{sol}
+Let $h\colon\A^1\to X\times X$, $a\mapsto(\iota_1(a),\iota_2(a))$. It is a morphism by the universal property of the product, because $\iota_1$ and $\iota_2$ are morphisms. For $a\neq0$ we have $\iota_1(a)=\iota_2(\varphi(a))=\iota_2(a)$, and $\iota_1(0)\neq\iota_2(0)$, because $0\notin U_1$. So $h\inv(\Delta_X)=\A^1\ms\{0\}$, which is not closed in $\A^1$. Since $h$ is continuous, $\Delta_X$ is not closed.
+\end{sol}
+\begin{rem}
+Other symptoms: the morphisms $\iota_1,\iota_2\colon\A^1\to X$ agree on the dense set $\A^1\ms\{0\}$ but are not equal. And by \X{5.5.13}(vi), $X$ is not quasi-projective.
+\end{rem}
+
+\begin{exo}{5.5.17}{Products of separated varieties}
+Show that the product of two separated varieties is separated.
+\end{exo}
+\begin{idea}
+Two pairs are equal if and only if both components are equal. So the diagonal of $X\times Y$ is an intersection of two preimages of closed sets.
+\end{idea}
+\begin{sol}
+Let $X,Y$ be separated and $T=X\times Y$. Consider the morphisms
+\[
+\begin{aligned}
+\alpha&\colon T\times T\to X\times X,&\bigl((x,y),(x',y')\bigr)&\mapsto(x,x'),\\
+\beta&\colon T\times T\to Y\times Y,&\bigl((x,y),(x',y')\bigr)&\mapsto(y,y').
+\end{aligned}
+\]
+They are morphisms by the universal property. Then $\Delta_T=\alpha\inv(\Delta_X)\cap\beta\inv(\Delta_Y)$ is closed.
+\end{sol}
+
+\begin{exo}{5.5.18}{Graphs, and images of complete varieties}
+Let $f\colon X\to Y$ be a morphism of varieties and $\Gamma=\{(x,f(x)):x\in X\}\subset X\times Y$ its graph.
+\begin{parts}
+\item Assume that $Y$ is separated. Show that $\Gamma$ is closed.
+\item Assume that $Y$ is separated and $X$ is complete. Show that $f$ is closed.
+\end{parts}
+\end{exo}
+\begin{idea}
+The graph is the locus where two morphisms $X\times Y\to Y$ agree, so it is a preimage of the diagonal. The image of $C\subset X$ is the projection of the part of the graph over $C$, and completeness makes projections closed. This is the algebraic version of ``a continuous map from a compact space to a Hausdorff space is closed''.
+\end{idea}
+\begin{sol}
+\pt{i} Let $g\colon X\times Y\to Y\times Y$, $(x,y)\mapsto(f(x),y)$. It is a morphism by the universal property. Then $g\inv(\Delta_Y)=\{(x,y):f(x)=y\}=\Gamma$ is closed, because $\Delta_Y$ is closed.
+
+\pt{ii} Let $C\subset X$ be closed and $\pi\colon X\times Y\to Y$ the projection. Then $f(C)=\pi\bigl(\Gamma\cap p_1\inv(C)\bigr)$. The set in brackets is closed by (i) and continuity of $p_1$. Since $X$ is complete, $\pi$ is closed, so $f(C)$ is closed.
+\end{sol}
+\begin{cex}
+\emph{$Y$ separated is needed in (i) and (ii).} For the line $X$ with two origins of \X{5.5.16}, the graph of $\id_X$ is $\Delta_X$, which is not closed. For (ii), glue two copies of $\P^1$ along the complement of a point. The result $Y$ is not separated. The inclusion $\P^1\to Y$ of one copy has an image that is open and dense, but not closed.
+
+\emph{$X$ complete is needed in (ii).} The inclusion $\A^1\to\P^1$ is not closed.
+\end{cex}

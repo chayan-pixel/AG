@@ -1,0 +1,216 @@
+\chapter{Projective space and its algebraic sets}
+
+Recall that a topological space $X$ is irreducible if and only if it is non-empty and any two non-empty open subsets of $X$ intersect (\X{1.6.7}).
+
+\begin{exo}{2.5.1}{Continuous images of irreducible spaces}
+Let $f\colon X\to Y$ be continuous and surjective with $X$ irreducible. Show that $Y$ is irreducible.
+\end{exo}
+\begin{idea}
+Pull two open sets of $Y$ back to $X$, where they must meet.
+\end{idea}
+\begin{sol}
+$Y\neq\emptyset$ because $X\neq\emptyset$. Let $U,V\subset Y$ be non-empty and open. Then $f\inv U$ and $f\inv V$ are open by continuity and non-empty by surjectivity. So they have a common point $x$, and $f(x)\in U\cap V$.
+\end{sol}
+\begin{cex}
+The converse is false. The projection $Z(xy)\to\A^1$, $(x,y)\mapsto x$ is continuous and surjective and $\A^1$ is irreducible, but $Z(xy)$ is not.
+\end{cex}
+
+\begin{exo}{2.5.2}{Restricting an open map}
+Let $f\colon X\to Y$ be an open map, not necessarily continuous, and $Z\subset Y$. Show that $f\colon f\inv Z\to Z$ is open for the induced topologies.
+\end{exo}
+\begin{idea}
+Use the set-theoretic identity $f(U\cap f\inv Z)=f(U)\cap Z$.
+\end{idea}
+\begin{sol}
+An open subset of $f\inv Z$ has the form $U\cap f\inv Z$ with $U\subset X$ open. We claim $f(U\cap f\inv Z)=f(U)\cap Z$. The inclusion $\subset$ is clear. If $y\in f(U)\cap Z$, write $y=f(u)$ with $u\in U$; then $u\in f\inv Z$ because $y\in Z$, so $y\in f(U\cap f\inv Z)$. Since $f(U)$ is open in $Y$, $f(U)\cap Z$ is open in $Z$.
+\end{sol}
+\begin{cex}
+For an arbitrary subset $S\subset X$ instead of a full preimage $f\inv Z$, the restriction $S\to f(S)$ need not be open. Take the projection $f\colon\R^2\to\R$, $(x,y)\mapsto x$, which is open, and $S=\{(0,1)\}\cup(\R\times\{0\})$. The set $\{(0,1)\}$ is open in $S$, but its image $\{0\}$ is not open in $f(S)=\R$.
+\end{cex}
+
+\begin{exo}{2.5.3}{Irreducible base and fibres}
+Let $f\colon X\to Y$ be an open map, not necessarily continuous, such that every fibre $f\inv\{y\}$ is irreducible. Assume that $Y$ is irreducible. Show that $X$ is irreducible.
+\end{exo}
+\begin{idea}
+Given two open sets in $X$, first make their images meet in $Y$, using irreducibility of $Y$. Then make the sets meet inside one fibre, using irreducibility of the fibre.
+\end{idea}
+\begin{sol}
+$X\neq\emptyset$, since $Y\neq\emptyset$ and the fibres are non-empty. Let $U,V\subset X$ be non-empty and open. Then $f(U)$ and $f(V)$ are non-empty open subsets of $Y$, so there is $y\in f(U)\cap f(V)$. So $U\cap f\inv\{y\}$ and $V\cap f\inv\{y\}$ are non-empty open subsets of the irreducible space $f\inv\{y\}$, and they intersect. Hence $U\cap V\neq\emptyset$.
+\end{sol}
+\begin{cex}
+\emph{Openness is needed.} Take the line $y=0$, remove the point $(1,0)$ and add the point $(1,1)$ instead: let $X'=\bigl((\A^1\ms\{1\})\times\{0\}\bigr)\cup\{(1,1)\}\subset\A^2$ and $f\colon X'\to\A^1$, $(x,y)\mapsto x$. This $f$ is a continuous bijection, so all fibres are points, and $\A^1$ is irreducible. But $X'$ is disconnected. Indeed $f$ is not open: $\{(1,1)\}$ is open in $X'$ and its image is not open.
+\end{cex}
+
+\begin{exo}{2.5.4}{Removing a point}
+Let $X$ be a topological space and $x\in X$ with $\{x\}$ not open. Show that $X\ms\{x\}$ is irreducible if and only if $X$ is irreducible.
+\end{exo}
+\begin{idea}
+``$\{x\}$ is not open'' says that every open set containing $x$ contains other points too. So $X\ms\{x\}$ is dense, and no non-empty open set disappears when $x$ is removed.
+\end{idea}
+\begin{sol}
+Put $X'=X\ms\{x\}$. Since $\{x\}$ is not open, every non-empty open $U\subset X$ meets $X'$ (otherwise $U=\{x\}$). So $X'$ is dense in $X$.
+
+($\Rightarrow$) If $X'$ is irreducible, then $X=\overline{X'}$ is irreducible by \X{1.6.9}.
+
+($\Leftarrow$) Let $X$ be irreducible. $X'$ is non-empty, since $X$ itself is a non-empty open set. Let $U',V'\subset X'$ be non-empty and open, $U'=U\cap X'$, $V'=V\cap X'$ with $U,V$ open in $X$. Then $U\cap V$ is open, and non-empty because $X$ is irreducible. So it meets $X'$, and $U'\cap V'=U\cap V\cap X'\neq\emptyset$.
+\end{sol}
+\begin{cex}
+If $\{x\}$ is open, both directions fail. For $X=\{x\}$, $X$ is irreducible but $X\ms\{x\}=\emptyset$ is not. For $X=\A^1\sqcup\{x\}$, $X\ms\{x\}=\A^1$ is irreducible but $X$ is not.
+\end{cex}
+
+\begin{exo}{2.5.5}{The quotient map $q$}
+Let $q\colon\A^{n+1}\ms\{0\}\to\P^n$ be the quotient map. Show that $q$ is open, and that $q\inv\{P\}$ is irreducible for all $P\in\P^n$.
+\end{exo}
+\begin{idea}
+$\P^n$ is the quotient by the group $k^\times$, and a quotient by a group of homeomorphisms is always open: the saturation of an open set is a union of translates. Each fibre is a punctured line.
+\end{idea}
+\begin{sol}
+\step{$q$ is open.} Let $U\subset\A^{n+1}\ms\{0\}$ be open. By definition of the quotient topology we must show that $q\inv(q(U))$ is open. Now
+\[
+q\inv(q(U))=\bigcup_{\lambda\in k^\times}\lambda U .
+\]
+For $\lambda\in k^\times$ multiplication by $\lambda$ is a bijection of $\A^{n+1}$ whose inverse is multiplication by $\lambda\inv$. Both are continuous, since the preimage of $Z(f)$ under $a\mapsto\lambda a$ is $Z(f(\lambda x))$. So each $\lambda U$ is open, and so is the union.
+
+\step{Fibres.} Let $P=q(a)$. Then $q\inv\{P\}=k^\times a$ is the image of $\A^1\ms\{0\}$ under $t\mapsto ta$. This map is continuous: the preimage of $Z(f)$ is the zero set of the polynomial $f(ta)$ in $t$. The space $\A^1\ms\{0\}$ is irreducible by \F{dense}. So $q\inv\{P\}$ is irreducible by \X{2.5.1}.
+\end{sol}
+\begin{cex}
+$q$ is open but not closed. The hyperbola $H=Z(xy-1)$ is closed in $\A^2\ms\{0\}$, and $q(H)=\{(a:a\inv)\}=\{(a^2:1):a\neq0\}=\P^1\ms\{(1:0),(0:1)\}$ is not closed.
+\end{cex}
+
+\begin{exo}{2.5.6}{Irreducible closed subsets of $\P^n$}
+Let $Y\subset\P^n$ be closed, and let $I\subset A=k[x_0,\dots,x_n]$ be the ideal of $q\inv Y\cup\{0\}$. Show that $Y$ is irreducible if and only if $I$ is prime and not equal to $(x_0,\dots,x_n)$.
+\end{exo}
+\begin{idea}
+Pass from $Y$ to its cone $C=q\inv Y\cup\{0\}$ in two steps, and check that irreducibility survives each step: from $Y$ to $q\inv Y$ (Exercises 2.5.1--2.5.3 and 2.5.5), then from $q\inv Y$ to $C$ (\X{2.5.4}). Finally use the affine dictionary $C\leftrightarrow I$.
+\end{idea}
+\begin{sol}
+Put $C=q\inv Y\cup\{0\}$. This is closed in $\A^{n+1}$, and $C=Z(I)$.
+
+\step{The case $Y=\emptyset$.} Then $C=\{0\}$ and $I=(x_0,\dots,x_n)$. Conversely $I=(x_0,\dots,x_n)$ gives $C=\{0\}$ and $Y=\emptyset$. So both sides of the claimed equivalence are false exactly in this case, and we may assume $Y\neq\emptyset$ and $I\neq(x_0,\dots,x_n)$.
+
+\step{Step 1: $Y$ is irreducible $\Leftrightarrow$ $q\inv Y$ is irreducible.} The map $q\colon q\inv Y\to Y$ is continuous and surjective. It is open by \X{2.5.5} and \X{2.5.2}, with irreducible fibres by \X{2.5.5}. So ($\Leftarrow$) is \X{2.5.1} and ($\Rightarrow$) is \X{2.5.3}.
+
+\step{Step 2: $q\inv Y$ is irreducible $\Leftrightarrow$ $C$ is irreducible.} We have $q\inv Y=C\ms\{0\}$. By \X{2.5.4} it suffices that $\{0\}$ is not open in $C$. Pick $a\in q\inv Y$. The line $ka$ lies in $C$. If $\{0\}$ were open in $C$, then $\{0\}$ would be open in $ka$, and pulling back along the continuous map $\A^1\to ka$, $t\mapsto ta$, the set $\{0\}$ would be open in $\A^1$. This is false, because $k$ is infinite.
+
+\step{Step 3: $C$ is irreducible $\Leftrightarrow$ $I$ is prime.} This is Prop.~1.3.7(ii).
+
+Combining the three steps gives the result.
+\end{sol}
+\begin{exa}
+The ideal $(x_0,\dots,x_n)$ is prime, but it belongs to $Y=\emptyset$, which is not irreducible. This is why it is excluded. For $Y=\{(1:0),(0:1)\}\subset\P^1$ we get $I=(x_0x_1)$, which is not prime.
+\end{exa}
+
+\begin{exo}{2.5.7}{Finite fields break homogeneity}
+Show by an example that Prop.~2.2.2 (an ideal $\mathfrak a\subset k[x_0,\dots,x_n]$ is $k^\times$-invariant if and only if it is homogeneous) is false if $k$ is not assumed infinite.
+\end{exo}
+\begin{idea}
+The proof needs as many distinct $\lambda\in k^\times$ as there are homogeneous parts. Over $\FF_q$ we have $\lambda^q=\lambda$, so scaling cannot separate degree $q$ from degree $1$.
+\end{idea}
+\begin{sol}
+Let $k=\FF_q$ and $\mathfrak a=(x^q-x)\subset k[x]$ (so $n=0$). For $\lambda\in k^\times$ we have $\lambda^q=\lambda$, hence
+\[
+(\lambda\cdot)^*(x^q-x)=\lambda^qx^q-\lambda x=\lambda(x^q-x)\in\mathfrak a ,
+\]
+so $\mathfrak a$ is $k^\times$-invariant. But $\mathfrak a$ is not homogeneous. The homogeneous parts of $x^q-x$ are $x^q$ and $-x$, and $x\notin\mathfrak a$ since every non-zero element of $\mathfrak a$ has degree at least $q\geq2$.
+\end{sol}
+\begin{exa}
+The extreme case is $k=\FF_2$: here $k^\times=\{1\}$, so \emph{every} ideal is invariant, for instance $(x-1)$. The implication ``homogeneous $\Rightarrow$ invariant'' holds over every field.
+\end{exa}
+
+\begin{exo}{2.5.8}{Four points in the plane}
+Let $P_1=(0,0)$, $P_2=(1,0)$, $P_3=(0,1)$, $P_4=(1,1)$, $Y=\{P_1,P_2,P_3,P_4\}$ and $I=I(Y)\subset k[x,y]$.
+\begin{parts}
+\item Show that $A(Y)=k[x,y]/I$ has dimension $4$ as a $k$-vector space.
+\item Show that $I=(f,g)$ with $f=x^2-x$ and $g=y^2-y$.
+\item Draw a picture of $Y$, $Z(f)$ and $Z(g)$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Functions on four points form a $4$-dimensional space. So $I$ is the kernel of a surjection onto $k^4$. Any ideal contained in $I$ whose quotient has dimension at most $4$ must equal $I$. This dimension count replaces any juggling with generators.
+\end{idea}
+\begin{sol}
+\pt{i} Let $\mathrm{ev}\colon k[x,y]\to k^4$, $h\mapsto(h(P_1),\dots,h(P_4))$. It is a $k$-algebra morphism with kernel $I$. It is surjective, because
+\[
+(1-x)(1-y),\quad x(1-y),\quad(1-x)y,\quad xy
+\]
+take the value $1$ at $P_1,P_2,P_3,P_4$ respectively and $0$ at the other three points. So $k[x,y]/I\cong k^4$.
+
+\pt{ii} $f$ and $g$ vanish on $Y$, so $(f,g)\subset I$. In $k[x,y]/(f,g)$ we have $x^2=x$ and $y^2=y$, so every monomial $x^iy^j$ equals one of $1,x,y,xy$. So $\dim_kk[x,y]/(f,g)\leq4$. The natural map $k[x,y]/(f,g)\to k[x,y]/I$ is surjective onto a $4$-dimensional space, so it is an isomorphism, and $I=(f,g)$. (In particular $1,x,y,xy$ is a basis.)
+
+\pt{iii} $Z(f)$ consists of the two vertical lines $x=0$ and $x=1$, and $Z(g)$ of the two horizontal lines $y=0$ and $y=1$.
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\foreach \x in {0,1}{\draw[blue,thick] (\x,-.5)--(\x,1.5);\draw[red,thick] (-.5,\x)--(1.5,\x);}
+\foreach \x/\y/\n/\a in {0/0/1/below left,1/0/2/below right,0/1/3/above left,1/1/4/above right}{\fill (\x,\y) circle(1.6pt) node[\a]{$P_\n$};}
+\node[blue] at (0.5,1.55){$Z(f)$};\node[red] at (1.85,0.5){$Z(g)$};
+\end{tikzpicture}
+\end{center}
+\end{sol}
+
+\begin{exo}{2.5.9}{A cubic in the three charts}
+Let $a,b\in k$, $f=x_2x_1^2-x_0^3-ax_0x_2^2+bx_2^3\in k[x_0,x_1,x_2]$ and $Y=\Zp(f)\subset\P^2$. Compute $\varphi_i(Y\cap\{x_i\neq0\})\subset\A^2$ for $i=0,1,2$.
+\end{exo}
+\begin{idea}
+Dehomogenise: divide $f$ by $x_i^3$ and write $x_{i,j}=x_j/x_i$. In practice, set $x_i=1$.
+\end{idea}
+\begin{sol}
+By Section~2.4, $\varphi_i(\Zp(f)\cap U_i)=Z(x_i^{-3}f)$, where $x_i^{-3}f$ is a polynomial in the $x_{i,j}=x_j/x_i$, $j\neq i$.
+\begin{align*}
+i=0:&\quad Z\bigl(x_{0,2}x_{0,1}^2-1-a\,x_{0,2}^2+b\,x_{0,2}^3\bigr),\\
+i=1:&\quad Z\bigl(x_{1,2}-x_{1,0}^3-a\,x_{1,0}x_{1,2}^2+b\,x_{1,2}^3\bigr),\\
+i=2:&\quad Z\bigl(x_{2,1}^2-x_{2,0}^3-a\,x_{2,0}+b\bigr).
+\end{align*}
+\end{sol}
+\begin{exa}
+With $x=x_{2,0}$ and $y=x_{2,1}$ the last chart is the Weierstrass equation $y^2=x^3+ax-b$. Points of $Y$ with $x_2=0$ satisfy $x_0^3=0$, so the only point at infinity is $(0:1:0)$. It is the origin of the chart $i=1$. There the linear part of the equation is $x_{1,2}$, so $Y$ is smooth at that point, with tangent line $x_2=0$. Compare \X{9.6.5} and \X{10.3.4}.
+\end{exa}
+
+\begin{exo}{2.5.10}{Three points need only two equations}
+Assume $\charp k\neq2$. Let $Z=\{P_1,P_2,P_3\}\subset\A^2$ with $P_1=(0,0)$, $P_2=(1,0)$, $P_3=(0,1)$, and let $J=I(Z)\subset k[x,y]$. View $\A^2\subset\P^2$ via $(a,b)\mapsto(a:b:1)$. Let $P_4'=(1:1:0)$ and $Y'=\{P_1,P_2,P_3,P_4'\}$.
+\begin{parts}
+\item Draw a picture of $Y'$, the lines $P_1P_2$, $P_3P_4'$, $P_1P_3$, $P_2P_4'$ and the line at infinity.
+\item Give linear equations for these four lines, and deduce two candidate generators $f$ and $g$ for $J$.
+\item Show that $J=(f,g)$.
+\end{parts}
+\end{exo}
+\begin{idea}
+In \X{2.5.8}, four points in general position were the intersection of two pairs of lines. Three points in $\A^2$ become four points in $\P^2$ when we add a point at infinity. That extra point is invisible in $\A^2$, so the two line pairs through the four points cut out exactly our three points.
+\end{idea}
+\begin{sol}
+\pt{i} The projective transformation $(x:y:z)\mapsto(2x:2y:x+y+z)$ fixes $P_1,P_2,P_3$ and moves $P_4'$ to $(1:1:1)$, the fourth corner of a square. The line at infinity $z=0$ is mapped to the line $u+v=2$: for $z=0$ the image has affine coordinates $(u,v)=\bigl(\tfrac{2x}{x+y},\tfrac{2y}{x+y}\bigr)$. In this picture:
+\begin{center}
+\begin{tikzpicture}[scale=1.7]
+\draw[blue,thick] (-.5,0)--(1.6,0) node[pos=0,left]{$P_1P_2$};
+\draw[blue,thick] (-.5,1)--(1.6,1) node[pos=0,left]{$P_3P_4'$};
+\draw[red,thick] (0,-.45)--(0,1.55) node[above]{$P_1P_3$};
+\draw[red,thick] (1,-.45)--(1,1.55) node[above]{$P_2P_4'$};
+\draw[dashed,thick] (0.35,1.65)--(2.05,-.05) node[below right]{line at infinity $z=0$};
+\foreach \x/\y/\n/\a in {0/0/P_1/below left,1/0/P_2/below right,0/1/P_3/above left}{\fill (\x,\y) circle(1.5pt) node[\a]{$\n$};}
+\fill (1,1) circle(1.5pt) node[above right=1pt]{$P_4'$};
+\end{tikzpicture}
+\end{center}
+
+\pt{ii} Affine lines through $P_4'=(1:1:0)$ are those with direction $(1,1)$. So
+\[
+P_1P_2:\ y=0,\qquad P_3P_4':\ x-y+z=0,\qquad P_1P_3:\ x=0,\qquad P_2P_4':\ x-y-z=0 .
+\]
+(Check: $(0:1:1)$ and $(1:1:0)$ satisfy the second equation, $(1:0:1)$ and $(1:1:0)$ the fourth.) Setting $z=1$ and multiplying within each pair gives the candidates
+\[
+f=y(x-y+1),\qquad g=x(x-y-1).
+\]
+
+\pt{iii} \step{$(f,g)\subset J$.} $f$ vanishes at $P_1,P_2$ because of $y$ and at $P_3$ because of $x-y+1$. $g$ vanishes at $P_1,P_3$ because of $x$ and at $P_2$ because of $x-y-1$.
+
+\step{$\dim_kk[x,y]/J=3$.} Evaluation $k[x,y]\to k^3$ at $P_1,P_2,P_3$ has kernel $J$. It is surjective: $1-x-y$, $x$, $y$ map to the standard basis.
+
+\step{$xy\in(f,g)$.} We compute
+\[
+xf-yg=xy\bigl[(x-y+1)-(x-y-1)\bigr]=2xy ,
+\]
+and $2\in k^\times$.
+
+\step{Conclusion.} Modulo $(f,g)$ we have $xy=0$. Then $f=xy-y^2+y$ gives $y^2=y$, and $g=x^2-xy-x$ gives $x^2=x$. So every monomial reduces to $0$, $1$, $x$ or $y$, and $\dim_kk[x,y]/(f,g)\leq3$. The surjection $k[x,y]/(f,g)\to k[x,y]/J\cong k^3$ is then an isomorphism, so $J=(f,g)$.
+\end{sol}
+\begin{cex}
+In characteristic $2$ the lines $x-y+1=0$ and $x-y-1=0$ coincide. Geometrically, $P_2$, $P_3$ and $P_4'$ are collinear. Then $f$ and $g$ have the common factor $x+y+1$, and $Z(f,g)$ contains a whole line. So the hypothesis on $k$ cannot be dropped for these $f,g$.
+\end{cex}

@@ -1,0 +1,236 @@
+\chapter{Geometry in projective space}
+
+\begin{exo}{3.6.1}{Parabola and hyperbola in $\P^2$}
+Let $Y_1=Z(y-x^2)$ and $Y_2=Z(xy-1)$ in $\A^2$. Let $i\colon\A^2\to\P^2$, $(a,b)\mapsto(a:b:1)$, and let $X_1,X_2$ be the closures of $iY_1,iY_2$.
+\begin{parts}
+\item Give equations for $X_1$ and $X_2$.
+\item Describe $X_2\ms iY_2$ and $X_1\ms iY_1$.
+\item Show that there is no affine transformation $\alpha$ with $\alpha Y_1=Y_2$.
+\item Show that there is a projective transformation $\beta$ with $\beta X_1=X_2$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Homogenise the equations. The two conics differ only in how they meet the line at infinity: the parabola is tangent to it (one point), the hyperbola crosses it in two points. Affine maps preserve the line at infinity, so they see the difference. Projective maps do not.
+\end{idea}
+\begin{sol}
+\pt{i} \emph{Claim:} $X_1=\Zp(yz-x^2)$ and $X_2=\Zp(xy-z^2)$.
+
+Let $F_1=yz-x^2$. It is irreducible: as a polynomial in $y$ over $k[x,z]$ it has degree $1$, and its coefficients $z$ and $-x^2$ have no common factor. So $\Zp(F_1)$ is irreducible by the homogeneous Nullstellensatz. Its intersection with $\{z\neq0\}$ is $iY_1$, a non-empty open subset, hence dense. So the closure of $iY_1$ is $\Zp(F_1)$. The same argument works for $F_2=xy-z^2$.
+
+\pt{ii} Put $z=0$. On $X_1$ we get $x^2=0$, so $X_1\ms iY_1=\{(0:1:0)\}$. On $X_2$ we get $xy=0$, so $X_2\ms iY_2=\{(1:0:0),(0:1:0)\}$.
+
+\pt{iii} An affine transformation $\alpha$ extends to a projective transformation of $\P^2$ that maps the line $z=0$ to itself (Def.~3.4.1), and it acts as a homeomorphism. If $\alpha Y_1=Y_2$, then $\alpha X_1=X_2$ by taking closures, so $\alpha$ maps $X_1\cap\{z=0\}$ bijectively to $X_2\cap\{z=0\}$. But these sets have $1$ and $2$ elements.
+
+\pt{iv} Let $\beta(x:y:z)=(y:z:x)$, a permutation of the coordinates. If $(x:y:z)\in X_1$ and $(X:Y:Z)=(y:z:x)$, then $XY-Z^2=yz-x^2=0$. So $\beta X_1\subset X_2$, and the same computation for $\beta\inv$ gives equality.
+\end{sol}
+\begin{rem}
+Another proof of (iii): an affine transformation would give $A(Y_1)\cong A(Y_2)$, contradicting \X{1.6.5}.
+\end{rem}
+
+\begin{exo}{3.6.2}{Projective frames: injectivity}
+Complete the proof of Theorem~3.3.2: for the standard frame $(P_0,\dots,P_{n+1})$ of $\P^n$ the map $\PGL_{n+1}(k)\to\{\text{projective frames}\}$, $g\mapsto(gP_0,\dots,gP_{n+1})$ is injective.
+\end{exo}
+\begin{idea}
+Reduce to the stabiliser of the standard frame. Fixing the $n+1$ coordinate points forces a diagonal matrix, and fixing the extra point $(1:\dots:1)$ forces the diagonal entries to be equal. This is why $n+2$ points are needed and $n+1$ are not enough.
+\end{idea}
+\begin{sol}
+Let $g,h\in\mathrm{GL}_{n+1}(k)$ with $gP_i=hP_i$ for all $i=0,\dots,n+1$. Put $s=h\inv g$, so $sP_i=P_i$ for all $i$. For $i\leq n$ this means $se_i=\lambda_ie_i$ with $\lambda_i\in k^\times$, so $s$ is diagonal. For $i=n+1$ it means $s(e_0+\dots+e_n)=\mu(e_0+\dots+e_n)$ with $\mu\in k^\times$. The left side is $\sum\lambda_ie_i$, so $\lambda_i=\mu$ for all $i$. So $s=\mu\cdot\mathrm{id}$, and $g=\mu h$ defines the same element of $\PGL_{n+1}(k)$ as $h$.
+
+The map does land in the set of frames: if $v_i=ge_i$, then $(v_0,\dots,v_n)$ is a basis and $g(e_0+\dots+e_n)=\sum v_i$ has all coefficients non-zero. Together with the surjectivity shown in the notes this proves the theorem.
+\end{sol}
+\begin{cex}
+The points $P_0,\dots,P_n$ alone do not determine $g$: on $\P^1$ all maps $(a_0:a_1)\mapsto(\lambda a_0:a_1)$ fix $(1:0)$ and $(0:1)$.
+\end{cex}
+
+\begin{exo}{3.6.3}{Three points on $\P^1$}
+Let $P_1,P_2,P_3$ be three distinct points of $\P^1$. Show, without Theorem~3.3.2, that there is a unique projective transformation mapping $P_1\mapsto(1:0)$, $P_2\mapsto(0:1)$, $P_3\mapsto(1:1)$.
+\end{exo}
+\begin{idea}
+Choose representatives of $P_1,P_2$ as a basis of $k^2$ and rescale the two basis vectors so that $P_3$ becomes their sum.
+\end{idea}
+\begin{sol}
+\step{Existence.} Let $P_i=q(v_i)$ with $v_i\in k^2\ms\{0\}$. Since $P_1\neq P_2$, $(v_1,v_2)$ is a basis, so $v_3=\lambda v_1+\mu v_2$. Here $\lambda\neq0$, since otherwise $P_3=P_2$, and $\mu\neq0$, since otherwise $P_3=P_1$. Let $g$ be the linear map with $g(\lambda v_1)=e_0$ and $g(\mu v_2)=e_1$. It is invertible, and $g(v_3)=e_0+e_1$. So $gP_1=(1:0)$, $gP_2=(0:1)$ and $gP_3=(1:1)$.
+
+\step{Uniqueness.} If $g,h$ both have the property, then $s=gh\inv$ fixes $(1:0)$, $(0:1)$ and $(1:1)$. Hence $s=\begin{psmallmatrix}\alpha&0\\0&\beta\end{psmallmatrix}$, and $(\alpha:\beta)=(1:1)$ gives $\alpha=\beta$. So $s$ is scalar and $g=h$ in $\PGL_2(k)$.
+\end{sol}
+\begin{exa}
+In the coordinate $x=x_0/x_1$, for $P_i=(p_i:1)$, the transformation is $x\mapsto\dfrac{(x-p_2)(p_3-p_1)}{(x-p_1)(p_3-p_2)}$, the \emph{cross-ratio}: it sends $p_1\mapsto\infty$, $p_2\mapsto0$, $p_3\mapsto1$.
+\end{exa}
+
+\begin{exo}{3.6.4}{Four points in $\P^2$}
+Let $P_1,\dots,P_4\in\P^2$ be such that no line contains three of them. Show, without Theorem~3.3.2, that there is a unique projective transformation mapping them to $(1:0:0)$, $(0:1:0)$, $(0:0:1)$, $(1:1:1)$ in this order.
+\end{exo}
+\begin{idea}
+The same as \X{3.6.3}. ``Not collinear'' now plays the role that ``distinct'' played there.
+\end{idea}
+\begin{sol}
+\step{Existence.} Let $P_i=q(v_i)$. Since $P_1,P_2,P_3$ are not on a line, $v_1,v_2,v_3$ do not lie in a $2$-dimensional subspace, so they form a basis of $k^3$. Write $v_4=\lambda_1v_1+\lambda_2v_2+\lambda_3v_3$. If $\lambda_1=0$, then $v_4\in\langle v_2,v_3\rangle$ and $P_2,P_3,P_4$ are collinear, a contradiction. In the same way $\lambda_2,\lambda_3\neq0$. Define $g$ by $g(\lambda_iv_i)=e_{i-1}$ for $i=1,2,3$. Then $g$ is invertible, $g(v_4)=e_0+e_1+e_2$, and $g$ has the required property.
+
+\step{Uniqueness.} If $g,h$ both work, $s=gh\inv$ fixes the three coordinate points, so $s=\mathrm{diag}(\alpha,\beta,\gamma)$. It also fixes $(1:1:1)$, so $\alpha=\beta=\gamma$ and $s$ is trivial in $\PGL_3(k)$.
+\end{sol}
+\begin{cex}
+The hypothesis is needed: projective transformations map lines to lines, so three collinear points cannot be mapped to $(1:0:0),(0:1:0),(0:0:1)$. With only three points uniqueness fails: every invertible diagonal matrix fixes these three points.
+\end{cex}
+
+\begin{exo}{3.6.5}{Pappus's theorem}
+Let $L\neq L'$ be lines in $\P^2$, and let $A,B,C\in L$ and $A',B',C'\in L'$ be such that $A,B,C,A',B',C',L\cap L'$ are mutually distinct. $PQ$ denotes the line through $P$ and $Q$.
+\begin{parts}
+\item Prove that there is a projective transformation mapping $A,B,A',B'$ to $(1:0:0)$, $(0:1:0)$, $(0:0:1)$, $(1:1:1)$.
+\item Write down equations for the lines $L,L',AB',A'B,AC',A'C,BC',B'C$.
+\item Prove that $AB'\cap A'B$, $AC'\cap A'C$ and $BC'\cap B'C$ are collinear.
+\end{parts}
+\end{exo}
+\begin{idea}
+The statement is invariant under $\PGL_3$, so we may put four of the points in standard position by \X{3.6.4}. Only two parameters are left, one for $C$ and one for $C'$, and the theorem becomes the vanishing of one $3\times3$ determinant.
+\end{idea}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\coordinate (A) at (0,2);\coordinate (B) at (2.2,2.35);\coordinate (C) at (5,2.8);
+\coordinate (a) at (0.3,0);\coordinate (b) at (2.9,-.25);\coordinate (c) at (5.4,-.5);
+\draw[thick] ($(A)!-0.12!(C)$)--($(A)!1.15!(C)$) node[right]{$L$};
+\draw[thick] ($(a)!-0.12!(c)$)--($(a)!1.15!(c)$) node[right]{$L'$};
+\draw[blue] (A)--(b) (a)--(B);\draw[red] (A)--(c) (a)--(C);\draw[teal] (B)--(c) (b)--(C);
+\coordinate (X) at (intersection of A--b and a--B);
+\coordinate (Y) at (intersection of A--c and a--C);
+\coordinate (Z) at (intersection of B--c and b--C);
+\draw[very thick,orange] ($(X)!-0.5!(Z)$)--($(X)!1.5!(Z)$);
+\foreach \p in {A,B,C,a,b,c}\fill (\p) circle(1.7pt);
+\foreach \p in {X,Y,Z}\fill[orange!60!black] (\p) circle(2pt);
+\node[above] at (A){$A$};\node[above] at (B){$B$};\node[above] at (C){$C$};
+\node[below] at (a){$A'$};\node[below] at (b){$B'$};\node[below] at (c){$C'$};
+\end{tikzpicture}
+\end{center}
+\begin{sol}
+\pt{i} By \X{3.6.4} we need that no three of $A,B,A',B'$ are collinear. The only line through $A$ and $B$ is $L$. If $A'\in L$, then $A'\in L\cap L'$, so $A'=L\cap L'$, which is excluded. The same holds for $B'$. In the same way $A,B\notin L'=A'B'$. Every triple out of the four points contains $\{A,B\}$ or $\{A',B'\}$, so no triple is collinear.
+
+\pt{ii} Apply the transformation of (i), which preserves lines and intersections. Use coordinates $(x:y:z)$.
+
+$L$ is the line through $(1:0:0)$ and $(0:1:0)$: $z=0$. $L'$ is the line through $(0:0:1)$ and $(1:1:1)$: $x=y$.
+
+$C\in L$ differs from $A$ and $B$, so $C=(1:c:0)$ with $c\neq0$. $C'\in L'$ differs from $A'$, so $C'=(1:1:d)$ with $d\in k$. (We also have $c\neq1$ and $d\neq0$, since $C,C'\neq L\cap L'=(1:1:0)$, and $d\neq1$, since $C'\neq B'$; we do not need this.) The lines are
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+$L:\ z=0$ & $L':\ x=y$ & $AB':\ y=z$ & $A'B:\ x=0$\\
+$AC':\ z=dy$ & $A'C:\ y=cx$ & $BC':\ z=dx$ & $B'C:\ -cx+y+(c-1)z=0$
+\end{tabular}
+\end{center}
+Each is checked by substituting the two points. For instance for $B'C$: $(1:1:1)$ gives $-c+1+c-1=0$, and $(1:c:0)$ gives $-c+c=0$.
+
+\pt{iii}
+\begin{itemize}
+\item $AB'\cap A'B$: $x=0$ and $y=z$ give $(0:1:1)$.
+\item $AC'\cap A'C$: $x=1$, $y=c$, $z=dc$ give $(1:c:cd)$.
+\item $BC'\cap B'C$: $x=1$, $z=d$, $y=c-(c-1)d=c-cd+d$ give $(1:c-cd+d:d)$.
+\end{itemize}
+Three points of $\P^2$ are collinear if and only if the determinant of their coordinate vectors vanishes. Expanding along the first row,
+\begin{align*}
+\det\begin{pmatrix}0&1&1\\1&c&cd\\1&c-cd+d&d\end{pmatrix}
+&=-(1\cdot d-cd\cdot1)+\bigl((c-cd+d)-c\bigr)\\
+&=-d+cd-cd+d=0 .
+\end{align*}
+\end{sol}
+\begin{rem}
+Pappus's theorem is Pascal's theorem (3.5.2) for the degenerate conic $L\cup L'$. The determinant uses $cd=dc$. Over a non-commutative division ring the analogous statement is false, so Pappus's theorem detects commutativity of the field.
+\end{rem}
+
+\begin{exo}{3.6.6}{The Segre embedding}
+Given positive integers $r,s$ consider $\bigl((a_1,\dots,a_r),(b_1,\dots,b_s)\bigr)\mapsto(a_1b_1:a_1b_2:\dots:a_rb_s)$ from $(\A^r\ms\{0\})\times(\A^s\ms\{0\})$ to $\P^{rs-1}$.
+\begin{parts}
+\item Show that the map factors through $\P^{r-1}\times\P^{s-1}$. Call the resulting map $\Psi$.
+\item Show that $\Psi$ is injective.
+\item Show that the image of $\Psi$ is closed in $\P^{rs-1}$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Arrange the coordinates of $\P^{rs-1}$ in an $r\times s$ matrix $(z_{ij})$. The map sends $(a,b)$ to the matrix $a\,b^{\mathsf T}$, and these are exactly the matrices of rank $1$. Rank $\le1$ is the vanishing of all $2\times2$ minors.
+\end{idea}
+\begin{sol}
+\pt{i} The value is a point of $\P^{rs-1}$: if $a_i\neq0$ and $b_j\neq0$, then $a_ib_j\neq0$. Replacing $a$ by $\lambda a$ and $b$ by $\mu b$ multiplies all coordinates by $\lambda\mu\in k^\times$, so the value depends only on the classes of $a$ and $b$.
+
+\pt{ii} Let $\Psi(q(a),q(b))=\Psi(q(a'),q(b'))$, that is, $a_ib_j=\lambda a_i'b_j'$ for all $i,j$, with $\lambda\in k^\times$. Choose $j$ with $b_j\neq0$. Then $a_i=(\lambda b_j'/b_j)a_i'$ for all $i$. The factor does not depend on $i$, and it is not $0$ because $a\neq0$. So $q(a)=q(a')$, and by symmetry $q(b)=q(b')$.
+
+\pt{iii} \emph{Claim:} the image is $Q=\Zp\bigl(z_{ij}z_{kl}-z_{il}z_{kj}:\ 1\leq i,k\leq r,\ 1\leq j,l\leq s\bigr)$.
+
+The image lies in $Q$, since $(a_ib_j)(a_kb_l)=(a_ib_l)(a_kb_j)$. Conversely let $z\in Q$ with $z_{i_0j_0}\neq0$. Put $a_i=z_{ij_0}$ and $b_j=z_{i_0j}$. These vectors are non-zero, as $a_{i_0}=b_{j_0}=z_{i_0j_0}\neq0$. The equations with $k=i_0$, $l=j_0$ give
+\[
+a_ib_j=z_{ij_0}z_{i_0j}=z_{ij}z_{i_0j_0}\qquad\text{for all }i,j .
+\]
+So $\Psi(q(a),q(b))=(z_{i_0j_0}z_{ij})_{ij}=z$.
+\end{sol}
+\begin{exa}
+For $r=s=2$ write $(z_{11}:z_{12}:z_{21}:z_{22})=(a_1b_1:a_1b_2:a_2b_1:a_2b_2)$. The image is the quadric surface $z_{11}z_{22}=z_{12}z_{21}$ in $\P^3$, which is studied in \X{3.6.7}.
+\end{exa}
+
+\begin{exo}{3.6.7}{The two rulings of a quadric}
+Let $\Psi\colon\P^1\times\P^1\to\P^3$ be the Segre embedding and $Q$ its image.
+\begin{parts}
+\item Give equations for $Q$.
+\item Show that for all $P\in\P^1$ the images of $\{P\}\times\P^1$ and $\P^1\times\{P\}$ are lines in $\P^3$ lying on $Q$.
+\item Show that all lines in $\P^3$ lying on $Q$ are obtained in this way.
+\item For any pair of lines $L_1,L_2$ on $Q$ determine $L_1\cap L_2$.
+\end{parts}
+\end{exo}
+\begin{idea}
+A point of $\P^3$ is a $2\times2$ matrix up to scaling, and $Q$ is the set $\det=0$. The line through two rank-one matrices $ab^{\mathsf T}$ and $cd^{\mathsf T}$ consists of the combinations $\lambda ab^{\mathsf T}+\mu cd^{\mathsf T}$, whose determinant factors nicely.
+\end{idea}
+\begin{sol}
+Use coordinates $\Psi\bigl((a_1:a_2),(b_1:b_2)\bigr)=(a_1b_1:a_1b_2:a_2b_1:a_2b_2)=(x_0:x_1:x_2:x_3)$, and identify $(x_0,x_1,x_2,x_3)$ with the matrix $\begin{psmallmatrix}x_0&x_1\\x_2&x_3\end{psmallmatrix}$.
+
+\pt{i} By \X{3.6.6}(iii), $Q=\Zp(x_0x_3-x_1x_2)$.
+
+\pt{ii} Let $P=(p_1:p_2)$. Then $\Psi(\{P\}\times\P^1)=\{(p_1b_1:p_1b_2:p_2b_1:p_2b_2)\}$. This is $q(V\ms\{0\})$ with $V=\{(p_1b_1,p_1b_2,p_2b_1,p_2b_2):b\in k^2\}$, which has dimension $2$ because $(p_1,p_2)\neq0$. So it is a line, with equations
+\[
+p_2x_0-p_1x_2=0,\qquad p_2x_1-p_1x_3=0 .
+\]
+Similarly $\Psi(\P^1\times\{P\})$ is the line $p_2x_0-p_1x_1=0$, $p_2x_2-p_1x_3=0$. Both lie on $Q$ by construction.
+
+\pt{iii} Let $\ell\subset Q$ be a line, and choose two distinct points $\Psi(A_1,A_2)$ and $\Psi(B_1,B_2)$ on it. Take representatives $a,a',b,b'\in k^2$ of $A_1,A_2,B_1,B_2$. The points of $\ell$ are the matrices $\lambda a\,a'^{\mathsf T}+\mu b\,b'^{\mathsf T}$ with $(\lambda,\mu)\neq0$. Let $(a\,|\,b)$ be the matrix with columns $a,b$. Then
+\[
+\lambda a\,a'^{\mathsf T}+\mu b\,b'^{\mathsf T}=(a\,|\,b)\begin{pmatrix}\lambda&0\\0&\mu\end{pmatrix}(a'\,|\,b')^{\mathsf T},\qquad
+\det=\lambda\mu\,\det(a\,|\,b)\,\det(a'\,|\,b') .
+\]
+Since $\ell\subset Q$, this vanishes for $\lambda=\mu=1$. So $\det(a\,|\,b)=0$, which means $A_1=B_1$, or $\det(a'\,|\,b')=0$, which means $A_2=B_2$. In the first case $\ell$ and the line $\Psi(\{A_1\}\times\P^1)$ share two distinct points, so they are equal. In the second case $\ell=\Psi(\P^1\times\{A_2\})$.
+
+\pt{iv} Since $\Psi$ is injective, we can intersect in $\P^1\times\P^1$. For $P\neq P'$ and $R\neq R'$:
+\[
+(\{P\}\times\P^1)\cap(\{P'\}\times\P^1)=\emptyset,\quad
+(\P^1\times\{R\})\cap(\P^1\times\{R'\})=\emptyset,\quad
+(\{P\}\times\P^1)\cap(\P^1\times\{R\})=\{(P,R)\}.
+\]
+So two distinct lines of the same family are disjoint, and two lines of different families meet in exactly one point, $\Psi(P,R)$. If $L_1=L_2$, the intersection is the line itself.
+\end{sol}
+\begin{center}
+\begin{tikzpicture}[x={(0.85cm,-0.30cm)},y={(0.75cm,0.34cm)},z={(0cm,0.62cm)},scale=1.9]
+\foreach \s in {-1,-0.75,...,1}{
+ \draw[blue!70,thick] (\s,-1,{-1*\s})--(\s,1,{1*\s});
+ \draw[red!70,thick] (-1,\s,{-1*\s})--(1,\s,{1*\s});}
+\end{tikzpicture}
+
+\nopagebreak\small The real quadric $z=xy$ in an affine chart of $\P^3$, with its two families of lines.
+\end{center}
+
+\begin{exo}{3.6.8}{The product topology is too coarse}
+Let $\Psi\colon\P^1\times\P^1\to\P^3$ be the Segre embedding with image $Q$.
+\begin{parts}
+\item Describe all closed subsets of $\P^1\times\P^1$ with the product topology.
+\item Show that $\Psi$ is not continuous when $\P^1\times\P^1$ has the product topology and $Q$ the topology induced from $\P^3$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Closed sets of $\P^1$ are finite or everything. So closed sets of the product can only be built from points and from horizontal and vertical lines. A plane section of $Q$, such as the diagonal, is not of this kind.
+\end{idea}
+\begin{sol}
+\pt{i} \emph{Claim:} the closed subsets are $\P^1\times\P^1$ and all finite unions of points, ``vertical'' lines $\{P\}\times\P^1$ and ``horizontal'' lines $\P^1\times\{R\}$ (including the empty union). Let $\mathcal T$ be this collection.
+
+\step{Every member of $\mathcal T$ is closed.} Points of $\P^1$ are closed, so $\{P\}\times\P^1=p_1\inv(P)$, $\P^1\times\{R\}=p_2\inv(R)$ and $\{(P,R)\}=p_1\inv(P)\cap p_2\inv(R)$ are closed, and so are finite unions.
+
+\step{Every closed set is an intersection of members of $\mathcal T$.} A closed set is an intersection of complements of basic open sets $U\times V$ with $U,V\subset\P^1$ open. If $U$ or $V$ is empty, the complement is everything. Otherwise $U=\P^1\ms F$ and $V=\P^1\ms G$ with $F,G$ finite, and the complement is $(F\times\P^1)\cup(\P^1\times G)\in\mathcal T$.
+
+\step{$\mathcal T$ is closed under arbitrary intersections.} For two members this is clear, because the intersection of two of the building blocks (points and lines) is a building block or empty. For arbitrary intersections it is enough that there is no infinite strictly decreasing chain in $\mathcal T$: then any intersection equals the intersection of finitely many of its members. Write $S\in\mathcal T$, $S\neq\P^1\times\P^1$, as the union of $l$ distinct lines and $p$ points not on these lines. If $S'\subsetneq S$ with $S'\in\mathcal T$, then every line in $S'$ is one of the $l$ lines of $S$: a line is infinite and irreducible, so it is contained in one of the lines or points making up $S$, and a line contained in a line equals it. So $l'<l$, or $l'=l$ and $p'<p$. The pair $(l,p)$ decreases in the lexicographic order on $\Z_{\geq0}^2$, which has no infinite decreasing chains. This proves the claim.
+
+\pt{ii} The set $H=Q\cap\Zp(x_1-x_2)$ is closed in $Q$. Its preimage is
+\[
+\Psi\inv(H)=\{((a_1:a_2),(b_1:b_2)):a_1b_2=a_2b_1\}=\Delta,
+\]
+the diagonal. It is not in $\mathcal T$: it is not everything, it is infinite, and it contains no line, since it meets every horizontal or vertical line in exactly one point. So $\Delta$ is not closed in the product topology, and $\Psi$ is not continuous.
+\end{sol}

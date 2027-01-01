@@ -1,0 +1,530 @@
+\chapter{Smoothness, tangent spaces and 1-forms}
+
+\begin{exo}{6.7.1}{Products of smooth varieties}
+If $X$ and $Y$ are smooth varieties, show that $X\times Y$ is smooth.
+\end{exo}
+\begin{idea}
+Put the equations of $X$ and $Y$ side by side. The Jacobian matrix is block diagonal, and its rank is the sum of the two ranks.
+\end{idea}
+\begin{sol}
+Let $(P,Q)\in X\times Y$. By Def.~6.1.2 there are open $U\ni P$, $V\ni Q$ and isomorphisms
+\[
+\varphi\colon U\iso Z(f_1,\dots,f_{n-d})\subset\A^n,\qquad\psi\colon V\iso Z(g_1,\dots,g_{m-e})\subset\A^m
+\]
+whose Jacobian matrices $J_f(\varphi P)$ and $J_g(\psi Q)$ have ranks $n-d$ and $m-e$. Then $U\times V$ is an open neighbourhood of $(P,Q)$, and
+\[
+\varphi\times\psi\colon U\times V\iso Z\bigl(f_1(x),\dots,f_{n-d}(x),g_1(y),\dots,g_{m-e}(y)\bigr)\subset\A^{n+m}
+\]
+is an isomorphism (Def.~5.2.2 and Cor.~5.2.7). The number of equations is $(n+m)-(d+e)$. The Jacobian matrix at $(\varphi P,\psi Q)$ is $\begin{psmallmatrix}J_f(\varphi P)&0\\0&J_g(\psi Q)\end{psmallmatrix}$, of rank $(n-d)+(m-e)$, which is maximal. So $X\times Y$ is smooth at $(P,Q)$.
+\end{sol}
+\begin{exa}
+Smoothness of both factors is needed. Let $C=Z(y^2-x^3)\subset\A^2$ be the cusp. Then $C\times\A^1=Z(y^2-x^3)\subset\A^3$, and both $y^2-x^3$ and its partial derivatives vanish at all points $(0,0,c)$.
+\end{exa}
+
+\begin{exo}{6.7.2}{Smoothness is local}
+Let $X$ be a variety, $U\subset X$ open and $P\in U$. Show that $X$ is smooth at $P$ if and only if $U$ is smooth at $P$.
+\end{exo}
+\begin{idea}
+One direction is immediate. In the other, the chart around $P$ may stick out of $U$. Shrink it to a principal open subset and use the trick $D(h)\cong Z(x_{n+1}h-1)$: one more variable and one more equation.
+\end{idea}
+\begin{sol}
+($\Leftarrow$) A chart of $U$ around $P$ as in Def.~6.1.2 is defined on an open subset of $U$, which is open in $X$. So it is also a chart of $X$.
+
+($\Rightarrow$) Let $V\ni P$ be open in $X$ and $\varphi\colon V\iso Z:=Z(f_1,\dots,f_{n-d})\subset\A^n$ with Jacobian matrix $J$ of rank $n-d$ at $\varphi(P)$. Then $\varphi(U\cap V)$ is open in $Z$, so there is $h\in k[x_1,\dots,x_n]$ with $\varphi(P)\in Z\cap D(h)\subset\varphi(U\cap V)$. Let $W=\varphi\inv(Z\cap D(h))\subset U$. By Cor.~5.1.5,
+\[
+W\cong Z\cap D(h)\cong Z(f_1,\dots,f_{n-d},\,x_{n+1}h-1)\subset\A^{n+1},\quad a\mapsto(a,1/h(a)).
+\]
+There are $(n+1)-d$ equations. The Jacobian matrix at the image of $P$ is
+\[
+\begin{pmatrix}J&0\\ *&h(\varphi P)\end{pmatrix}.
+\]
+Since $h(\varphi P)\neq0$, its rank is $(n-d)+1$, which is maximal. So $U$ is smooth at $P$.
+\end{sol}
+\begin{exa}
+The cusp $Z(y^2-x^3)$ is not smooth, but its open subset $\{x\neq0\}$ is. So smoothness at a point only depends on a neighbourhood of that point.
+\end{exa}
+
+\begin{exo}{6.7.3}{When is $y^2=x^3+ax+b$ smooth?}
+Let $\charp k\neq2,3$, $a,b\in k$ and $f=y^2-x^3-ax-b$. Verify that $f$ is irreducible, and show that $Z(f)\subset\A^2$ is smooth if and only if $4a^3+27b^2\neq0$.
+\end{exo}
+\begin{idea}
+A singular point must have $y=0$ and a double zero of the cubic $g(x)=x^3+ax+b$. The expression $4a^3+27b^2$ is, up to sign, the discriminant of $g$.
+\end{idea}
+\begin{sol}
+\step{Irreducible.} $f=y^2-g(x)$ is monic in $y$. If it were reducible in $k[x][y]$, then by \F{gauss} and because $f$ is monic, $f=(y-p)(y-r)$ with $p,r\in k[x]$. So $r=-p$ and $g=p^2$. But $\deg g=3$ is odd.
+
+\step{Singular points.} By Example~6.1.7 the singular points of $Z(f)$ are the common zeros of $f$, $\pp fx=-g'(x)$ and $\pp fy=2y$. Since $2\neq0$, they are the points $(r,0)$ with $g(r)=g'(r)=0$. So $Z(f)$ is singular if and only if $g$ and $g'=3x^2+a$ have a common zero.
+
+\step{Common zero $\Rightarrow4a^3+27b^2=0$.} If $3r^2+a=0$ and $r^3+ar+b=0$, then $a=-3r^2$ and $b=-r^3-ar=2r^3$. So $4a^3+27b^2=-108r^6+108r^6=0$.
+
+\step{$4a^3+27b^2=0\Rightarrow$ common zero.} If $a=0$, then $b=0$ (as $27\neq0$), and $r=0$ works. If $a\neq0$, put $r=-\dfrac{3b}{2a}$. Then
+\[
+g'(r)=\frac{27b^2}{4a^2}+a=\frac{27b^2+4a^3}{4a^2}=0,
+\]
+so $r^2=-\frac a3$, and
+\[
+g(r)=r\,(r^2+a)+b=\frac{2a}3\cdot r+b=-b+b=0 .
+\]
+\end{sol}
+\begin{exa}
+$a=b=0$ gives the cusp $y^2=x^3$. $a=-3$, $b=2$ gives the node $y^2=(x-1)^2(x+2)$, singular at $(1,0)$. In characteristic $2$ the curve is never smooth: $\pp fy=0$, and $\pp fx=x^2+a$ has a zero $r$; then $(r,\sqrt{g(r)})$ is a singular point.
+\end{exa}
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\begin{scope}
+\draw[gray,->](-2.5,0)--(2.8,0);\draw[gray,->](0,-2.6)--(0,2.6);
+\draw[blue,thick,domain=-1.3247:1.75,samples=90] plot(\x,{sqrt(max(0,\x*\x*\x-\x+1))});
+\draw[blue,thick,domain=-1.3247:1.75,samples=90] plot(\x,{-sqrt(max(0,\x*\x*\x-\x+1))});
+\node at (0,-3.3){\small $y^2=x^3-x+1$, smooth};
+\end{scope}
+\begin{scope}[xshift=7.5cm]
+\draw[gray,->](-2.5,0)--(2.8,0);\draw[gray,->](0,-2.6)--(0,2.6);
+\draw[blue,thick,domain=-2:2.25,samples=90] plot(\x,{(\x-1)*sqrt(max(0,\x+2))});
+\draw[blue,thick,domain=-2:2.25,samples=90] plot(\x,{-(\x-1)*sqrt(max(0,\x+2))});
+\node at (0,-3.3){\small node};
+\end{scope}
+\begin{scope}[xshift=15cm]
+\draw[gray,->](-2.5,0)--(2.8,0);\draw[gray,->](0,-2.6)--(0,2.6);
+\draw[blue,thick,domain=-1.35:1.35,samples=60] plot({\x*\x},{\x*\x*\x});
+\node at (0,-3.3){\small cusp};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{exo}{6.7.4}{The curve $x_1^n=x_2x_0^{n-1}-x_2^n$}
+Let $n>1$ and let $X\subset\P^2$ be given by $x_1^n=x_2x_0^{n-1}-x_2^n$. Show that $X$ can be covered by two affine curves. Is $X$ smooth?
+\end{exo}
+\begin{idea}
+No point of $X$ has $x_0=x_2=0$, so two of the three standard charts suffice. For smoothness compute the partial derivatives; the factors $n$ and $n-1$ appear, so the characteristic matters. Irreducibility, needed to apply the Jacobian criterion, comes from Eisenstein.
+\end{idea}
+\begin{sol}
+Let $F=x_1^n-x_2x_0^{n-1}+x_2^n$, so $X=\Zp(F)$.
+
+\step{Two affine charts.} If $x_0=x_2=0$ at a point of $X$, then $x_1^n=0$, so $x_1=0$, which is impossible. So $X=(X\cap\{x_0\neq0\})\cup(X\cap\{x_2\neq0\})$. Each part is closed in a standard chart $\cong\A^2$, so it is affine.
+
+\step{$F$ is irreducible.} $F=x_1^n+c$ with $c=-x_2(x_0^{n-1}-x_2^{n-1})\in k[x_0,x_2]$. The prime $x_2$ divides $c$ exactly once, because $x_0^{n-1}-x_2^{n-1}$ is not divisible by $x_2$. So $F$ is irreducible by \F{gauss}(b). Hence $X$ is irreducible. By \F{dehom} the dehomogenised polynomials generate the ideals of the affine charts, so Theorem~6.1.5 applies. (This also proves the irreducibility that \X{7.7.26} allows us to assume.) $X$ is a curve by Prop.~4.6.11.
+
+\step{Criterion.} A point $P\in X$ is singular if and only if all three partial derivatives of $F$ vanish at $P$. Indeed, in the chart $x_i\neq0$ the partials of the dehomogenised polynomial are the $\pp F{x_j}$, $j\neq i$, with $x_i=1$. If these vanish at $P$ and $F(P)=0$, Euler's formula $nF=\sum_jx_j\pp F{x_j}$ gives $x_i\pp F{x_i}(P)=0$, so the third one vanishes as well. The partials are
+\[
+\pp F{x_0}=-(n-1)x_2x_0^{n-2},\qquad\pp F{x_1}=nx_1^{n-1},\qquad\pp F{x_2}=-x_0^{n-1}+nx_2^{n-1}.
+\]
+Let $p=\charp k$ (possibly $0$).
+
+\emph{Case $p\nmid n(n-1)$.} At a singular point $x_1=0$ and $x_2x_0^{n-2}=0$. If $x_2=0$, the third partial gives $x_0=0$. If $x_2\neq0$, then $n>2$ and $x_0=0$, and the third gives $nx_2^{n-1}=0$, so $x_2=0$. So there is no singular point, and $X$ is smooth.
+
+\emph{Case $p\mid n$.} Then $\pp F{x_1}=0$, $\pp F{x_2}=-x_0^{n-1}$ and $\pp F{x_0}=x_2x_0^{n-2}$.
+For $n>2$ the partials vanish exactly where $x_0=0$. On $X$ this means $x_1^n+x_2^n=0$, which has solutions $(0:\eta:1)$ with $\eta^n=-1$. So $X$ is singular.
+For $n=2$ (so $p=2$) the partials vanish where $x_0=x_2=0$, and no such point lies on $X$. So $X$ is smooth.
+
+\emph{Case $p\mid n-1$.} Then $n\geq3$, $n=1$ in $k$, and $\pp F{x_0}=0$. The other two vanish where $x_1=0$ and $x_0^{n-1}=x_2^{n-1}$. At such points $F=-x_2(x_0^{n-1}-x_2^{n-1})=0$ automatically. So the points $(\xi:0:1)$ with $\xi^{n-1}=1$ are singular points of $X$.
+
+\step{Answer.} $X$ is smooth if and only if $n=2$ or $\charp k\nmid n(n-1)$ (which includes characteristic $0$).
+\end{sol}
+\begin{exa}
+Let $n=3$. In characteristic $2$ the point $(1:0:1)$ is singular, and in characteristic $3$ the point $(0:1:-1)$ is singular. In all other characteristics the curve is smooth.
+\end{exa}
+
+\begin{exo}{6.7.5}{Tangent space at a cusp}
+Give a basis of the tangent space at $(0:0:1)$ of the curve $Z\subset\P^2$ given by $y^2z-x^3$.
+\end{exo}
+\begin{idea}
+Pass to the chart $z=1$ and read off the linear part of the equation at the origin. There is none.
+\end{idea}
+\begin{sol}
+In the chart $z\neq0$ with coordinates $x/z,y/z$ (again called $x,y$) the curve is $Z(f)\subset\A^2$ with $f=y^2-x^3$, and the point is the origin. $f$ is irreducible by \X{6.7.3} (the argument there only uses that $x^3$ has odd degree, so it works in every characteristic). So $I(Z(f))=(f)$. By Lemma~6.2.2 the tangent space is
+\[
+\Bigl\{(v_1,v_2)\in k^2:\pp fx(0)v_1+\pp fy(0)v_2=0\Bigr\}=k^2,
+\]
+because $\pp fx=-3x^2$ and $\pp fy=2y$ vanish at $0$. So a basis is $(1,0),(0,1)$. Intrinsically, this is the basis of $(\m/\m^2)^\vee$ dual to the basis $\bar x,\bar y$ of $\m/\m^2$.
+\end{sol}
+\begin{rem}
+The tangent space has dimension $2>1=\dim Z$, so the point is singular (Prop.~6.2.4). At any other point $(t^2,t^3)$ of the affine curve the tangent space is the line spanned by $(2,3t)$, in characteristic $\neq2,3$.
+\end{rem}
+
+\begin{exo}{6.7.6}{The tangent map}
+Prove the claims in Def.~6.3.8: a morphism $\varphi\colon X\to Y$ and $P\in X$ induce a $k$-algebra morphism $\varphi^*\colon\OO_{Y,\varphi(P)}\to\OO_{X,P}$, a $k$-linear map $\m_{Y,\varphi(P)}/\m_{Y,\varphi(P)}^2\to\m_{X,P}/\m_{X,P}^2$, and a tangent map $T_\varphi(P)\colon T_X(P)\to T_Y(\varphi(P))$; and $T_{\psi\circ\varphi}(P)=T_\psi(\varphi(P))\circ T_\varphi(P)$ for a morphism $\psi\colon Y\to Z$.
+\end{exo}
+\begin{idea}
+Pull back germs by composing with $\varphi$. Everything else is formal: pullback reverses the order of composition, and dualising reverses it again.
+\end{idea}
+\begin{sol}
+Put $Q=\varphi(P)$.
+
+\step{Pullback of germs.} For $[(V,f)]\in\OO_{Y,Q}$ put $\varphi^*[(V,f)]=[(\varphi\inv V,f\circ\varphi)]$. Here $\varphi\inv V$ is an open neighbourhood of $P$ and $f\circ\varphi$ is regular, since $\varphi$ is a morphism. It is well defined: if $f=g$ on $W\ni Q$, then $f\circ\varphi=g\circ\varphi$ on $\varphi\inv W\ni P$. Sums, products and constants are preserved.
+
+\step{Maximal ideals.} $(f\circ\varphi)(P)=f(Q)$. So $f\in\m_{Y,Q}$ implies $\varphi^*f\in\m_{X,P}$. Hence $\varphi^*(\m_{Y,Q})\subset\m_{X,P}$, and $\varphi^*(\m_{Y,Q}^2)\subset\m_{X,P}^2$ because $\varphi^*$ is multiplicative. So $\varphi^*$ induces a $k$-linear map $\overline{\varphi^*}\colon\m_{Y,Q}/\m_{Y,Q}^2\to\m_{X,P}/\m_{X,P}^2$.
+
+\step{Tangent map.} Dualising gives $T_\varphi(P)\colon(\m_{X,P}/\m_{X,P}^2)^\vee\to(\m_{Y,Q}/\m_{Y,Q}^2)^\vee$, $\lambda\mapsto\lambda\circ\overline{\varphi^*}$.
+
+\step{Composition.} For a germ $f$ at $\psi(Q)$ we have $(\psi\varphi)^*f=f\circ\psi\circ\varphi=\varphi^*(\psi^*f)$. So $\overline{(\psi\varphi)^*}=\overline{\varphi^*}\circ\overline{\psi^*}$, and for $\lambda\in T_X(P)$
+\[
+T_{\psi\varphi}(P)(\lambda)=\lambda\circ\overline{\varphi^*}\circ\overline{\psi^*}=T_\psi(Q)\bigl(T_\varphi(P)(\lambda)\bigr).
+\]
+Also $T_{\id}=\id$. In particular an isomorphism induces isomorphisms on tangent spaces.
+\end{sol}
+\begin{exa}
+For $\varphi=(\varphi_1,\dots,\varphi_m)\colon\A^n\to\A^m$, $T_\varphi(P)$ is the Jacobian matrix $\bigl(\pp{\varphi_i}{x_j}(P)\bigr)$: the linear part at $P$ of $y_i\circ\varphi=\varphi_i$ is $\sum_j\pp{\varphi_i}{x_j}(P)(x_j-P_j)$.
+\end{exa}
+
+\begin{exo}{6.7.7}{Derivations form a module}
+Let $A$ be a $k$-algebra and $M$ an $A$-module. Show that $\Der_k(A,M)$ is an $A$-module for $(D_1+D_2)g=D_1g+D_2g$ and $(fD)g=f(Dg)$.
+\end{exo}
+\begin{idea}
+All module axioms hold because they hold in $M$. The only thing to check is that $D_1+D_2$ and $fD$ are again derivations.
+\end{idea}
+\begin{sol}
+Let $D,D_1,D_2\in\Der_k(A,M)$ and $f,g,h\in A$. The maps $D_1+D_2$ and $fD$ are $k$-linear. Leibniz rule:
+\begin{align*}
+(D_1+D_2)(gh)&=gD_1h+hD_1g+gD_2h+hD_2g=g(D_1+D_2)h+h(D_1+D_2)g,\\
+(fD)(gh)&=f(gDh+hDg)=g\,(fD)h+h\,(fD)g ,
+\end{align*}
+where the last step uses that $A$ is commutative. The set of all maps $A\to M$ is an $A$-module under pointwise operations. We have shown that $\Der_k(A,M)$ is closed under them, and it contains $0$ and $-D=(-1)D$. So it is a submodule.
+\end{sol}
+\begin{rem}
+The composition $D_1\circ D_2$ of derivations $A\to A$ is in general not a derivation, but the commutator $[D_1,D_2]=D_1D_2-D_2D_1$ is.
+\end{rem}
+
+\begin{exo}{6.7.8}{Composing a derivation with an algebra morphism}
+Show that if $\varphi\colon A\to B$ is a morphism of $k$-algebras and $D\in\Der_k(B,M)$, then $D\circ\varphi\in\Der_k(A,M)$.
+\end{exo}
+\begin{idea}
+$M$ is an $A$-module via $a\cdot m=\varphi(a)m$. With this definition the Leibniz rule is a one-line check.
+\end{idea}
+\begin{sol}
+$D\circ\varphi$ is $k$-linear, since $D$ and $\varphi$ are. For $a,a'\in A$:
+\[
+(D\varphi)(aa')=D(\varphi(a)\varphi(a'))=\varphi(a)D(\varphi(a'))+\varphi(a')D(\varphi(a))=a\cdot(D\varphi)(a')+a'\cdot(D\varphi)(a).
+\]
+\end{sol}
+\begin{exa}
+Let $\varphi\colon k[s]\to k[t]$, $s\mapsto t^2$ and $D=\frac{d}{dt}$. Then $(D\circ\varphi)(f)=\frac{d}{dt}f(t^2)=2t\,f'(t^2)$. This is the chain rule. Here $s$ acts on $k[t]$ as multiplication by $t^2$.
+\end{exa}
+
+\begin{exo}{6.7.9}{Derivations at a point are tangent vectors}
+Let $A$ be a $k$-algebra and $\m\subset A$ a maximal ideal such that $k\to A\to A/\m$ is an isomorphism.
+\begin{parts}
+\item Let $D\in\Der_k(A,A/\m)$. Show that $D$ is zero on $\m^2$, and hence factors through a derivation $\overline D\colon A/\m^2\to k$.
+\item Show that $\Der_k(A,A/\m)\to(\m/\m^2)^\vee$, $D\mapsto\overline D|_{\m/\m^2}$ is an isomorphism of $A$-modules.
+\end{parts}
+\end{exo}
+\begin{idea}
+Every $f\in A$ is its value $f(\m)\in k$ plus an element of $\m$. A derivation kills constants, so it is determined by its restriction to $\m$, and the Leibniz rule kills $\m^2$.
+\end{idea}
+\begin{sol}
+Identify $A/\m=k$, and write $f(\m)\in k$ for the class of $f\in A$. The $A$-module structure on $k$ is $f\cdot c=f(\m)c$.
+
+\pt{i} For $f,g\in\m$ we have $D(fg)=f(\m)D(g)+g(\m)D(f)=0$. Since $\m^2$ consists of sums of such products and $D$ is additive, $D(\m^2)=0$. So $D$ induces a $k$-linear $\overline D\colon A/\m^2\to k$, and the Leibniz rule for $\overline D$ follows from the one for $D$.
+
+\pt{ii} The map is $D\mapsto\bigl(\bar f\mapsto D(f)\bigr)$ for $f\in\m$. It is $A$-linear: $(gD)(f)=g(\m)D(f)$.
+
+\emph{Injective:} if $D|_\m=0$, then for $f\in A$, $D(f)=D(f-f(\m))+D(f(\m))=0+0$, since $f-f(\m)\in\m$ and $D$ vanishes on constants.
+
+\emph{Surjective:} let $\lambda\in(\m/\m^2)^\vee$ and define $D(f)=\lambda\bigl(\overline{f-f(\m)}\bigr)$. This is $k$-linear. For $f,g\in A$ write $a=f(\m)$, $b=g(\m)$, $f=a+u$, $g=b+v$ with $u,v\in\m$. Then $fg-ab=av+bu+uv$ and $uv\in\m^2$, so
+\[
+D(fg)=a\lambda(\bar v)+b\lambda(\bar u)=f\cdot D(g)+g\cdot D(f).
+\]
+So $D$ is a derivation, and $D|_\m=\lambda$.
+\end{sol}
+\begin{exa}
+For $A=\OO_X(X)$ with $X$ affine and $\m=\m_P$, this gives $\Der_k(A,k)\cong T_X(P)$, as claimed in Example~6.4.2. For $A=k[x_1,\dots,x_n]$ the derivation that corresponds to $v\in k^n$ is the directional derivative $f\mapsto\sum v_j\pp f{x_j}(P)$.
+\end{exa}
+
+\begin{exo}{6.7.10}{Tangent planes of the saddle}
+Let $Q=Z(z-xy)\subset\A^3$ and $a\in Q$. Compute $T_Q(a)\subset k^3$. Show that $(a+T_Q(a))\cap Q$ is a union of two lines, and that all lines on $Q$ are obtained in this way. Draw a picture.
+\end{exo}
+\begin{idea}
+Substitute the equation of the tangent plane into the equation of $Q$: the result factors. A line on $Q$ through $a$ lies in the tangent plane at $a$, so it must be one of the two lines found.
+\end{idea}
+\begin{sol}
+Let $a=(p,q,pq)$ and $f=z-xy$. The polynomial $f$ is irreducible (it has degree $1$ in $z$ with leading coefficient $1$), so $I(Q)=(f)$. The gradient is $(-y,-x,1)$, so
+\[
+T_Q(a)=\{(u,v,w)\in k^3:w=qu+pv\}.
+\]
+
+\step{Intersection with the tangent plane.} A point $(x,y,z)$ lies on $a+T_Q(a)$ if and only if $z-pq=q(x-p)+p(y-q)$. Substituting $z=xy$:
+\[
+0=xy-pq-q(x-p)-p(y-q)=(x-p)(y-q).
+\]
+So $(a+T_Q(a))\cap Q=\ell_1\cup\ell_2$ with the two lines
+\[
+\ell_1=\{x=p,\ z=py\},\qquad\ell_2=\{y=q,\ z=qx\}.
+\]
+(On each of them $z=xy$ and the plane equation hold.)
+
+\step{All lines.} Let $\ell\subset Q$ be a line, $a\in\ell$, and $\ell=\{a+tv:t\in k\}$. For $g\in I(Q)$ the polynomial $g(a+tv)$ in $t$ is zero, so $v\in T_Q(a)$ by Def.~6.2.1. So $\ell\subset(a+T_Q(a))\cap Q=\ell_1\cup\ell_2$. Since $\ell$ is irreducible, $\ell\subset\ell_i$ for some $i$, hence $\ell=\ell_i$.
+\end{sol}
+\begin{center}
+\begin{tikzpicture}[x={(0.85cm,-0.30cm)},y={(0.75cm,0.34cm)},z={(0cm,0.62cm)},scale=1.9]
+\foreach \s in {-1,-0.75,...,1}{
+ \draw[gray!60] (\s,-1,{-1*\s})--(\s,1,{1*\s});
+ \draw[gray!60] (-1,\s,{-1*\s})--(1,\s,{1*\s});}
+\fill[yellow!70!orange,opacity=0.35] (-.8,-.8,0)--(.8,-.8,0)--(.8,.8,0)--(-.8,.8,0)--cycle;
+\draw[red,very thick] (0,-1,0)--(0,1,0) node[above=1pt]{$\ell_1$};
+\draw[blue,very thick] (-1,0,0) node[above=2pt]{$\ell_2$}--(1,0,0);
+\fill (0,0,0) circle(1.3pt);
+\end{tikzpicture}
+
+\nopagebreak\small The saddle $z=xy$ and its tangent plane at the origin (shaded), meeting in two lines.
+\end{center}
+\begin{rem}
+Compare \X{3.6.7}: $\ell_1$ and $\ell_2$ belong to the two rulings of the quadric surface $x_0x_3=x_1x_2$.
+\end{rem}
+
+\begin{exo}{6.7.11}{Three axes in space and three lines in the plane}
+Let $X$ be the union of the three coordinate axes in $\A^3$, and $Y=Z(xy(x-y))\subset\A^2$. Are $X$ and $Y$ isomorphic?
+\end{exo}
+\begin{idea}
+Both are three lines through one point, and as topological spaces they are homeomorphic. The tangent space at the special point tells them apart: three independent directions against three directions in a plane.
+\end{idea}
+\begin{sol}
+No. We compare dimensions of tangent spaces, which are preserved by isomorphisms (\X{6.7.6}).
+
+\step{$\dim T_X(0)=3$.} Let $f\in I(X)$. Restricting $f$ to the first axis gives the polynomial $f(t,0,0)=0$, and its coefficient of $t$ is $\pp fx(0)$. So $\pp fx(0)=0$, and in the same way $\pp fy(0)=\pp fz(0)=0$. Hence $T_X(0)=k^3$.
+
+\step{$\dim T_Y(P)\leq2$ for all $P\in Y$,} because $T_Y(P)\subset k^2$.
+
+So $X$ has a point with a $3$-dimensional tangent space, and $Y$ has none.
+\end{sol}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[thick,blue] (-1.3,0)--(1.5,0);\draw[thick,blue](0,-1.1)--(0,1.5);\draw[thick,blue](0.7,0.55)--(-0.9,-0.7);
+\node at (0.1,-1.7){\small $X\subset\A^3$, $\dim T_X(0)=3$};
+\begin{scope}[xshift=7cm]
+\draw[gray!50] (-1.5,-1.2) rectangle (1.5,1.4);
+\draw[thick,red] (-1.5,0)--(1.5,0) (0,-1.2)--(0,1.4) (-1.2,-1.2)--(1.4,1.4);
+\node at (0.1,-1.7){\small $Y\subset\A^2$, $\dim T_Y(0)=2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{rem}
+The map $X\to Y$ sending the three axes to the three lines, $(x,y,z)\mapsto(x+z,y+z)$, is a bijective morphism. It is not an isomorphism, like the parametrisation of the cusp in \X{4.7.11}.
+\end{rem}
+
+\begin{exo}{6.7.12}{Differentials of a polynomial ring}
+Let $A=k[x_1,\dots,x_n]$. Show that $(dx_1,\dots,dx_n)$ is an $A$-basis of $\Om_A$, and give a formula for $df$.
+\end{exo}
+\begin{idea}
+The Leibniz rule expresses $df$ in terms of the $dx_i$, so they generate. For independence we need enough derivations $A\to A$: the partial derivatives.
+\end{idea}
+\begin{sol}
+\step{Formula.} For every derivation $D\colon A\to M$ and $f\in A$,
+\[
+D(f)=\sum_{i=1}^n\pp f{x_i}D(x_i).\tag{$*$}
+\]
+Both sides are $k$-linear in $f$, so it suffices to check monomials. For $f=1$ both sides are $0$. If $(*)$ holds for $g$, then for $f=x_jg$ we get $D(f)=x_jD(g)+gD(x_j)=\sum_i\bigl(x_j\pp g{x_i}+g\,\delta_{ij}\bigr)D(x_i)=\sum_i\pp{(x_jg)}{x_i}D(x_i)$. Induction on the degree finishes the proof. For $D=d$ we get $df=\sum_i\pp f{x_i}dx_i$.
+
+\step{Generators.} $\Om_A$ is generated as an $A$-module by the elements $df$, $f\in A$ (see the construction in Prop.~6.4.4). By $(*)$ they lie in $\sum_iA\,dx_i$.
+
+\step{Independence.} The map $D\colon A\to A^n$, $f\mapsto\bigl(\pp f{x_1},\dots,\pp f{x_n}\bigr)$ is a derivation. By the universal property there is an $A$-linear $\varphi\colon\Om_A\to A^n$ with $\varphi\circ d=D$. So $\varphi(dx_i)=D(x_i)=e_i$. If $\sum g_idx_i=0$, applying $\varphi$ gives $(g_1,\dots,g_n)=0$.
+\end{sol}
+\begin{exa}
+For $f=x^2y$ we get $df=2xy\,dx+x^2\,dy$. In characteristic $p$, $d(x^p)=px^{p-1}dx=0$, so there $df=0$ does not imply that $f$ is constant.
+\end{exa}
+
+\begin{exo}{6.7.13}{Differentials of a quotient}
+Let $A=k[x_1,\dots,x_n]$, $I=(f_1,\dots,f_r)\subset A$, and $q\colon A\to B:=A/I$.
+\begin{parts}
+\item Show that for any $B$-module $M$ the map $q^*\colon\Der_k(B,M)\to\Der_k(A,M)$ is injective, with image the set of those $D$ with $D(f_i)=0$ for all $i$.
+\item Show that $d\colon B\to\Om_A/(I\Om_A+A\,df_1+\dots+A\,df_r)$, $q(a)\mapsto[d_Aa]$ is well defined and satisfies the universal property of $d_B\colon B\to\Om_B$.
+\item Conclude that $\Om_B\cong\Om_A/(I\Om_A+A\,df_1+\dots+A\,df_r)$ as $B$-modules.
+\end{parts}
+\end{exo}
+\begin{idea}
+A derivation of the quotient is a derivation of $A$ that kills $I$, and because of the Leibniz rule it is enough that it kills the generators of $I$. Translate this through the universal property.
+\end{idea}
+\begin{sol}
+\pt{i} $q^*(D)=D\circ q$ is a derivation by \X{6.7.8}. If $D\circ q=0$, then $D=0$, since $q$ is surjective. If $D'=D\circ q$, then $D'(f_i)=D(0)=0$. Conversely let $D'\in\Der_k(A,M)$ with $D'(f_i)=0$ for all $i$. For $\sum a_if_i\in I$,
+\[
+D'\Bigl(\sum a_if_i\Bigr)=\sum\bigl(q(a_i)D'(f_i)+q(f_i)D'(a_i)\bigr)=0,
+\]
+as $q(f_i)=0$. So $D'$ vanishes on $I$ and factors as $D\circ q$ with $D\colon B\to M$, $k$-linear. The Leibniz rule for $D$ follows from that for $D'$, because $q$ is surjective.
+
+\pt{ii} Let $N=\Om_A/(I\Om_A+\sum A\,df_i)$. Since $IN=0$, $N$ is a $B$-module. The composition $D'\colon A\xrightarrow{d_A}\Om_A\to N$ is a derivation with $D'(f_i)=0$. By (i) it factors through a derivation $d\colon B\to N$ with $d(q(a))=[d_Aa]$. In particular $d$ is well defined.
+
+\emph{Universal property:} let $M$ be a $B$-module and $D\in\Der_k(B,M)$. Then $D\circ q\in\Der_k(A,M)$, so there is a unique $A$-linear $\varphi'\colon\Om_A\to M$ with $\varphi'\circ d_A=D\circ q$. It vanishes on $I\Om_A$, because $IM=0$, and on $df_i$, because $D(q(f_i))=0$. So it induces a $B$-linear $\varphi\colon N\to M$ with $\varphi(d(q(a)))=\varphi'(d_Aa)=D(q(a))$, that is, $\varphi\circ d=D$. It is unique, because $N$ is generated by the elements $[d_Aa]=d(q(a))$.
+
+\pt{iii} Objects with the same universal property are isomorphic by a unique isomorphism compatible with the derivations.
+\end{sol}
+\begin{exa}
+$B=k[x,y]/(xy-1)$: $\Om_B=(B\,dx\oplus B\,dy)/(x\,dy+y\,dx)$. Since $x$ is a unit in $B$, $dy=-\frac yx\,dx=-y^2dx$, and $\Om_B=B\,dx$ is free of rank $1$.
+\end{exa}
+
+\begin{exo}{6.7.14}{A nowhere vanishing 1-form}
+Let $n\geq2$, $n(n-1)\in k^\times$, $X=Z(-y^n+x^{n-1}-1)\subset\A^2$ (Example~6.5.3).
+\begin{parts}
+\item Show that there is a unique $\omega\in\Om(X)$ with $\omega|_{D(y)}=\dfrac1{ny^{n-1}}dx$ and $\omega|_{D(x)}=\dfrac1{(n-1)x^{n-2}}dy$.
+\item Show that there is an isomorphism $\varphi\colon\OO_X\to\Om_X$ given on an open $U$ by $f\mapsto f\,\omega|_U$.
+\end{parts}
+\end{exo}
+\begin{idea}
+The relation between $dx$ and $dy$ says that the two expressions agree where both make sense. So they glue, by the sheaf property. On each of the two charts $\omega$ is a unit times a basis element, so multiplication by $\omega$ is an isomorphism on each chart.
+\end{idea}
+\begin{sol}
+Let $f=-y^n+x^{n-1}-1$ and $A=\OO_X(X)$. We have $A=k[x,y]/(f)$: the partial derivatives $(n-1)x^{n-2}$ and $-ny^{n-1}$ of $f$ have no common zero on $Z(f)$ (shown in the next step), so $f$ has no multiple factor and \F{hyper} applies. By \X{6.7.13},
+\[
+\Om_A=(A\,dx\oplus A\,dy)/\bigl((n-1)x^{n-2}dx-ny^{n-1}dy\bigr).\tag{$*$}
+\]
+
+\pt{i} $D(x)\cup D(y)=X$: a point of $X$ with $x=y=0$ would give $f=-1=0$ (for $n\geq2$). The functions $ny^{n-1}$ on $D(y)$ and $(n-1)x^{n-2}$ on $D(x)$ are units. So $\omega_1=\frac{dx}{ny^{n-1}}$ and $\omega_2=\frac{dy}{(n-1)x^{n-2}}$ are sections of $\Om_X$ on $D(y)$ and $D(x)$. On $D(x)\cap D(y)=D(xy)$, dividing $(*)$ by $n(n-1)x^{n-2}y^{n-1}$ gives $\omega_1=\omega_2$. Since $\Om_X$ is a sheaf, there is a unique $\omega\in\Om_X(X)$ restricting to $\omega_1$ and $\omega_2$.
+
+\pt{ii} $\varphi$ commutes with restriction and is $\OO_X$-linear, so it is a morphism of sheaves of $\OO_X$-modules. By \X{6.7.19}(ii) it suffices to show that $\varphi|_{D(y)}$ and $\varphi|_{D(x)}$ are isomorphisms.
+
+\emph{On $D(y)$:} let $V\subset D(y)$ be affine open with $B=\OO_X(V)$. By Prop.~6.5.2, $\Om_X(V)=\Om_A\otimes_AB=(B\,dx\oplus B\,dy)/\bigl((n-1)x^{n-2}dx-ny^{n-1}dy\bigr)$. The coefficient $ny^{n-1}$ of $dy$ is a unit in $B$, so we can eliminate $dy$, and $\Om_X(V)=B\,dx$ is free with basis $dx$. Hence it is also free with basis $\omega|_V=\frac1{ny^{n-1}}dx$, and $\varphi(V)\colon B\to B\,\omega|_V$ is bijective. Affine opens form a basis of the topology, so $\varphi|_{D(y)}$ is bijective on all stalks, and it is an isomorphism by \X{4.7.24}.
+
+\emph{On $D(x)$:} the same argument, with $(n-1)x^{n-2}$ a unit, gives the basis $dy$.
+\end{sol}
+\begin{rem}
+This $\omega$ is the form $\omega_0$ of \X{7.7.26}, where its behaviour at infinity decides the genus. For $n=3$ the curve is an elliptic curve and $\omega$ is its invariant differential.
+\end{rem}
+
+\begin{exo}{6.7.15}{No 1-forms on $\P^n$}
+Show that $\Om_{\P^n}(\P^n)=\{0\}$.
+\end{exo}
+\begin{idea}
+A $1$-form on the chart $U_0$ has polynomial coefficients. In the coordinates of another chart, polynomials of degree $d$ get poles of order $d$ along the hyperplane at infinity, and the $dx_i$ themselves get poles of order $1$ or $2$. So nothing except $0$ survives.
+\end{idea}
+\begin{sol}
+For $n=0$, $\P^0$ is a point and $\Om_k=0$, since $d$ kills constants. Let $n\geq1$ and $\omega\in\Om_{\P^n}(\P^n)$. Let $x_i=X_i/X_0$ ($1\leq i\leq n$) be the coordinates on $U_0\cong\A^n$. By \X{6.7.12} and Prop.~6.5.2, $\omega|_{U_0}=\sum_{i=1}^nf_idx_i$ with $f_i\in k[x_1,\dots,x_n]$.
+
+On $U_1$ take the coordinates $y_0=X_0/X_1=1/x_1$ and $y_i=X_i/X_1=x_i/x_1$ for $i\geq2$. So $x_1=1/y_0$ and $x_i=y_i/y_0$. On $U_0\cap U_1=D(y_0)\subset U_1$:
+\[
+dx_1=-\frac{dy_0}{y_0^2},\qquad dx_i=\frac{dy_i}{y_0}-\frac{y_i\,dy_0}{y_0^2}\quad(i\geq2).
+\]
+For $f\in k[x_1,\dots,x_n]$ write $\tilde f=f(1/y_0,y_2/y_0,\dots,y_n/y_0)$. Then
+\[
+\omega=\sum_{i\geq2}\frac{\tilde f_i}{y_0}\,dy_i-\frac1{y_0^2}\Bigl(\tilde f_1+\sum_{i\geq2}y_i\tilde f_i\Bigr)dy_0 .
+\]
+Since $\omega|_{U_1}\in\Om(U_1)$ and $dy_0,dy_2,\dots,dy_n$ is a basis there, all coefficients must lie in $k[y_0,y_2,\dots,y_n]$.
+
+\step{Claim.} If $f\neq0$ and $m\geq1$, then $\tilde f/y_0^m\notin k[y_0,y_2,\dots,y_n]$. Let $d=\deg f$ and let $F$ be the homogeneous part of degree $d$. Then $y_0^d\tilde f=F(1,y_2,\dots,y_n)+y_0(\dots)$ with a polynomial in the bracket, and $F(1,y_2,\dots,y_n)\neq0$ because $F\neq0$ is homogeneous. So $y_0^d\tilde f$ is a polynomial not divisible by $y_0$. If $\tilde f/y_0^m=g$ were a polynomial, then $y_0^d\tilde f=y_0^{d+m}g$ would be divisible by $y_0$, a contradiction.
+
+The claim with $m=1$ gives $f_i=0$ for $i\geq2$. Then the coefficient of $dy_0$ is $-\tilde f_1/y_0^2$, and the claim with $m=2$ gives $f_1=0$. So $\omega|_{U_0}=0$. In the same way $\omega|_{U_j}=0$ for every $j$, and $\omega=0$.
+\end{sol}
+\begin{exa}
+On $\P^1$: $dx=-dy/y^2$ with $y=1/x$. So $dx$ has a pole of order $2$ at $\infty$ and no zeros, in agreement with $\deg K_{\P^1}=-2$.
+\end{exa}
+
+\begin{exo}{6.7.16}{Differentials of the cusp}
+Let $A=k[x,y]/(y^2-x^3)$. Verify that the $A$-module $\Om_A$ is not free of rank one.
+\end{exo}
+\begin{idea}
+Reduce modulo the maximal ideal of the singular point. The fibre of a free module of rank $1$ has dimension $1$. Here it has dimension $2$.
+\end{idea}
+\begin{sol}
+By \X{6.7.13}, $\Om_A=(A\,dx\oplus A\,dy)/(2y\,dy-3x^2dx)$. Let $\m=(x,y)\subset A$, so $A/\m=k$. Then
+\[
+\Om_A/\m\Om_A=(k\,dx\oplus k\,dy)/(0)\cong k^2,
+\]
+because $2y$ and $3x^2$ are in $\m$. If $\Om_A$ were free of rank $1$, then $\Om_A/\m\Om_A\cong A/\m=k$ would have dimension $1$.
+\end{sol}
+\begin{rem}
+The same argument shows $\Om_A/\m_P\Om_A\cong\m_P/\m_P^2$, the cotangent space, for every point $P$ of an affine variety. So $\Om$ can be locally free of rank $\dim X$ only if $X$ is smooth. In characteristic $\neq2,3$, $\Om_A$ also has torsion: the element $\eta=2x\,dy-3y\,dx$ satisfies $y\eta=2xy\,dy-3y^2dx=x(2y\,dy-3x^2dx)=0$, and $\eta\neq0$.
+\end{rem}
+
+\begin{exo}{6.7.17}{Endomorphisms of $\OO_X$}
+Let $X$ be a $k$-space. Prove that there is a natural isomorphism of $\OO_X(X)$-modules $\OO_X(X)\cong\Hom_{\OO_X}(\OO_X,\OO_X)$, and that any isomorphism $\OO_X\to\OO_X$ is multiplication by an element of $\OO_X(X)^\times$.
+\end{exo}
+\begin{idea}
+A linear map from a ring to itself is determined by the image of $1$. Here $1\in\OO_X(X)$ restricts to $1$ on every open set, so one global section determines everything.
+\end{idea}
+\begin{sol}
+For $a\in\OO_X(X)$ let $\mu_a\colon\OO_X\to\OO_X$ be given by $\mu_a(U)(f)=a|_Uf$. This commutes with restrictions and is $\OO_X$-linear. The map $a\mapsto\mu_a$ is $\OO_X(X)$-linear. Its inverse is $\varphi\mapsto\varphi(X)(1)$: clearly $\mu_a(X)(1)=a$. Conversely let $\varphi\in\Hom_{\OO_X}(\OO_X,\OO_X)$ and $a=\varphi(X)(1)$. For $f\in\OO_X(U)$,
+\[
+\varphi(U)(f)=\varphi(U)(f\cdot1|_U)=f\cdot\varphi(U)(1|_U)=f\cdot\varphi(X)(1)|_U=f\,a|_U,
+\]
+using linearity and compatibility with restriction. So $\varphi=\mu_a$.
+
+We have $\mu_a\circ\mu_b=\mu_{ab}$ and $\mu_1=\id$. So if $\mu_a$ is an isomorphism with inverse $\mu_b$, then $\mu_{ab}=\mu_1$ and $ab=1$. Conversely if $a$ is a unit, $\mu_{a\inv}$ is the inverse of $\mu_a$.
+\end{sol}
+\begin{exa}
+On $\P^1$ all regular functions are constant, so the automorphisms of $\OO_{\P^1}$ are the multiplications by $c\in k^\times$. On $\A^1\ms\{0\}$ the units of $k[x,x\inv]$ are $cx^n$, so there are more automorphisms.
+\end{exa}
+
+\begin{exo}{6.7.18}{The Hom sheaf}
+Prove Prop.~6.6.8: for sheaves of $\OO_X$-modules $\cF$ and $\cG$ on a $k$-space $X$, the presheaf $\cHom(\cF,\cG)(U)=\{\varphi\colon\cF|_U\to\cG|_U\text{ morphism of sheaves of }\OO_U\text{-modules}\}$ is a sheaf of $\OO_X$-modules.
+\end{exo}
+\begin{idea}
+Morphisms of sheaves can be glued: to evaluate the glued morphism on a section, cut the section into pieces, apply the local morphisms, and glue the results in $\cG$.
+\end{idea}
+\begin{sol}
+\step{Presheaf of modules.} For $V\subset U$ the restriction sends $\varphi$ to $\varphi|_V$, the family $(\varphi(W))_{W\subset V}$. For $a\in\OO_X(U)$ put $(a\varphi)(W)(s)=a|_W\varphi(W)(s)$ and $(\varphi+\psi)(W)=\varphi(W)+\psi(W)$. These are again morphisms of $\OO_U$-modules, the module axioms hold because they hold in $\cG(W)$, and restriction is compatible.
+
+Let $U=\bigcup_iU_i$ be an open cover.
+
+\step{Uniqueness.} Let $\varphi,\psi\in\cHom(\cF,\cG)(U)$ with $\varphi|_{U_i}=\psi|_{U_i}$ for all $i$. Let $W\subset U$ be open, $s\in\cF(W)$ and $W_i=W\cap U_i$. Then $\varphi(W)(s)|_{W_i}=\varphi(W_i)(s|_{W_i})=\psi(W_i)(s|_{W_i})=\psi(W)(s)|_{W_i}$ for all $i$. Since $\cG$ is a sheaf, $\varphi(W)(s)=\psi(W)(s)$.
+
+\step{Existence.} Let $\varphi_i\in\cHom(\cF,\cG)(U_i)$ with $\varphi_i|_{U_i\cap U_j}=\varphi_j|_{U_i\cap U_j}$. For $W\subset U$ open and $s\in\cF(W)$ put $t_i=\varphi_i(W_i)(s|_{W_i})\in\cG(W_i)$. On $W_i\cap W_j$ we have
+\[
+t_i|_{W_i\cap W_j}=\varphi_i(W_i\cap W_j)(s|_{W_i\cap W_j})=\varphi_j(W_i\cap W_j)(s|_{W_i\cap W_j})=t_j|_{W_i\cap W_j}.
+\]
+So there is a unique $t\in\cG(W)$ with $t|_{W_i}=t_i$. Put $\varphi(W)(s)=t$. By uniqueness of glueing, $\varphi(W)$ is additive and $\OO_X(W)$-linear, and commutes with restriction to smaller opens: in each case both sides agree on all $W_i$. So $\varphi\in\cHom(\cF,\cG)(U)$. If $W\subset U_i$, then $W_i=W$ and $\varphi(W)(s)=t_i=\varphi_i(W)(s)$. So $\varphi|_{U_i}=\varphi_i$.
+\end{sol}
+\begin{cex}
+One has to use morphisms of \emph{restricted sheaves} $\cF|_U\to\cG|_U$. The rule $U\mapsto\Hom_{\OO_X(U)}(\cF(U),\cG(U))$ is not even a presheaf: there is no natural way to restrict a map $\cF(U)\to\cG(U)$ to $\cF(V)\to\cG(V)$, as not every section over $V$ extends to $U$.
+\end{cex}
+
+\begin{exo}{6.7.19}{Local isomorphisms}
+Let $\varphi\colon\cE\to\cF$ be a morphism of presheaves of abelian groups on $X$, and $\{U_i\}_{i\in I}$ an open cover of $X$ such that $\varphi|_{U_i}$ is an isomorphism for all $i$.
+\begin{parts}
+\item Prove that $\varphi$ need not be an isomorphism.
+\item If $\cE,\cF$ are sheaves, then $\varphi$ is an isomorphism.
+\item More generally, $\varphi^+\colon\cE^+\to\cF^+$ is an isomorphism.
+\end{parts}
+\end{exo}
+\begin{idea}
+A presheaf can hide information in $\cE(X)$ that no small open set sees. Sheafification only depends on stalks, and stalks are local.
+\end{idea}
+\begin{sol}
+\pt{i} Let $X=\{1,2\}$ be discrete with cover $U_1=\{1\}$, $U_2=\{2\}$. Let $\cE(X)=\Z$ and $\cE(U)=0$ for $U\neq X$, and let $\cF=0$. The zero morphism $\varphi\colon\cE\to\cF$ is an isomorphism on each $U_i$, because $\cE(V)=0$ for $V\subset U_i$. But $\varphi(X)\colon\Z\to0$ is not an isomorphism.
+
+\step{Stalks.} For $x\in X$ choose $i$ with $x\in U_i$. Germs at $x$ can be computed with open sets contained in $U_i$, so $\cE_x=(\cE|_{U_i})_x$, and $\varphi_x$ is the stalk of the isomorphism $\varphi|_{U_i}$. So $\varphi_x$ is an isomorphism for every $x\in X$.
+
+\pt{iii} Here $\varphi^+$ is the unique morphism with $\varphi^+\circ u_\cE=u_\cF\circ\varphi$. On stalks $\varphi^+_x\circ(u_\cE)_x=(u_\cF)_x\circ\varphi_x$. The maps $(u_\cE)_x$ and $(u_\cF)_x$ are isomorphisms (Lemma in \X{4.7.25}), so $\varphi_x^+$ is an isomorphism for all $x$. By \X{4.7.24}, $\varphi^+$ is an isomorphism.
+
+\pt{ii} Since $\cE,\cF$ are sheaves and all $\varphi_x$ are isomorphisms, $\varphi$ is an isomorphism by \X{4.7.24}.
+\end{sol}
+
+\begin{exo}{6.7.20}{The dual of an invertible sheaf is invertible}
+Let $X$ be a $k$-space, $\cL$ an invertible sheaf, $U\subset X$ open and $\varphi\colon\OO_U\to\cL|_U$ an isomorphism. In Lemma~6.6.12 an isomorphism $\cL^\vee|_U(V)\cong\OO_U(V)$ is constructed for every open $V\subset U$. Prove that these isomorphisms commute with restriction, so that $\cL^\vee|_U\cong\OO_U$ as sheaves of $\OO_U$-modules.
+\end{exo}
+\begin{idea}
+Write the isomorphism explicitly. It is ``evaluate the functional on the generator $\varphi(1)$'', and evaluation commutes with restriction.
+\end{idea}
+\begin{sol}
+Let $e=\varphi(U)(1)\in\cL(U)$. For $V\subset U$ the isomorphism of Lemma~6.6.12 is
+\[
+\alpha_V\colon\cL^\vee(V)=\Hom_{\OO_V}(\cL|_V,\OO_V)\to\OO_X(V),\qquad\psi\mapsto(\psi\circ\varphi|_V)(V)(1)=\psi(V)(e|_V).
+\]
+It is $\OO_X(V)$-linear. It is bijective, as the composition of the bijection $\psi\mapsto\psi\circ\varphi|_V$ with the bijection of \X{6.7.17} for the $k$-space $V$. Let $W\subset V$ be open. Then
+\[
+\alpha_V(\psi)|_W=\psi(V)(e|_V)|_W=\psi(W)(e|_W)=\alpha_W(\psi|_W),
+\]
+because $\psi$ commutes with restriction. So the $\alpha_V$ form an isomorphism of sheaves of $\OO_U$-modules $\cL^\vee|_U\iso\OO_U$.
+\end{sol}
+
+\begin{exo}{6.7.21}{Vector bundles and locally free sheaves}
+Let $X$ be a manifold, $p\colon V\to X$ a vector bundle of rank $n$, $\cD_X$ the sheaf of smooth functions, and $\cF(U)=\{s\colon U\to V\mid s\text{ smooth},\ p(s(x))=x\ \forall x\in U\}$.
+\begin{parts}
+\item Show that $\cF$ is a sheaf, and naturally a sheaf of $\cD_X$-modules.
+\item Show that $\cF$ is locally free of rank $n$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Sections are functions with a pointwise condition, and smoothness is local, so they glue. A local trivialisation $V|_U\cong U\times\R^n$ turns a section into an $n$-tuple of smooth functions.
+\end{idea}
+\begin{sol}
+Recall that a vector bundle of rank $n$ has an open cover $\{U_i\}$ of $X$ and diffeomorphisms $\tau_i\colon p\inv(U_i)\iso U_i\times\R^n$ over $U_i$ that are linear isomorphisms $V_x:=p\inv(x)\to\R^n$ on each fibre.
+
+\pt{i} \emph{Sheaf:} restriction is restriction of maps. Given an open cover $U=\bigcup W_j$ and sections $s_j\in\cF(W_j)$ that agree on overlaps, there is a unique map $s\colon U\to V$ with $s|_{W_j}=s_j$. It is smooth, since smoothness is local, and $p\circ s=\id$ holds pointwise. So $s\in\cF(U)$.
+
+\emph{Module structure:} for $s,t\in\cF(U)$ and $f\in\cD_X(U)$ define $(s+t)(x)=s(x)+t(x)$ and $(fs)(x)=f(x)s(x)$ in the vector space $V_x$. These are smooth: on $U\cap U_i$ write $\tau_i(s(x))=(x,\sigma(x))$ and $\tau_i(t(x))=(x,\theta(x))$ with $\sigma,\theta$ smooth to $\R^n$. Then $\tau_i((s+t)(x))=(x,\sigma(x)+\theta(x))$ and $\tau_i((fs)(x))=(x,f(x)\sigma(x))$, because $\tau_i$ is linear on fibres. The module axioms hold pointwise, and restriction is compatible.
+
+\pt{ii} For $W\subset U_i$ open, the map
+\[
+\cF(W)\to\cD_X(W)^n,\qquad s\mapsto\sigma=(\sigma_1,\dots,\sigma_n)\ \text{ with }\tau_i(s(x))=(x,\sigma(x))
+\]
+is $\cD_X(W)$-linear and commutes with restrictions. Its inverse is $\sigma\mapsto\bigl(x\mapsto\tau_i\inv(x,\sigma(x))\bigr)$. So $\cF|_{U_i}\cong(\cD_{U_i})^n$.
+\end{sol}
+\begin{exa}
+For the M\"obius band $V\to S^1$, a line bundle, $\cF$ is locally free of rank $1$ but not isomorphic to $\cD_{S^1}$. An isomorphism would give a nowhere vanishing section, the image of $1$. But in the trivialisation over $[0,1]$, a section is a function $\sigma$ with $\sigma(1)=-\sigma(0)$, which has a zero by the intermediate value theorem.
+\end{exa}

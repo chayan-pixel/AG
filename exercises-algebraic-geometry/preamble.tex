@@ -1,0 +1,145 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{enumitem,booktabs,array,tabularx,longtable}
+\usepackage{tikz,tikz-cd}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist[enumerate,1]{label=\textup{(\alph*)},leftmargin=2.2em}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{3pt plus 1pt}
+\emergencystretch=1.5em
+\allowdisplaybreaks[1]
+\renewcommand{\chaptername}{Lecture}
+
+% ---------- exercises ----------
+% \begin{exo}{number}{short title} statement \end{exo}
+\newtcolorbox{exobox}[1]{enhanced,colback=blue!3,colframe=blue!45!black,boxrule=0.4pt,
+  arc=2pt,left=7pt,right=7pt,top=4pt,bottom=4pt,before skip=18pt,after skip=7pt,
+  fonttitle=\bfseries,coltitle=white,colbacktitle=blue!45!black,toptitle=2pt,bottomtitle=2pt,title={#1}}
+\newenvironment{exo}[2]{\par\phantomsection\label{ex:#1}%
+  \addcontentsline{toc}{section}{\protect\numberline{#1}#2}%
+  \begin{exobox}{Exercise #1\quad\normalfont\textit{#2}}\begingroup}{\endgroup\end{exobox}}
+\newcommand{\X}[1]{\hyperref[ex:#1]{Ex.~#1}}
+\newlist{parts}{enumerate}{1}
+\setlist[parts]{label=\textup{(\roman*)},leftmargin=2.4em,itemsep=1pt,topsep=2pt}
+
+% ---------- side boxes ----------
+\newtcolorbox{sidebox}[3][]{enhanced,breakable,colback=#2!4,colframe=#2!55!black,
+  boxrule=0pt,leftrule=2.5pt,arc=0pt,outer arc=0pt,left=8pt,right=6pt,top=4pt,bottom=4pt,
+  before skip=7pt,after skip=7pt,fonttitle=\bfseries\small,coltitle=#2!55!black,
+  attach title to upper={\ },title={#3.},#1}
+\newenvironment{idea}{\begin{sidebox}{olive}{Idea and plan}}{\end{sidebox}}
+\newenvironment{exa}{\begin{sidebox}{teal}{Example}}{\end{sidebox}}
+\newenvironment{cex}{\begin{sidebox}{red}{Counterexample}}{\end{sidebox}}
+\newenvironment{rem}{\begin{sidebox}{gray}{Remark}}{\end{sidebox}}
+\newenvironment{note}{\begin{sidebox}{violet}{About the statement}}{\end{sidebox}}
+\newenvironment{sol}{\par\noindent\textbf{Solution.}\ }{\hfill$\blacksquare$\par}
+\newcommand{\pt}[1]{\par\medskip\noindent\textbf{(#1)}\ }
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1}\ }
+
+% ---------- facts of the first chapter ----------
+\newcounter{fact}
+\newenvironment{fact}[2]{\par\medskip\refstepcounter{fact}\label{fact:#1}\noindent\textbf{Fact~\thefact\ (#2).}\ \itshape}{\par}
+\newcommand{\F}[1]{\hyperref[fact:#1]{Fact~\ref*{fact:#1}}}
+
+% ---------- math ----------
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Eq}{Eq}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\depth}{depth}
+\DeclareMathOperator{\height}{ht}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\CaCl}{CaCl}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\charp}{char}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Tot}{Tot}
+\DeclareMathOperator{\ord}{ord}
+\DeclareFontFamily{U}{wncyr}{}
+\DeclareFontShape{U}{wncyr}{m}{n}{<5><6><7><8><9><10>wncyr10 <10.95><12><14.4>wncyr10}{}
+\DeclareSymbolFont{cyrletters}{U}{wncyr}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathord}{cyrletters}{"58}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cHom}{\mathcal{H}om}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\q}{\mathfrak q}
+\newcommand{\Cc}{\check C}
+\newcommand{\Hc}{\check H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cU}{\mathfrak U}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\A}{\mathbb A}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\kbar}{\bar k}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\iso}{\xrightarrow{\ \sim\ }}
+\newcommand{\xto}[1]{\xrightarrow{#1}}
+\newcommand{\dashto}{\dashrightarrow}
+\newcommand{\inv}{^{-1}}
+
+\newcommand{\Zp}{Z_{\mathrm{proj}}}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\cl}{cl}
+\newcommand{\cD}{\mathcal C^{\infty}}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\pp}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\Om}{\Omega^1}
+\newcommand{\Hh}{\mathrm H}
+\newcommand{\linsim}{\sim_{\mathrm{lin}}}
+\newcommand{\ms}{\smallsetminus}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3.4em}}
+\makeatother

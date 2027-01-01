@@ -1,0 +1,470 @@
+\chapter{Regular functions and algebraic varieties}
+
+\begin{exo}{4.7.1}{A basis for the topology of $\P^n$}
+For $f\in k[x_0,\dots,x_n]$ homogeneous of degree $d\geq0$ let $D_+(f)=\{a\in\P^n:f(a)\neq0\}$. Show that the sets $D_+(f)$ form a basis for the topology on $\P^n$.
+\end{exo}
+\begin{idea}
+The projective version of \X{1.6.11}: closed sets are intersections of hypersurfaces.
+\end{idea}
+\begin{sol}
+$D_+(f)=\P^n\ms\Zp(f)$ is open. Let $U\subset\P^n$ be open. By Prop.~2.3.2, $\P^n\ms U=\Zp(T)=\bigcap_{f\in T}\Zp(f)$ for a set $T$ of homogeneous polynomials. So $U=\bigcup_{f\in T}D_+(f)$.
+\end{sol}
+
+\begin{exo}{4.7.2}{The point}
+Let $\mathrm{pt}=\A^0$ and let $X$ be a variety. Show that all maps of sets $\mathrm{pt}\to X$ and $X\to\mathrm{pt}$ are morphisms.
+\end{exo}
+\begin{idea}
+The only regular functions on a point are constants, and constants are regular on every variety.
+\end{idea}
+\begin{sol}
+The space $\mathrm{pt}$ has one point, its open sets are $\emptyset$ and $\mathrm{pt}$, and $\OO_{\mathrm{pt}}(\mathrm{pt})=k$ is the set of all functions $\mathrm{pt}\to k$.
+
+Let $\varphi\colon\mathrm{pt}\to X$ be a map. It is continuous, because all subsets of $\mathrm{pt}$ are open. For $f\in\OO_X(U)$ the function $f\circ\varphi$ on $\varphi\inv U\subset\mathrm{pt}$ is constant, so it is regular.
+
+Let $\psi\colon X\to\mathrm{pt}$ be the map. It is continuous, since the preimages of $\emptyset$ and $\mathrm{pt}$ are $\emptyset$ and $X$. For $f\in\OO_{\mathrm{pt}}(\mathrm{pt})=k$, $f\circ\psi$ is the constant function $f$, which lies in the $k$-algebra $\OO_X(X)$.
+\end{sol}
+
+\begin{exo}{4.7.3}{Functions without zeros are units}
+Let $X$ be a variety, $U\subset X$ open and $f\in\OO_X(U)$ with $f(P)\neq0$ for all $P\in U$. Show that $f$ is a unit in $\OO_X(U)$.
+\end{exo}
+\begin{idea}
+The function $1/f$ exists on $U$. Regularity is local, and locally $f=g/h$, so $1/f=h/g$.
+\end{idea}
+\begin{sol}
+Let $u=1/f\colon U\to k$. By condition (ii) of Def.~4.3.1 it suffices to show that every $P\in U$ has an open neighbourhood on which $u$ is regular. Choose an open $V\ni P$ in $X$ and an isomorphism $V\cong Y$ with $Y\subset\A^n$ closed. After this identification $U\cap V$ is an open subset of $Y$. By Def.~4.1.1 there are an open $W\subset\A^n$ with $P\in W$ and polynomials $g,h$ such that $h$ has no zero on $W$ and $f=g/h$ on $W\cap(U\cap V)$. Since $f$ has no zeros, $g(Q)\neq0$ for all $Q\in W\cap U\cap V$. So on $W'=W\cap D(g)$ both $g$ and $h$ have no zeros, $P\in W'$, $W'\cap U\cap V=W\cap U\cap V$, and $u=h/g$ there. So $u$ is regular at every point of $U$. Then $u\in\OO_X(U)$ and $fu=1$.
+\end{sol}
+\begin{cex}
+This uses that $X$ is a variety, not just a $k$-space. Let $X=\A^1\ms\{0\}$ as a set with the trivial topology $\{\emptyset,X\}$, and let $\OO_X(X)=k[x]$, seen as functions. This is a $k$-space, since the only open cover of $X$ is by $X$ itself. The function $x$ has no zero on $X$, but it is not a unit in $k[x]$.
+\end{cex}
+
+\begin{exo}{4.7.4}{Open subvarieties}
+Let $X$ be a variety and $U\subset X$ open with the induced topology.
+\begin{parts}
+\item Show that $(U,\OO_X|_U)$ is a $k$-space and that the inclusion $j\colon U\to X$ is a morphism.
+\item Let $(Z,\OO_Z)$ be a $k$-space and $f\colon Z\to U$ a map of sets. Show that $f$ is a morphism if and only if $j\circ f$ is a morphism.
+\item Use Theorem~4.3.11 to show that $(U,\OO_X|_U)$ is a variety.
+\end{parts}
+\end{exo}
+\begin{idea}
+Everything about $U$ is ``the same as in $X$, for the open sets contained in $U$''. The only real content is (iii): an open part of an affine variety is usually not affine, but it is covered by sets $Y\cap D(h)$, which are.
+\end{idea}
+\begin{sol}
+\pt{i} Open subsets of $U$ are the open subsets $V$ of $X$ with $V\subset U$, and $\OO_X|_U(V)=\OO_X(V)$. Conditions (i) and (ii) of Def.~4.3.1 for $U$ are special cases of those for $X$. The inclusion is continuous. If $W\subset X$ is open and $f\in\OO_X(W)$, then $f\circ j=f|_{W\cap U}\in\OO_X(W\cap U)=\OO_X|_U(j\inv W)$ by condition (i) for $X$.
+
+\pt{ii} If $f$ is a morphism, so is the composition $j\circ f$. Conversely assume that $j\circ f$ is a morphism. If $V\subset U$ is open, then it is open in $X$, and $f\inv V=(j\circ f)\inv V$ is open. If $g\in\OO_X|_U(V)=\OO_X(V)$, then $g\circ f=g\circ(j\circ f)$ is regular on $f\inv V$. So $f$ is a morphism.
+
+\pt{iii} Let $P\in U$. Choose an open $V\ni P$ in $X$ with an isomorphism $\varphi\colon V\iso Y$, where $Y\subset\A^n$ is closed. Then $\varphi(U\cap V)$ is open in $Y$. By \X{1.6.11} there is $h\in k[x_1,\dots,x_n]$ with $\varphi(P)\in Y\cap D(h)\subset\varphi(U\cap V)$. Let $W=\varphi\inv(Y\cap D(h))$, an open neighbourhood of $P$ in $U$. Then $(W,\OO_X|_W)\cong(Y\cap D(h),\OO_Y|_{Y\cap D(h)})$, which is isomorphic to a closed subset of some $\A^m$ by Theorem~4.3.11. So $U$ is a variety.
+\end{sol}
+
+\begin{exo}{4.7.5}{Being a morphism is local}
+Let $(X,\OO_X)$, $(Y,\OO_Y)$ be $k$-spaces and $f\colon X\to Y$ a map of sets. Show that $f$ is a morphism if and only if for each $x\in X$ there are open $U\subset X$ and $V\subset Y$ with $x\in U$, $fU\subset V$, such that $f|_U\colon(U,\OO_X|_U)\to(V,\OO_Y|_V)$ is a morphism.
+\end{exo}
+\begin{idea}
+Continuity is local, and regularity of functions is local by the definition of a $k$-space.
+\end{idea}
+\begin{sol}
+($\Rightarrow$) Take $U=X$ and $V=Y$.
+
+($\Leftarrow$) Choose for each $x\in X$ opens $U_x\ni x$ and $V_x$ as in the statement. Let $W\subset Y$ be open. Then
+\[
+f\inv(W)\cap U_x=(f|_{U_x})\inv(W\cap V_x)
+\]
+is open in $U_x$, hence in $X$. So $f\inv W=\bigcup_x(f\inv(W)\cap U_x)$ is open, and $f$ is continuous. Let $g\in\OO_Y(W)$. For each $x\in f\inv W$ the restriction of $g\circ f$ to the open neighbourhood $f\inv(W)\cap U_x$ of $x$ is $(g|_{W\cap V_x})\circ f|_{U_x}$. This is regular because $f|_{U_x}$ is a morphism. By condition (ii) of Def.~4.3.1, $g\circ f\in\OO_X(f\inv W)$.
+\end{sol}
+
+\begin{exo}{4.7.6}{Partial fractions}
+Let $a_1,\dots,a_n\in k$ be distinct, $n\geq1$. Show that
+\[
+\{x^i:i\geq0\}\cup\{(x-a_j)^{-l}:1\leq j\leq n,\ l\geq1\}
+\]
+is a basis of the $k$-vector space $\OO_{\A^1}(\A^1\ms\{a_1,\dots,a_n\})$. Give also a basis for $\OO_{\P^1}(\P^1\ms\{a_1,\dots,a_n\})$.
+\end{exo}
+\begin{idea}
+Regular functions on $D(h)$ are fractions with denominator a power of $h$. The statement is the partial fraction decomposition. For $\P^1$ we add one condition, regularity at $\infty$, which kills the positive powers of $x$.
+\end{idea}
+\begin{sol}
+Let $h=\prod_j(x-a_j)$, so $\A^1\ms\{a_1,\dots,a_n\}=D(h)$, and let $B$ be the given set.
+
+\step{$B$ spans.} By Prop.~4.1.9 every regular function on $D(h)$ is $g/h^r$ with $g\in k[x]$, $r\geq0$. The polynomials $h_j=\prod_{i\neq j}(x-a_i)^r$ have no common zero, so $1=\sum_jc_jh_j$ with $c_j\in k[x]$. Hence $g/h^r=\sum_jgc_j/(x-a_j)^r$. Expanding $gc_j$ in powers of $x-a_j$ shows that $gc_j/(x-a_j)^r$ is a linear combination of $(x-a_j)^{-l}$, $1\leq l\leq r$, and a polynomial. So it lies in the span of $B$.
+
+\step{$B$ is linearly independent.} Suppose $p(x)+\sum_{j,l}c_{jl}(x-a_j)^{-l}=0$ is a finite relation with $p\in k[x]$. Fix $j$ and suppose some $c_{jl}\neq0$; let $l$ be maximal. Multiply by $(x-a_j)^l$ and evaluate at $x=a_j$. All terms vanish except $c_{jl}$, so $c_{jl}=0$, a contradiction. So all $c_{jl}=0$, and then $p=0$.
+
+\step{The projective line.} Write $\infty=(1:0)$ and $x=x_0/x_1$. A function on $\P^1\ms\{a_1,\dots,a_n\}$ is regular if and only if its restriction to $\A^1\ms\{a_j\}$ is regular and it is regular at $\infty$. Near $\infty$ we use the coordinate $y=x_1/x_0=1/x$. For $a\in k$ and $l\ge1$,
+\[
+(x-a)^{-l}=\frac{y^l}{(1-ay)^l}
+\]
+is regular at $y=0$. So $f=p+\sum c_{jl}(x-a_j)^{-l}$ extends to a regular function at $\infty$ if and only if $p(1/y)$ does. If $p$ has degree $d>0$, then $y^dp(1/y)$ is a polynomial in $y$ with non-zero value at $y=0$. If $p(1/y)$ were regular at $0$, then $y^dp(1/y)$ would vanish there, a contradiction. So $p$ must be constant, and a basis of $\OO_{\P^1}(\P^1\ms\{a_1,\dots,a_n\})$ is
+\[
+\{1\}\cup\{(x-a_j)^{-l}:1\leq j\leq n,\ l\geq1\}.
+\]
+\end{sol}
+\begin{exa}
+For $n=1$, $a_1=0$: $\OO(\A^1\ms\{0\})=k[x,x\inv]$ and $\OO(\P^1\ms\{0\})=k[x\inv]$. The second is the coordinate ring of an affine line with coordinate $x\inv$. For $n=0$ the formula gives $\OO_{\P^1}(\P^1)=k$, in agreement with Cor.~5.3.5.
+\end{exa}
+
+\begin{exo}{4.7.7}{Closed subvarieties}
+Let $X$ be a variety and $Y\subset X$ closed with the induced topology. For $V\subset Y$ open, $f\colon V\to k$ and $P\in V$, call $f$ regular at $P$ if there are an open $U\subset X$ with $P\in U$ and $g\in\OO_X(U)$ with $f=g$ on $V\cap U$. Let $\OO_Y(V)$ be the set of functions regular at all points of $V$. Show that $(Y,\OO_Y)$ is a variety and that the inclusion $i\colon Y\to X$ is a morphism. Let $(Z,\OO_Z)$ be a variety and $f\colon Z\to Y$ a map of sets. Show that $f$ is a morphism if and only if $i\circ f$ is a morphism.
+\end{exo}
+\begin{idea}
+The definition says: regular functions on $Y$ are those that \emph{locally} extend to $X$. In an affine chart this is literally Def.~4.1.1 for closed subsets of $\A^n$. So nothing new happens, and we only need to unwind definitions.
+\end{idea}
+\begin{sol}
+\step{$(Y,\OO_Y)$ is a $k$-space.} If $f_1,f_2$ agree near $P$ with $g_1\in\OO_X(U_1)$, $g_2\in\OO_X(U_2)$, then $f_1+f_2$, $f_1f_2$ and $cf_1$ agree with $g_1+g_2$, $g_1g_2$ and $cg_1$ on $V\cap U_1\cap U_2$. So $\OO_Y(V)$ is a $k$-algebra. Regularity at $P$ depends only on $f$ near $P$, so conditions (i) and (ii) of Def.~4.3.1 hold.
+
+\step{$Y$ is a variety.} Let $P\in Y$, $U\ni P$ open in $X$ and $\varphi\colon U\iso X'$ with $X'\subset\A^n$ closed. Then $Y'=\varphi(Y\cap U)$ is closed in $X'$, hence in $\A^n$. We show that $\varphi$ induces an isomorphism of $k$-spaces $(Y\cap U,\OO_Y|)\iso(Y',\OO_{Y'})$, where $\OO_{Y'}$ is defined by Def.~4.1.1. It is a homeomorphism. Let $f$ be a function on an open subset of $Y'$ containing a point $P'$. If $f=g/h$ near $P'$ on $Y'$ with polynomials $g,h$ and $h(P')\neq0$, then $g/h$ is a regular function on $X'\cap D(h)$ that agrees with $f$ near $P'$. Conversely, if $f$ agrees near $P'$ with some $G$ regular on an open subset of $X'$, then $G=g/h$ near $P'$ with polynomials $g,h$, so $f=g/h$ near $P'$ on $Y'$. So the two notions of regularity agree.
+
+\step{$i$ is a morphism.} It is continuous, and for $g\in\OO_X(U)$ the restriction $g\circ i=g|_{U\cap Y}$ is regular at all points by definition.
+
+\step{The mapping property.} If $f$ is a morphism, so is $i\circ f$. Conversely let $i\circ f$ be a morphism. Every open $V\subset Y$ has the form $V=U\cap Y$ with $U$ open in $X$, and $f\inv V=(i\circ f)\inv U$ is open. Let $h\in\OO_Y(V)$ and $z\in f\inv V$. There are an open $U\ni f(z)$ in $X$ and $g\in\OO_X(U)$ with $h=g$ on $V\cap U$. So on the open neighbourhood $f\inv(V)\cap(i\circ f)\inv(U)$ of $z$ we have $h\circ f=g\circ(i\circ f)$, which is regular. By condition (ii), $h\circ f\in\OO_Z(f\inv V)$.
+\end{sol}
+
+\begin{exo}{4.7.8}{Closed subvarieties of affine varieties}
+Let $X$ be an affine variety and $Y$ a closed subvariety.
+\begin{parts}
+\item Show that $Y$ is affine.
+\item Show that the restriction map $\OO_X(X)\to\OO_Y(Y)$ is surjective.
+\item Show that sending $Y$ to the kernel of the restriction map is a bijection from the set of closed subvarieties of $X$ to the set of radical ideals of $\OO_X(X)$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Embed $X$ in $\A^n$. Then $Y$ is closed in $\A^n$ too, and everything follows from $\OO=k[x]/I(-)$ and the Nullstellensatz.
+\end{idea}
+\begin{sol}
+\pt{i} Let $\varphi\colon X\iso X'\subset\A^n$ be an isomorphism with $X'$ closed. Then $Y'=\varphi(Y)$ is closed in $X'$, hence in $\A^n$. As shown in \X{4.7.7} (with $U=X$), $\varphi$ restricts to an isomorphism $(Y,\OO_Y)\cong(Y',\OO_{Y'})$. So $Y$ is affine. From now on we assume $Y\subset X\subset\A^n$ and put $A=k[x_1,\dots,x_n]$.
+
+\pt{ii} By Theorem~4.1.8 the map $A\to\OO_Y(Y)$ is surjective. It factors as $A\to\OO_X(X)\to\OO_Y(Y)$, so the second map is surjective.
+
+\pt{iii} By Theorem~4.1.8, $\OO_X(X)=A/I(X)$ and $\OO_Y(Y)=A/I(Y)$. So the kernel of restriction is $I(Y)/I(X)$. Now combine two bijections. The Nullstellensatz gives
+\[
+\{Y\subset X\text{ closed}\}\ \longleftrightarrow\ \{J\subset A\text{ radical ideal with }J\supset I(X)\},\quad Y\mapsto I(Y).
+\]
+The correspondence for quotient rings gives a bijection $J\mapsto J/I(X)$ from ideals of $A$ containing $I(X)$ to ideals of $A/I(X)$. It preserves ``radical'', because $A/J\cong(A/I(X))/(J/I(X))$ and an ideal is radical if and only if the quotient is reduced.
+\end{sol}
+\begin{cex}
+(ii) fails for non-affine $X$: for $X=\P^1$ and $Y$ two points, $\OO_X(X)=k\to\OO_Y(Y)=k^2$ is not surjective.
+\end{cex}
+
+\begin{exo}{4.7.9}{A $k$-space with discontinuous functions}
+Give an example of a $k$-space $(X,\OO_X)$ such that not all $f\in\OO_X(X)$ are continuous as maps $X\to\A^1$.
+\end{exo}
+\begin{idea}
+A $k$-space has no compatibility condition between its topology and its functions. So take the coarsest topology and as many functions as possible.
+\end{idea}
+\begin{sol}
+Let $X=\{p,q\}$ with the trivial topology $\{\emptyset,X\}$, and let $\OO_X(X)$ be the algebra of \emph{all} functions $X\to k$ (and $\OO_X(\emptyset)$ the zero algebra). Condition (i) of Def.~4.3.1 is clear. Condition (ii) also holds: the only open subset of $X$ containing a given point is $X$, so ``locally regular'' means ``regular''. Let $f(p)=0$ and $f(q)=1$. Then $f\in\OO_X(X)$, but $f\inv\{0\}=\{p\}$ is not closed in $X$, while $\{0\}$ is closed in $\A^1$. So $f$ is not continuous.
+\end{sol}
+
+\begin{exo}{4.7.10}{$\P^1$ is a conic}
+Let $Y=\Zp(x_1^2-x_0x_2)\subset\P^2$. Show that $\varphi\colon\P^1\to Y$, $(a_0:a_1)\mapsto(a_0^2:a_0a_1:a_1^2)$ is an isomorphism of varieties.
+\end{exo}
+\begin{idea}
+The point $(a_0:a_1)$ can be read off from its image as $(a_0^2:a_0a_1)$ or as $(a_0a_1:a_1^2)$. Neither formula works everywhere, but together they cover $Y$.
+\end{idea}
+\begin{sol}
+\step{$\varphi$ is a morphism to $Y$.} $(a_0a_1)^2=a_0^2a_1^2$, so the image lies in $Y$. The forms $a_0^2,a_0a_1,a_1^2$ have no common zero on $\P^1$. So $\varphi$ is a morphism to $\P^2$ by \F{toPn}(b), and to $Y$ by \X{4.7.7}.
+
+\step{The inverse.} Let $y=(y_0:y_1:y_2)\in Y$. If $y_0=0$ then $y_1^2=0$, so $y=(0:0:1)$. So the open sets $Y_0=Y\cap\{y_0\neq0\}$ and $Y_2=Y\cap\{y_2\neq0\}$ cover $Y$. Define
+\[
+\psi(y)=\begin{cases}(y_0:y_1)&\text{on }Y_0,\\(y_1:y_2)&\text{on }Y_2.\end{cases}
+\]
+On $Y_0\cap Y_2$ we have $y_1^2=y_0y_2\neq0$, and $(y_0:y_1)=(y_0y_2:y_1y_2)=(y_1^2:y_1y_2)=(y_1:y_2)$, so $\psi$ is well defined. On each $Y_i$ it is a morphism by \F{toPn}(b), so it is a morphism by \X{4.7.5}.
+
+\step{They are inverse.} If $a_0\neq0$, then $\psi(\varphi(a))=(a_0^2:a_0a_1)=(a_0:a_1)$. If $a_1\neq0$, then $\psi(\varphi(a))=(a_0a_1:a_1^2)=(a_0:a_1)$. On $Y_0$, $\varphi(\psi(y))=(y_0^2:y_0y_1:y_1^2)=(y_0^2:y_0y_1:y_0y_2)=y$. On $Y_2$, $\varphi(\psi(y))=(y_1^2:y_1y_2:y_2^2)=(y_0y_2:y_1y_2:y_2^2)=y$.
+\end{sol}
+\begin{rem}
+In affine charts this is \X{1.6.5}(i): with $t=a_1/a_0$, $\varphi$ is $t\mapsto(t,t^2)$, the parametrisation of a parabola.
+\end{rem}
+
+\begin{exo}{4.7.11}{A bijective morphism that is not an isomorphism}
+Let $X=Z(x^2-y^3)\subset\A^2$ and $\varphi\colon\A^1\to X$, $t\mapsto(t^3,t^2)$. Show that $\varphi$ is a morphism, that it is bijective, and that it is not an isomorphism.
+\end{exo}
+\begin{idea}
+The inverse should be $t=x/y$. This makes sense as a function on $X$ but is not regular at the cusp. Algebraically: the pullback $\varphi^*$ has image $k[t^2,t^3]$, which misses $t$.
+\end{idea}
+\begin{sol}
+\step{Morphism.} $(t^3)^2=(t^2)^3$, so $\varphi(t)\in X$. The components $t^3,t^2$ are regular, so $\varphi$ is a morphism by Prop.~4.3.9.
+
+\step{Bijective.} Let $(x,y)\in X$. If $y=0$ then $x=0$, and $\varphi(t)=(0,0)$ only for $t=0$. If $y\neq0$ then $x\ne0$. Put $t=x/y$. Then $t^2=x^2/y^2=y^3/y^2=y$ and $t^3=t\cdot t^2=x$, so $\varphi(t)=(x,y)$. And $\varphi(t)=(x,y)$ with $y\neq0$ forces $t=t^3/t^2=x/y$.
+
+\step{Not an isomorphism.} If $\varphi$ were an isomorphism, then $\varphi^*\colon\OO_X(X)\to\OO_{\A^1}(\A^1)=k[t]$ would be an isomorphism. By Theorem~4.1.8, $\OO_X(X)$ is generated by the restrictions of $x$ and $y$, so the image of $\varphi^*$ is $k[t^3,t^2]$. This is spanned by the monomials $t^{2i+3j}$ with $i,j\geq0$, and $1$ is not of the form $2i+3j$. So $t\notin\operatorname{im}\varphi^*$.
+\end{sol}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->,gray] (-2.2,0)--(2.4,0) node[right]{$x$};\draw[->,gray] (0,-.4)--(0,2) node[above]{$y$};
+\draw[very thick,blue,domain=-1.25:1.25,samples=60] plot ({\x*\x*\x},{\x*\x});
+\fill (0,0) circle(1.6pt);
+\node at (3.6,1.1){$x^2=y^3$};
+\end{tikzpicture}
+\end{center}
+\begin{rem}
+$\varphi$ is even a homeomorphism: it is continuous and bijective, and proper closed subsets on both sides are finite. So the two curves have the same topology, and the difference lies only in the functions. By \X{6.7.5} the tangent space at the cusp is $2$-dimensional.
+\end{rem}
+
+\begin{exo}{4.7.12}{An image that is not locally closed}
+Give an example of affine varieties $X,Y$ and a morphism $\varphi\colon X\to Y$ whose image is not locally closed in $Y$.
+\end{exo}
+\begin{idea}
+Collapse a line in the plane to a point, while the other lines stay lines. Then the image is ``everything except a line, plus one point of that line''.
+\end{idea}
+\begin{sol}
+Let $\varphi\colon\A^2\to\A^2$, $(x,y)\mapsto(x,xy)$, a morphism by Prop.~4.3.9. A point $(u,v)$ with $u\neq0$ is $\varphi(u,v/u)$. If $u=0$, then $(u,v)$ is in the image only for $v=0$. So
+\[
+E:=\varphi(\A^2)=D(u)\cup\{(0,0)\}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill[blue!12] (-1.6,-1.3) rectangle (1.6,1.3);
+\draw[dashed,thick,white,line width=2pt] (0,-1.3)--(0,1.3);\draw[dashed] (0,-1.3)--(0,1.3) node[above]{$u=0$ removed};
+\fill (0,0) circle(2.2pt) node[right]{\small origin kept};
+\end{tikzpicture}
+\end{center}
+Suppose $E=U\cap C$ with $U$ open and $C$ closed in $\A^2$. Since $E\supset D(u)$ is dense, $C=\A^2$. So $E$ would be open, and $\A^2\ms E=\{(0,v):v\neq0\}$ would be closed. Its intersection with the line $u=0$, which is a copy of $\A^1$, is $\A^1\ms\{0\}$. This is infinite and not all of $\A^1$, so it is not closed, a contradiction.
+\end{sol}
+\begin{rem}
+The image is always a finite union of locally closed sets (Chevalley's theorem; Hartshorne, Exercise II.3.19). Here $E=D(u)\cup\{(0,0)\}$.
+\end{rem}
+
+\begin{exo}{4.7.13}{$\OO_X$ is a sheaf}
+Show that for a $k$-space $(X,\OO_X)$, $\OO_X$ is a sheaf.
+\end{exo}
+\begin{idea}
+Functions can be glued as functions. Condition (ii) in the definition of a $k$-space says precisely that the glued function is again regular.
+\end{idea}
+\begin{sol}
+$\OO_X$ is a presheaf with restriction of functions as restriction maps, by condition (i). Let $U=\bigcup_{i\in I}U_i$ be an open cover of an open set $U$, and let $f_i\in\OO_X(U_i)$ with $f_i=f_j$ on $U_i\cap U_j$ for all $i,j$. There is a unique function $f\colon U\to k$ with $f|_{U_i}=f_i$ for all $i$: put $f(P)=f_i(P)$ for any $i$ with $P\in U_i$. Every $P\in U$ lies in some $U_i$, and $f|_{U_i}=f_i\in\OO_X(U_i)$, so $f\in\OO_X(U)$ by condition (ii). So $f$ is the unique section that restricts to all $f_i$.
+
+For $U=\emptyset$ with the empty cover the condition says that $\OO_X(\emptyset)$ has one element. This is true: there is exactly one function $\emptyset\to k$.
+\end{sol}
+
+\begin{exo}{4.7.14}{The constant presheaf is not a sheaf}
+Let $X$ be a topological space and $A\neq0$ an abelian group. Show that the constant presheaf $A^{\mathrm p}_X$ is not a sheaf.
+\end{exo}
+\begin{idea}
+Look at the empty set. Its empty cover forces $\cF(\emptyset)=0$ for a sheaf.
+\end{idea}
+\begin{sol}
+By Remark~4.4.6(ii) every sheaf $\cF$ of abelian groups satisfies $\cF(\emptyset)=0$. But $A^{\mathrm p}_X(\emptyset)=A\neq0$.
+\end{sol}
+\begin{exa}
+Changing the value at $\emptyset$ to $0$ does not help in general. Let $X=\{p,q\}$ be discrete and $\cF(U)=A$ for $U\neq\emptyset$, $\cF(\emptyset)=0$. The sections $a\in\cF(\{p\})$ and $b\in\cF(\{q\})$ agree on $\{p\}\cap\{q\}=\emptyset$. If $a\neq b$, no element of $\cF(X)=A$ restricts to both. The sheaf $A_X$ of locally constant functions repairs this: $A_X(X)=A\times A$. On an irreducible space only the value at $\emptyset$ needs to be changed; see \X{4.7.19}.
+\end{exa}
+
+\begin{exo}{4.7.15}{Germs of smooth functions have zero divisors}
+Show that the $\R$-algebra $\cD_{\R,0}$ of germs of smooth functions at $0$ is not an integral domain.
+\end{exo}
+\begin{idea}
+Find two functions, one zero to the left of $0$ and the other zero to the right, neither of them zero near $0$. Smooth functions can do this, in contrast to polynomials and holomorphic functions.
+\end{idea}
+\begin{sol}
+Let $f(x)=e^{-1/x}$ for $x>0$ and $f(x)=0$ for $x\leq0$.
+
+\step{$f$ is smooth.} Away from $0$ this is clear. By induction, for $x>0$ we have $f^{(m)}(x)=p_m(1/x)e^{-1/x}$ with a polynomial $p_m$: differentiating gives $p_{m+1}(s)=s^2(p_m(s)-p_m'(s))$. Assume $f^{(m)}$ exists on $\R$ with $f^{(m)}(0)=0$; this holds for $m=0$. The difference quotient of $f^{(m)}$ at $0$ is $0$ from the left, and from the right it is $\tfrac1xp_m(1/x)e^{-1/x}$. With $s=1/x$ this is $s\,p_m(s)e^{-s}\to0$ for $s\to\infty$. So $f^{(m+1)}(0)$ exists and is $0$. Hence all derivatives exist everywhere.
+
+\step{Conclusion.} Let $g(x)=f(-x)$. Then $fg=0$ on $\R$, because $f=0$ on $x\leq0$ and $g=0$ on $x\geq0$. The germs of $f$ and $g$ at $0$ are not zero: every neighbourhood of $0$ contains points $x>0$ with $f(x)\neq0$ and points $x<0$ with $g(x)\neq0$.
+\end{sol}
+\begin{rem}
+Compare \X{4.7.17}: local rings of irreducible varieties are domains, because regular functions satisfy the identity principle (\F{ident}). The function $f$ above shows that smooth functions do not.
+\end{rem}
+
+\begin{exo}{4.7.16}{Local rings are local}
+Let $X$ be a variety, $U\subset X$ open and $P\in U$. Show that $\OO_{X,P}\cong\OO_{U,P}$.
+\end{exo}
+\begin{idea}
+Germs at $P$ only see small neighbourhoods of $P$, and these can be taken inside $U$.
+\end{idea}
+\begin{sol}
+Define $\rho\colon\OO_{X,P}\to\OO_{U,P}$ by $[(V,f)]\mapsto[(V\cap U,f|_{V\cap U})]$. It is well defined: if $f=g$ on a neighbourhood $W$ of $P$, then the restrictions agree on $W\cap U$. It is a $k$-algebra morphism. Define $\sigma\colon\OO_{U,P}\to\OO_{X,P}$ by $[(V,f)]\mapsto[(V,f)]$; an open $V\subset U$ is open in $X$, and $\OO_U(V)=\OO_X(V)$. Then $\rho\sigma=\id$, and $\sigma\rho=\id$ because $(V,f)\sim(V\cap U,f|_{V\cap U})$ in $\OO_{X,P}$.
+\end{sol}
+
+\begin{exo}{4.7.17}{The function field is the fraction field of any local ring}
+Let $X$ be an irreducible variety and $P\in X$. Show that $\OO_{X,P}$ is an integral domain and that $K(X)$ is isomorphic to its fraction field.
+\end{exo}
+\begin{idea}
+Every neighbourhood of $P$ is a dense open set, so a germ at $P$ is also a rational function. This gives $\OO_{X,P}\subset K(X)$. To see that every rational function is a quotient of germs at $P$, restrict to an affine neighbourhood, where Prop.~4.5.8 applies.
+\end{idea}
+\begin{sol}
+\step{$\OO_{X,P}$ embeds in $K(X)$.} Every open $U\ni P$ is dense (\F{dense}). So $[(U,f)]\mapsto[(U,f)]$ defines a $k$-algebra morphism $\iota\colon\OO_{X,P}\to K(X)$; it is well defined, because functions that agree on a neighbourhood of $P$ contained in $U\cap V$ agree on $U\cap V$ by \F{ident}. If $\iota([(U,f)])=0$, then $f=0$ on $U$, so $\iota$ is injective. By Prop.~4.5.7 $K(X)$ is a field, so its subring $\OO_{X,P}$ is an integral domain.
+
+\step{Every element of $K(X)$ is a quotient.} Let $W\ni P$ be an affine open neighbourhood (Cor.~5.1.6, or the definition of a variety). It is irreducible by \F{dense}. By Prop.~4.5.9 and 4.5.8, $K(X)\cong K(W)=\Frac\OO_X(W)$. So each element of $K(X)$ equals $g/h$ with $g,h\in\OO_X(W)$, $h\neq0$. Both $g$ and $h$ have germs in $\OO_{X,P}$.
+
+So $K(X)$ is a field containing the domain $\OO_{X,P}$ in which every element is a quotient of elements of $\OO_{X,P}$. That is, $K(X)=\Frac(\OO_{X,P})$.
+\end{sol}
+\begin{cex}
+If $X$ is reducible and $P$ lies on two components, $\OO_{X,P}$ is not a domain: for $X=Z(xy)$ and $P=0$ the germs of $x$ and $y$ are non-zero, but $xy=0$.
+\end{cex}
+
+\begin{exo}{4.7.18}{The constant sheaf}
+Let $X$ be a topological space and $A$ an abelian group. Show that the natural morphism $i\colon A^{\mathrm p}_X\to A_X$ induces isomorphisms on stalks and that it is the sheafification.
+\end{exo}
+\begin{idea}
+A locally constant function is constant near each point, so its germ is just its value. For the second part use the criterion of \X{4.7.25}: a morphism to a sheaf that is an isomorphism on stalks is a sheafification.
+\end{idea}
+\begin{sol}
+The morphism $i(U)\colon A\to A_X(U)$ sends $a$ to the constant function $a$.
+
+\step{Stalks.} The stalk $(A^{\mathrm p}_X)_x$ is $A$: the pairs $(U,a)$ and $(V,b)$ are equivalent if and only if $a=b$, since all restriction maps are $\id_A$. Consider $\mathrm{ev}_x\colon(A_X)_x\to A$, $s_x\mapsto s(x)$. It is a well-defined group morphism, and $\mathrm{ev}_x\circ i_x=\id_A$. It is injective: if $s(x)=0$, then, as $s$ is locally constant, $s=0$ on a neighbourhood of $x$, so $s_x=0$. So $\mathrm{ev}_x$ is bijective, and $i_x=\mathrm{ev}_x\inv$ is an isomorphism.
+
+\step{$A_X$ is a sheaf.} Functions glue uniquely, and a function that is locally constant on each member of an open cover is locally constant.
+
+\step{Sheafification.} By \X{4.7.25}, $i$ is a sheafification of $A_X^{\mathrm p}$.
+\end{sol}
+
+\begin{exo}{4.7.19}{Constant sheaves on irreducible spaces}
+Let $X$ be an irreducible topological space and $A$ an abelian group. Show that for all non-empty open $U\subset X$ the morphism $i\colon A=A^{\mathrm p}_X(U)\to A_X(U)$ is an isomorphism.
+\end{exo}
+\begin{idea}
+Irreducible spaces are connected, and a locally constant function on a connected space is constant.
+\end{idea}
+\begin{sol}
+\emph{Injective:} $U\neq\emptyset$, so different constants are different functions on $U$.
+
+\emph{Surjective:} let $s\colon U\to A$ be locally constant. Then $s\inv(a)$ is open for every $a\in A$, and these sets are pairwise disjoint and cover $U$. $U$ is irreducible by \F{dense}, so any two non-empty opens in $U$ meet. So only one of the sets $s\inv(a)$ is non-empty, and $s$ is constant.
+\end{sol}
+\begin{cex}
+For $X=\{1,2\}$ with the discrete topology, which is not irreducible, $A_X(X)=A\times A$, and $i$ is the diagonal map $a\mapsto(a,a)$. It is not surjective if $A\neq0$.
+\end{cex}
+
+\begin{exo}{4.7.20}{Regular functions as a sheafification}
+Let $X\subset\A^n$ be closed, and let $\OO_X^{\mathrm p}$ be the presheaf of Example~4.4.2(iii): $\OO^{\mathrm p}_X(U)$ is the set of functions $f\colon U\to k$ for which there are polynomials $g,h$, with $h$ nowhere zero on $U$, such that $f=g/h$ on $U$.
+\begin{parts}
+\item Show that $\OO_X^{\mathrm p}(U)$ is a subalgebra of $\OO_X(U)$ for every open $U$. Construct a morphism of presheaves $i\colon\OO_X^{\mathrm p}\to\OO_X$.
+\item Show that $i_x\colon\OO^{\mathrm p}_{X,x}\to\OO_{X,x}$ is a bijection for every $x\in X$.
+\item Conclude that $i$ is a sheafification of $\OO_X^{\mathrm p}$.
+\end{parts}
+\end{exo}
+\begin{idea}
+$\OO^{\mathrm p}$ asks for one global fraction, $\OO$ for fractions locally. Passing from ``global'' to ``local'' is what sheafification does.
+\end{idea}
+\begin{sol}
+\pt{i} If $f=g/h$ on $U$, then $f$ is regular at every point of $U$ (take $V=D(h)$ in Def.~4.1.1). So $\OO^{\mathrm p}_X(U)\subset\OO_X(U)$. Sums and products of fractions are fractions, $\frac gh+\frac{g'}{h'}=\frac{gh'+g'h}{hh'}$, $\frac gh\cdot\frac{g'}{h'}=\frac{gg'}{hh'}$, with $hh'$ nowhere zero on $U$, and constants are fractions. So it is a subalgebra. Let $i(U)$ be the inclusion. It commutes with restriction, because restriction is restriction of functions on both sides.
+
+\pt{ii} \emph{Injective:} if $i_x([(U,f)])=0$, then $f=0$ on some open $V\ni x$, $V\subset U$, so $[(U,f)]=0$ already in $\OO^{\mathrm p}_{X,x}$. \emph{Surjective:} let $[(U,f)]\in\OO_{X,x}$. By Def.~4.1.1 there are an open $V\subset\A^n$ containing $x$ and $g,h$ with $h\neq0$ on $V$ and $f=g/h$ on $U\cap V$. So $f|_{U\cap V}\in\OO_X^{\mathrm p}(U\cap V)$, and $[(U,f)]=i_x([(U\cap V,f|_{U\cap V})])$.
+
+\pt{iii} $\OO_X$ is a sheaf by \X{4.7.13}, and $i$ is bijective on all stalks. By \X{4.7.25} $i$ is a sheafification.
+\end{sol}
+\begin{exa}
+In general $\OO_X^{\mathrm p}\neq\OO_X$: in Example~4.1.2, on $X=Z(xw-yz)\subset\A^4$ and $U=X\ms Z(y,w)$, the function given by $x/y$ where $y\neq0$ and $z/w$ where $w\neq0$ is not a single fraction. On principal opens $D(f)\subset\A^n$ the two agree, by Prop.~4.1.9.
+\end{exa}
+
+\begin{exo}{4.7.21}{The sheaf sequence for two opens}
+Let $\cF$ be a sheaf of abelian groups on $X$ and $\{U_1,U_2\}$ an open cover of $X$. Show that
+\[
+0\to\cF(X)\xrightarrow{\ \iota\ }\cF(U_1)\oplus\cF(U_2)\xrightarrow{\ \delta\ }\cF(U_1\cap U_2)
+\]
+with $\iota(s)=(s|_{U_1},s|_{U_2})$ and $\delta(s_1,s_2)=s_1|_{U_1\cap U_2}-s_2|_{U_1\cap U_2}$ is exact.
+\end{exo}
+\begin{idea}
+This is the sheaf condition for a cover with two members, written with a difference instead of an equality.
+\end{idea}
+\begin{sol}
+$\iota$ and $\delta$ are group morphisms. By Def.~4.4.5, for the cover $\{U_1,U_2\}$, the map $s\mapsto(s|_{U_1},s|_{U_2})$ is a bijection from $\cF(X)$ onto the set of pairs $(s_1,s_2)$ with $s_1|_{U_1\cap U_2}=s_2|_{U_1\cap U_2}$. (The conditions for $i=j$ are empty, and those for $(1,2)$ and $(2,1)$ are the same.) This set is $\ker\delta$. So $\iota$ is injective with image $\ker\delta$.
+\end{sol}
+\begin{rem}
+$\delta$ need not be surjective. Its cokernel is the first cohomology $\Hh^1$, which is the subject of Lecture~7. Example: $X=\P^1$ and $\cF=\OO(-2\infty)$; see \X{7.7.12}.
+\end{rem}
+
+\begin{exo}{4.7.22}{Sections are determined by their germs}
+Let $\cF$ be a sheaf of abelian groups on $X$, $U\subset X$ open and $s,t\in\cF(U)$ with $s_x=t_x$ for all $x\in U$. Prove that $s=t$.
+\end{exo}
+\begin{idea}
+Equal germs at $x$ means equal on a neighbourhood of $x$. These neighbourhoods cover $U$.
+\end{idea}
+\begin{sol}
+For each $x\in U$, $s_x=t_x$ means that there is an open $V_x$ with $x\in V_x\subset U$ and $s|_{V_x}=t|_{V_x}$. The $V_x$ cover $U$. By the injectivity in the sheaf condition, $s=t$.
+\end{sol}
+\begin{cex}
+For presheaves this fails. Let $X=\{p,q\}$ be discrete, $\cF(X)=\Z$ and $\cF(U)=0$ for $U\neq X$. All stalks are $0$, since $\{p\}$ and $\{q\}$ are open. But $\cF(X)\neq0$.
+\end{cex}
+
+\begin{exo}{4.7.23}{Taking stalks is a functor}
+Let $X$ be a topological space and $x\in X$. Show that each morphism $\varphi\colon\cF\to\cG$ of presheaves of abelian groups induces a morphism $\varphi_x\colon\cF_x\to\cG_x$, and that this gives a functor from presheaves of abelian groups on $X$ to abelian groups.
+\end{exo}
+\begin{idea}
+Apply $\varphi$ to a representative of the germ. Compatibility with restrictions makes this independent of the representative.
+\end{idea}
+\begin{sol}
+Define $\varphi_x([(U,s)])=[(U,\varphi(U)(s))]$.
+
+\emph{Well defined:} if $(U_1,s_1)\sim(U_2,s_2)$, there is an open $U_3\ni x$ in $U_1\cap U_2$ with $s_1|_{U_3}=s_2|_{U_3}$. Then $\varphi(U_1)(s_1)|_{U_3}=\varphi(U_3)(s_1|_{U_3})=\varphi(U_3)(s_2|_{U_3})=\varphi(U_2)(s_2)|_{U_3}$.
+
+\emph{Group morphism:} two germs have representatives $(U,s)$ and $(U,t)$ on a common $U$ (restrict to the intersection), and $\varphi(U)(s+t)=\varphi(U)(s)+\varphi(U)(t)$.
+
+\emph{Functor:} $(\id_\cF)_x=\id$ is clear. For $\psi\colon\cG\to\cH$,
+\[
+(\psi\circ\varphi)_x([(U,s)])=[(U,\psi(U)(\varphi(U)(s)))]=\psi_x(\varphi_x([(U,s)])).
+\]
+\end{sol}
+
+\begin{exo}{4.7.24}{Isomorphisms can be checked on stalks}
+Let $\varphi\colon\cF\to\cG$ be a morphism of sheaves of abelian groups on $X$ such that $\varphi_x$ is an isomorphism for all $x\in X$. Prove that $\varphi$ is an isomorphism.
+\end{exo}
+\begin{idea}
+Injectivity on sections follows because sections are determined by germs. For surjectivity, lift a section locally, and then use the injectivity just proved to see that the local lifts agree on overlaps, so that they glue.
+\end{idea}
+\begin{sol}
+It suffices to show that $\varphi(U)\colon\cF(U)\to\cG(U)$ is bijective for every open $U$. The inverse maps then automatically commute with restrictions.
+
+\step{Injective.} Let $s\in\cF(U)$ with $\varphi(U)(s)=0$. Then $\varphi_x(s_x)=0$, so $s_x=0$ for all $x\in U$. By \X{4.7.22}, $s=0$.
+
+\step{Surjective.} Let $t\in\cG(U)$. For $x\in U$ there is a germ in $\cF_x$ mapping to $t_x$. Let $(V,s)$ represent it. Then $\varphi(V)(s)$ and $t$ have the same germ at $x$, so after shrinking $V$ we get an open $V_x\ni x$ in $U$ and $s^{(x)}\in\cF(V_x)$ with $\varphi(V_x)(s^{(x)})=t|_{V_x}$. On $V_x\cap V_y$ the sections $s^{(x)}$ and $s^{(y)}$ have the same image $t|_{V_x\cap V_y}$. By the injectivity of $\varphi(V_x\cap V_y)$ they agree there. Since $\cF$ is a sheaf, there is $s\in\cF(U)$ with $s|_{V_x}=s^{(x)}$ for all $x$. Then $\varphi(U)(s)$ and $t$ agree on each $V_x$, so they are equal because $\cG$ is a sheaf.
+\end{sol}
+\begin{cex}
+It is essential that a morphism $\varphi$ exists. Two sheaves can have isomorphic stalks at all points without being isomorphic. For instance $\OO_{\P^1}$ and $\OO_{\P^1}(\infty)$ are both invertible, so all stalks are isomorphic to $\OO_{\P^1,x}$, but their spaces of global sections have dimensions $1$ and $2$ (\X{7.7.12}).
+\end{cex}
+
+\begin{exo}{4.7.25}{A criterion for sheafification}
+Let $\varphi\colon\cF\to\cG$ be a morphism of presheaves of abelian groups on $X$, with $\cG$ a sheaf, such that $\varphi_x$ is an isomorphism for every $x\in X$. Prove that the natural morphism $\psi\colon\cF^+\to\cG$ is an isomorphism. Hence $\varphi\colon\cF\to\cG$ is also a sheafification of $\cF$.
+\end{exo}
+\begin{idea}
+The sheafification $u\colon\cF\to\cF^+$ does not change stalks. So $\psi$ is a morphism of sheaves that is an isomorphism on stalks, and \X{4.7.24} applies.
+\end{idea}
+\begin{sol}
+\step{Lemma: $u_x\colon\cF_x\to\cF^+_x$ is an isomorphism.} Recall from Prop.~4.4.10 that $\cF^+(U)$ consists of the families $(\sigma(y)\in\cF_y)_{y\in U}$ which are locally of the form $(t_y)_y$ for a section $t$ of $\cF$, and $u(U)(s)=(s_y)_{y\in U}$. Define $e\colon\cF^+_x\to\cF_x$, $[(U,\sigma)]\mapsto\sigma(x)$. This is well defined, and $e\circ u_x=\id$, because $s\mapsto(s_y)_y\mapsto s_x$. Moreover $e$ is injective: let $\sigma\in\cF^+(U)$ with $\sigma(x)=0$. Near $x$, $\sigma=(t_y)_y$ for some $t\in\cF(V)$. Then $t_x=0$, so $t|_W=0$ on some open $W\ni x$, and $\sigma|_W=0$. Hence $e$ is bijective, and $u_x=e\inv$ is an isomorphism.
+
+\step{Conclusion.} By the universal property of $\cF^+$ there is a unique $\psi\colon\cF^+\to\cG$ with $\psi\circ u=\varphi$. On stalks $\psi_x\circ u_x=\varphi_x$ (\X{4.7.23}), so $\psi_x=\varphi_x\circ u_x\inv$ is an isomorphism for all $x$. Since $\cF^+$ and $\cG$ are sheaves, $\psi$ is an isomorphism by \X{4.7.24}.
+
+So $(\cG,\varphi)$ corresponds to $(\cF^+,u)$ under the isomorphism $\psi$, and it has the same universal property: for a morphism $f\colon\cF\to\cE$ to a sheaf, $f^+\circ\psi\inv\colon\cG\to\cE$ is the unique morphism whose composition with $\varphi$ is $f$.
+\end{sol}
+
+\begin{exo}{4.7.26}{Kernels, images and exactness}
+Let $f\colon\cF\to\cG$ be a morphism of sheaves of abelian groups on $X$.
+\begin{parts}
+\item Let $\ker(f)(U)=\ker(f(U)\colon\cF(U)\to\cG(U))$ and
+\[
+\im(f)(U)=\bigl\{s\in\cG(U):\forall x\in U\ \exists V\ni x\text{ open in }U,\ \exists t\in\cF(V):\ f(V)(t)=s|_V\bigr\}.
+\]
+Show that $\ker(f)$ is a subsheaf of $\cF$ and $\im(f)$ is a subsheaf of $\cG$.
+\item Call $f$ injective if $\ker(f)=0$ and surjective if $\im(f)=\cG$. A sequence \[0\to\cE\xrightarrow{\varphi}\cF\xrightarrow{\psi}\cG\to0\] is called exact if $\varphi$ is injective, $\im(\varphi)=\ker(\psi)$ and $\psi$ is surjective. Prove that it is exact if and only if \[0\to\cE_P\xrightarrow{\varphi_P}\cF_P\xrightarrow{\psi_P}\cG_P\to0\] is exact for all $P\in X$.
+\end{parts}
+\end{exo}
+\begin{idea}
+A subpresheaf of a sheaf is a sheaf as soon as membership is a local condition. For (ii) we show two things. Kernel and image commute with stalks. And two subsheaves of a sheaf are equal if and only if their stalks are equal. Then the sheaf statement and the stalk statement are the same.
+\end{idea}
+\begin{sol}
+\pt{i} \step{General remark.} Let $\cH$ be a sheaf and $\cE(U)\subset\cH(U)$ subgroups preserved by restriction. Suppose membership is local: if $s\in\cH(U)$ and $U=\bigcup U_i$ with $s|_{U_i}\in\cE(U_i)$ for all $i$, then $s\in\cE(U)$. Then $\cE$ is a sheaf. Indeed compatible sections $s_i\in\cE(U_i)$ glue to a unique $s\in\cH(U)$, and $s\in\cE(U)$ by assumption.
+
+\emph{Kernel.} $\ker(f)(U)$ is a subgroup of $\cF(U)$. If $f(U)(s)=0$ then $f(V)(s|_V)=f(U)(s)|_V=0$ for $V\subset U$. Membership is local: if $f(U_i)(s|_{U_i})=0$ for all $i$, then $f(U)(s)$ restricts to $0$ on every $U_i$, so it is $0$ because $\cG$ is a sheaf.
+
+\emph{Image.} $\im(f)(U)$ is a subgroup: if $s|_V=f(t)$ and $s'|_{V'}=f(t')$ near $x$, then $(s-s')|_{V\cap V'}=f(t|_{V\cap V'}-t'|_{V\cap V'})$; and $0\in\im(f)(U)$. It is preserved by restriction. Membership is local, because the definition is a condition at each point $x$ that only involves small neighbourhoods of $x$.
+
+\pt{ii} For a subsheaf $\cE\subset\cH$ the map $\cE_P\to\cH_P$ is injective (a section that vanishes near $P$ in $\cH$ vanishes near $P$ in $\cE$), so we regard $\cE_P\subset\cH_P$.
+
+\step{Lemma 1.} $\ker(f)_P=\ker(f_P)$ and $\im(f)_P=\im(f_P)$ for every $P$.
+
+\emph{Kernel:} $\subset$ is clear. If $f_P(s_P)=0$ for $s\in\cF(U)$, then $f(s)|_V=0$ for some $V\ni P$, so $s|_V\in\ker(f)(V)$ and $s_P\in\ker(f)_P$. \emph{Image:} if $s\in\im(f)(U)$, then $s|_V=f(V)(t)$ near $P$, so $s_P=f_P(t_P)$. Conversely $f_P(t_P)$ with $t\in\cF(V)$ is the germ of $f(V)(t)\in\im(f)(V)$.
+
+\step{Lemma 2.} Let $\cE,\cE'$ be subsheaves of a sheaf $\cH$. If $\cE_P=\cE'_P$ for all $P$, then $\cE=\cE'$.
+
+Let $s\in\cE(U)$. For each $P\in U$, $s_P\in\cE'_P$, so there are an open $V\ni P$ in $U$ and $s'\in\cE'(V)$ with $s|_V=s'$. So $s$ lies locally in $\cE'$. The local pieces are restrictions of $s$, so they are compatible and glue in $\cE'(U)$ to a section that equals $s$ by uniqueness in $\cH$. So $\cE\subset\cE'$. By symmetry they are equal.
+
+\step{Conclusion.} By Lemmas 1 and 2:
+\begin{itemize}
+\item $\ker(\varphi)=0\iff\ker(\varphi)_P=0\ \forall P\iff\varphi_P$ is injective for all $P$;
+\item $\im(\varphi)=\ker(\psi)\iff\im(\varphi_P)=\ker(\psi_P)$ for all $P$;
+\item $\im(\psi)=\cG\iff\im(\psi_P)=\cG_P\ \forall P\iff\psi_P$ is surjective for all $P$.
+\end{itemize}
+The three conditions on the left are exactness of the sequence of sheaves, and those on the right are exactness on all stalks.
+\end{sol}
+\begin{cex}
+\emph{A surjective morphism of sheaves need not be surjective on sections.} On $X=\C\ms\{0\}$ let $\OO^{\mathrm{an}}$ be the sheaf of holomorphic functions and $(\OO^{\mathrm{an}})^\times$ the sheaf of nowhere vanishing ones, as a group under multiplication. The morphism $\exp\colon\OO^{\mathrm{an}}\to(\OO^{\mathrm{an}})^\times$ is surjective, because locally a logarithm exists. But $\exp(X)$ is not surjective: $z$ has no logarithm on $X$, since $\oint dz/z=2\pi i\neq0$. This is why $\im(f)$ is defined by a local condition.
+\end{cex}
