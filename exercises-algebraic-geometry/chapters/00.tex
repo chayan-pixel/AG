@@ -1,0 +1,100 @@
+\begingroup\renewcommand{\chaptername}{Chapter}
+\chapter{How to read this, and the tools we use}
+\endgroup
+
+\section*{Layout}
+Every exercise appears in the same form. The blue frame holds the statement. The olive box \emph{Idea and plan} says why the solution works and lists its steps. Then comes the full solution, ending with $\blacksquare$. Teal boxes are examples, red boxes are counterexamples (usually: what breaks when a hypothesis is dropped). Violet boxes point out where a printed statement needs care, for instance because of a likely misprint.
+
+Numbers without further comment, such as ``Prop.~4.3.9'', refer to the lecture notes. ``\X{4.7.5}'' is a clickable link to an exercise solved here. An earlier exercise may be used in a later one. In the few places where a later exercise is used, its solution does not depend on the earlier one.
+
+\section*{Conventions}
+$k$ is an algebraically closed field unless stated otherwise; in particular $k$ is infinite. Rings are commutative with $1$.
+\begin{itemize}
+\item $\A^n=k^n$, and $Z(S)\subset\A^n$ is the common zero set of $S\subset k[x_1,\dots,x_n]$. For $Y\subset\A^n$, $I(Y)$ is the ideal of polynomials vanishing on $Y$, and $A(Y)=k[x_1,\dots,x_n]/I(Y)$. We write $D(f)=\A^n\ms Z(f)$.
+\item $q\colon\A^{n+1}\ms\{0\}\to\P^n$ is the quotient map, $\Zp(T)\subset\P^n$ the zero set of a set $T$ of homogeneous polynomials, $U_i=\{x_i\neq0\}\subset\P^n$ the $i$-th standard open, and $\varphi_i\colon U_i\iso\A^n$ the standard chart.
+\item A $k$-\emph{space} is a topological space $X$ with, for every open $U$, a $k$-algebra $\OO_X(U)$ of functions $U\to k$, such that being in $\OO_X$ is a local property (Def.~4.3.1). A \emph{variety} is a $k$-space that is locally isomorphic to closed subsets of affine spaces with their regular functions (Def.~4.3.4). A variety need not be irreducible or separated.
+\item An \emph{affine} variety is one isomorphic to a closed subset of some $\A^n$. A \emph{curve} is a quasi-projective variety all of whose irreducible components have dimension $1$ (Def.~7.1.1).
+\item For an irreducible variety $X$, $K(X)$ is its function field. $\OO_{X,P}$ is the local ring at $P$, with maximal ideal $\m_P$.
+\item ``Irreducible'' for a topological space includes ``non-empty''.
+\end{itemize}
+
+\section*{Results quoted from the lecture notes}
+We use the results of the notes freely when they come before the exercise. Some of them are stated there without proof, or with a proof that is only sketched: the Nullstellensatz (1.2.10), Krull's intersection theorem (inside 7.1.5), smoothness versus the Jacobian rank (6.1.3, 6.1.5), the description of $\Om_X$ on affine opens (6.5.2), $\Om$ of a smooth curve (7.6.1), Serre duality (7.6.17), independence of residues from the uniformizer in characteristic $p$ (7.6.13), the independence of $\Hh^1$ from the cover (7.4.3), the holomorphic implicit function theorem (8.3.4), the topological facts on triangulations (9.3.5, 9.3.8, 9.3.9), Riemann--Hurwitz (9.4.1), local equations of prime divisors (10.1.3), and the degree of principal divisors on singular curves (10.2.3). When a solution depends on one of these, it says so.
+
+\section*{Small facts used repeatedly}
+These are elementary. They are collected here with proofs so that the solutions can cite them.
+
+\begin{fact}{dense}{open subsets of irreducible spaces}
+Let $X$ be an irreducible topological space and $U\subset X$ open and non-empty. Then $U$ is dense in $X$, $U$ is irreducible, and any two non-empty open subsets of $X$ intersect.
+\end{fact}
+\begin{proof}
+If $U,V$ are non-empty open and $U\cap V=\emptyset$, then $X=(X\ms U)\cup(X\ms V)$ is a union of two proper closed subsets, a contradiction. So any two non-empty opens meet, which says that $U$ is dense. Two non-empty opens of $U$ are non-empty opens of $X$, so they meet. Hence $U$ is not a union of two proper closed subsets.
+\end{proof}
+
+\begin{fact}{ident}{identity principle}
+Let $X$ be an irreducible variety, $U\subset X$ open, and $f,g\in\OO_X(U)$. If $f=g$ on a non-empty open subset of $U$, then $f=g$. Moreover $\OO_X(U)$ is an integral domain when $U\ne\emptyset$.
+\end{fact}
+\begin{proof}
+Regular functions are continuous maps to $\A^1$ (Lemma~4.1.4, applied in affine charts). So $Z=\{P\in U:(f-g)(P)=0\}$ is closed in $U$. It contains a non-empty open subset, which is dense in $U$ by \F{dense}, so $Z=U$. If $fg=0$, then $U=Z(f)\cup Z(g)$ with both sets closed, so one of them is $U$ because $U$ is irreducible.
+\end{proof}
+
+\begin{fact}{finite}{closed subsets of curves}
+A proper closed subset $Z$ of an irreducible curve $X$ is finite. Also, $X$ is infinite, so finite subsets are never open.
+\end{fact}
+\begin{proof}
+$X$ is a subspace of some $\P^N$, so it is a Noetherian space and $Z=Z_1\cup\dots\cup Z_r$ with $Z_i$ closed and irreducible. If $Z_i$ were not a point, then a point of $Z_i$ would give a chain $\{pt\}\subsetneq Z_i\subsetneq X$ of closed irreducible subsets, contradicting $\dim X=1$. If $X$ were finite, it would be a finite union of (closed) points, hence one point by irreducibility, of dimension $0$.
+\end{proof}
+
+\begin{fact}{avoid}{avoiding subspaces}
+Let $k$ be an infinite field. A $k$-vector space $V$ is not a finite union of proper subspaces. Consequently:
+\begin{enumerate}
+\item for finitely many points of $\P^n$ there is a linear form vanishing at none of them;
+\item for a point $b\in\P^n$ and a finite set $S\subset\P^n$ with $b\notin S$, there is a linear form vanishing at $b$ and at no point of $S$.
+\end{enumerate}
+\end{fact}
+\begin{proof}
+Suppose $V=V_1\cup\dots\cup V_r$ with $r$ minimal; then $r\ge2$. Pick $v\in V_1\ms\bigcup_{i>1}V_i$, which exists by minimality, and $w\notin V_1$. For $\lambda\in k$ the vector $w+\lambda v$ is not in $V_1$. By the pigeonhole principle two of these, for $\lambda\neq\mu$, lie in the same $V_i$ with $i\geq2$. Their difference $(\lambda-\mu)v$ lies in $V_i$, a contradiction.
+
+(a) The linear forms vanishing at a point $P$ form a proper subspace of the space $V$ of all linear forms. (b) Let $V$ be the space of linear forms vanishing at $b$. For $s\in S$ the vectors representing $b$ and $s$ are independent, so some form vanishes at $b$ and not at $s$. So those vanishing at $s$ form a proper subspace of $V$.
+\end{proof}
+
+\begin{fact}{gauss}{Gauss and Eisenstein}
+Let $R$ be a unique factorisation domain with fraction field $F$.
+\begin{enumerate}
+\item A non-constant $f\in R[y]$ whose coefficients have no common prime factor is irreducible in $R[y]$ if and only if it is irreducible in $F[y]$.
+\item If $c\in R$ is divisible by some prime element $p$ but not by $p^2$, then $y^n+c$ is irreducible in $R[y]$ for every $n\geq1$.
+\end{enumerate}
+\end{fact}
+Both are standard; see Lang, \emph{Algebra}, IV, Theorems 2.1--2.3 and 3.1.
+
+\begin{fact}{hyper}{ideal of a hypersurface}
+If $f\in k[x_1,\dots,x_n]$ has no multiple irreducible factor, then $I(Z(f))=(f)$.
+\end{fact}
+\begin{proof}
+By the Nullstellensatz $I(Z(f))=\sqrt{(f)}$. If $g^m\in(f)$, every irreducible factor of $f$ divides $g^m$, hence $g$; the factors are distinct, so $f\mid g$.
+\end{proof}
+
+\begin{fact}{dehom}{dehomogenisation}
+Let $f\in k[x_0,\dots,x_n]$ be homogeneous and irreducible, and not a multiple of $x_0$. Then $g=f(1,x_1,\dots,x_n)$ is irreducible, and the ideal of $\varphi_0(\Zp(f)\cap U_0)\subset\A^n$ is $(g)$.
+\end{fact}
+\begin{proof}
+For $h\in k[x_1,\dots,x_n]$ of degree $e$ put $h^{\mathrm h}=x_0^e\,h(x_1/x_0,\dots,x_n/x_0)$. Then $(h_1h_2)^{\mathrm h}=h_1^{\mathrm h}h_2^{\mathrm h}$, and $g^{\mathrm h}=f$ because $x_0\nmid f$. If $g=h_1h_2$ then $f=h_1^{\mathrm h}h_2^{\mathrm h}$, so some $h_i^{\mathrm h}$ is constant, hence so is $h_i$. And $g$ is not constant, since $\deg g=\deg f\geq 1$. The last statement is \F{hyper}.
+\end{proof}
+
+\begin{fact}{toPn}{morphisms to projective space}
+Let $X$ be a variety.
+\begin{enumerate}
+\item If $f_0,\dots,f_n\in\OO_X(X)$ have no common zero, then $P\mapsto(f_0(P):\dots:f_n(P))$ is a morphism $X\to\P^n$.
+\item Let $X\subset\P^m$ be open in a closed subset, and let $F_0,\dots,F_n\in k[x_0,\dots,x_m]$ be homogeneous of the same degree $d$ without common zero on $X$. Then $P\mapsto(F_0(P):\dots:F_n(P))$ is a morphism $X\to\P^n$.
+\end{enumerate}
+\end{fact}
+\begin{proof}
+(a) Let $X_i=\{f_i\neq0\}$. These open sets cover $X$, and the map sends $X_i$ into $U_i$. In the chart $\varphi_i\colon U_i\cong\A^n$ it has components $f_j/f_i$, which are regular on $X_i$ by \X{4.7.3}. By Prop.~4.3.9 it is a morphism on $X_i$, and being a morphism is local by \X{4.7.5}. (b) On $X\cap\{x_i\ne0\}$ the functions $F_j/x_i^d$ are regular, and they define the same map. Apply (a).
+\end{proof}
+
+\begin{fact}{smooth}{one equation}
+Let $g\in k[x_1,\dots,x_n]$ and $P\in Z(g)$. If $\pp g{x_j}(P)\neq0$ for some $j$, then $Z(g)$ is smooth at $P$.
+\end{fact}
+\begin{proof}
+This is Def.~6.1.2 with one equation and $U=Z(g)$: the $1\times n$ Jacobian matrix has rank $1$.
+\end{proof}

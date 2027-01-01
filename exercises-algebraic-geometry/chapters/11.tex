@@ -1,0 +1,372 @@
+\chapter{Cubic surfaces}
+
+As in the lecture notes, $k$ is algebraically closed of characteristic $0$ in this chapter, unless stated otherwise. A \emph{line} in $\P^n$ is the image of a $2$-dimensional subspace of $k^{n+1}$.
+
+\begin{exo}{11.4.1}{Charts of $\Gr(2,4)$}
+Use the notation of Section~11.1 and let $I=\{1,2\}$. For $J=\{3,4\}$ and $J=\{1,3\}$ show that $\varphi_I(U_I\cap U_J)\subset\A^4$ and $\varphi_J(U_I\cap U_J)\subset\A^4$ are open, and that $\varphi_J\circ\varphi_I\inv\colon\varphi_I(U_I\cap U_J)\to\varphi_J(U_I\cap U_J)$ is a morphism.
+\end{exo}
+\begin{idea}
+A plane $V\in U_I$ has a unique basis matrix $A$ with $A_I$ the identity. Changing the chart means multiplying by $A_J\inv$, and this is given by Cramer's rule.
+\end{idea}
+\begin{sol}
+Recall: $V\in\Gr(2,4)$ is represented by a $4\times2$ matrix $A$ of rank $2$ whose columns are a basis of $V$; $V\in U_J$ if and only if $\det A_J\neq0$; and $\varphi_J(V)$ consists of the rows of $AA_J\inv$ not in $J$. For $V=\varphi_I\inv(a,b,c,d)$ we can take
+\[
+A=\begin{pmatrix}1&0\\0&1\\a&b\\c&d\end{pmatrix}.
+\]
+
+\pt{$J=\{3,4\}$} Here $A_J=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$. So $\varphi_I(U_I\cap U_J)=D(ad-bc)\subset\A^4$ is open. The rows $1,2$ of $AA_J\inv$ form the matrix
+\[
+A_J\inv=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix},\qquad
+\varphi_J\varphi_I\inv(a,b,c,d)=\Bigl(\frac d{ad-bc},\frac{-b}{ad-bc},\frac{-c}{ad-bc},\frac a{ad-bc}\Bigr).
+\]
+The components are regular on $D(ad-bc)$, so this is a morphism (Prop.~4.3.9). In the chart $J$, $V$ has the matrix with rows $(a',b'),(c',d'),(1,0),(0,1)$. So $\varphi_J(U_I\cap U_J)=D(a'd'-b'c')$ is open.
+
+\pt{$J=\{1,3\}$} Here $A_J=\begin{psmallmatrix}1&0\\a&b\end{psmallmatrix}$ has determinant $b$. So $\varphi_I(U_I\cap U_J)=D(b)$ is open, and
+\[
+A_J\inv=\begin{pmatrix}1&0\\-\frac ab&\frac1b\end{pmatrix},\qquad
+AA_J\inv=\begin{pmatrix}1&0\\-\frac ab&\frac1b\\0&1\\c-\frac{ad}b&\frac db\end{pmatrix},\qquad
+\varphi_J\varphi_I\inv(a,b,c,d)=\Bigl(-\frac ab,\frac1b,c-\frac{ad}b,\frac db\Bigr).
+\]
+This is a morphism on $D(b)$. In the chart $J$ the matrix has rows $(1,0),(a',b'),(0,1),(c',d')$, and its submatrix for $I=\{1,2\}$ has determinant $b'$. So $\varphi_J(U_I\cap U_J)=D(b')$ is open.
+\end{sol}
+
+\begin{exo}{11.4.2}{The Pl\"ucker embedding of $\Gr(2,4)$}
+Let $\iota\colon\Gr(2,4)\to\P(\bigwedge^2k^4)=\P^5$, $\langle v,w\rangle\mapsto\langle v\wedge w\rangle$, with coordinates $x_{ij}$ ($i<j$) corresponding to the basis $e_i\wedge e_j$.
+\begin{parts}
+\item Prove that $\iota$ is a well-defined morphism.
+\item Show that $\iota(\Gr(2,4))=\Zp(x_{12}x_{34}-x_{13}x_{24}+x_{14}x_{23})$.
+\item Prove that $\iota$ is an isomorphism onto its image.
+\end{parts}
+\end{exo}
+\begin{idea}
+The coordinates of $v\wedge w$ are the $2\times2$ minors of the matrix with columns $v,w$. On the chart $U_{12}$ they are $1,b,d,-a,-c,ad-bc$. So the chart coordinates can be read off directly, and the last minor is determined by the others. That is the Pl\"ucker relation.
+\end{idea}
+\begin{sol}
+Let $A$ be the matrix with columns $v,w$. Then $v\wedge w=\sum_{i<j}m_{ij}\,e_i\wedge e_j$, where $m_{ij}=\det A_{\{i,j\}}$.
+
+\pt{i} \emph{Well defined.} $A$ has rank $2$, so some $m_{ij}\neq0$. Another basis gives $Ag$ with $g\in\GL_2(k)$, and $m_{ij}(Ag)=\det(g)\,m_{ij}(A)$, the same point of $\P^5$.
+
+\emph{Morphism.} It suffices to check this on each chart $U_I\cong\A^4$. There we use the matrix $A$ with $A_I=\mathrm{id}$, whose entries are constants and the coordinates. The $m_{ij}$ are polynomials in the coordinates, and $m_I=1$. So $\iota|_{U_I}$ is a morphism by \F{toPn}(a). For $I=\{1,2\}$:
+\[
+(x_{12}:x_{13}:x_{14}:x_{23}:x_{24}:x_{34})=(1:b:d:-a:-c:ad-bc).\tag{$*$}
+\]
+
+\pt{ii} Let $\Phi=x_{12}x_{34}-x_{13}x_{24}+x_{14}x_{23}$ and $Q=\Zp(\Phi)$.
+
+\step{Symmetry.} Put $x_{ji}=-x_{ij}$. Then
+\[
+\Phi=x_{12}x_{34}+x_{13}x_{42}+x_{14}x_{23}.
+\]
+Let a permutation $\sigma\in S_4$ act by $x_{ij}\mapsto x_{\sigma(i)\sigma(j)}$. \emph{Claim:} $\Phi\mapsto\pm\Phi$. It suffices to check the transpositions of neighbours. $(12)$: $x_{21}x_{34}+x_{23}x_{41}+x_{24}x_{13}=-\Phi$. $(23)$: $x_{13}x_{24}+x_{12}x_{43}+x_{14}x_{32}=-\Phi$. $(34)$: $x_{12}x_{43}+x_{14}x_{32}+x_{13}x_{24}=-\Phi$. So permuting the basis $e_1,\dots,e_4$ maps $\Gr(2,4)$, $\iota$ and $Q$ to themselves, and it permutes the charts $U_I$ and the sets $\{x_I\neq0\}$ transitively. It is enough to work with $I=\{1,2\}$.
+
+\step{$\iota(\Gr)\subset Q$.} By $(*)$, $\Phi=(ad-bc)-b(-c)+d(-a)=0$ on $U_{12}$.
+
+\step{$Q\subset\iota(\Gr)$.} Let $x\in Q$ with $x_{12}=1$. Put
+\[
+a=-x_{23},\quad b=x_{13},\quad c=-x_{24},\quad d=x_{14}.\tag{$**$}
+\]
+Then $\Phi(x)=0$ gives $x_{34}=x_{13}x_{24}-x_{14}x_{23}=-bc+ad$. So $x$ is the point $(*)$, and it is in the image.
+
+\pt{iii} $\iota(V)\in\{x_I\neq0\}$ if and only if $\det A_I\neq0$, if and only if $V\in U_I$. So $\iota\inv(\{x_I\neq0\})=U_I$. For $I=\{1,2\}$ the map $\iota\colon U_{12}\to Q\cap\{x_{12}\neq0\}$ has the inverse
+\[
+x\mapsto\Bigl(-\frac{x_{23}}{x_{12}},\frac{x_{13}}{x_{12}},-\frac{x_{24}}{x_{12}},\frac{x_{14}}{x_{12}}\Bigr)
+\]
+in the coordinates $(a,b,c,d)$, by $(*)$ and $(**)$. This is a morphism. By symmetry the same holds for every $I$. So $\iota\colon\Gr(2,4)\to Q$ is bijective, and its inverse is a morphism on each set of an open cover. By \X{4.7.5} $\iota$ is an isomorphism onto $Q$.
+\end{sol}
+\begin{rem}
+For $\omega=\sum x_{ij}e_i\wedge e_j$ one computes $\omega\wedge\omega=2\,\Phi\;e_1\wedge e_2\wedge e_3\wedge e_4$. So the Pl\"ucker relation says $\omega\wedge\omega=0$, which clearly holds for $\omega=v\wedge w$. The vector $e_1\wedge e_2+e_3\wedge e_4$ has $\Phi=1$, so it is not of the form $v\wedge w$.
+\end{rem}
+
+\begin{exo}{11.4.3}{Singular points of hypersurfaces}
+Let $f\in k[x_0,\dots,x_n]$ be homogeneous of degree $d\geq1$ and $X=\Zp(f)$.
+\begin{parts}
+\item Let $P\in\P^n$ with $\pp f{x_i}(P)=0$ for all $i$. Show that $f(P)=0$.
+\item Suppose that $f$ has no multiple factors. Show that $X$ is smooth if and only if $\Zp\bigl(\pp f{x_0},\dots,\pp f{x_n}\bigr)=\emptyset$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Euler's formula connects $f$ and its partial derivatives. In an affine chart only $n$ of the $n+1$ partials are visible, and Euler's formula recovers the missing one.
+\end{idea}
+\begin{note}
+The printed version of (i) says $P\in X$, for which $f(P)=0$ holds by definition. The useful statement, which the hint proves, is the one above with $P\in\P^n$.
+\end{note}
+\begin{sol}
+\pt{i} \emph{Euler's formula:} $d\cdot f=\sum_{i=0}^nx_i\pp f{x_i}$. Both sides are linear in $f$, so it suffices to check monomials $x_0^{m_0}\cdots x_n^{m_n}$ with $\sum m_i=d$. Here $x_i\pp f{x_i}=m_if$, and the sum is $df$. If all partials vanish at $P$, then $d\cdot f(P)=0$, and $d\neq0$ in $k$.
+
+\pt{ii} We show that the singular points of $X$ are exactly the common zeros of all partials. By (i) these are automatically on $X$.
+
+Let $P\in X$. After renumbering let $P\in U_0$, and put $g=f(1,x_1,\dots,x_n)$.
+
+\step{$g$ generates the ideal of $X\cap U_0$.} Write $f=f_1\cdots f_r$ with pairwise non-proportional irreducible forms. Factors proportional to $x_0$ become constants in $g$. The others give irreducible polynomials $g_i=f_i(1,x_1,\dots,x_n)$ (\F{dehom}), which are pairwise not proportional, because $f_i$ is recovered from $g_i$ by homogenising. So $g$ has no multiple factors, and $I(X\cap U_0)=(g)$ by \F{hyper}.
+
+\step{$X$ is singular at $P$ if and only if $\pp g{x_j}(P)=0$ for $j=1,\dots,n$.} If some $\pp g{x_j}(P)\neq0$, then $X$ is smooth at $P$ by \F{smooth}. Conversely let $X$ be smooth at $P$. All components of $X$ have dimension $n-1$ (Prop.~4.6.11), so $\dim T_X(P)=n-1$ (Prop.~6.2.4). By Lemma~6.2.2, $T_X(P)$ is the kernel of the single linear form $\sum_j\pp g{x_j}(P)v_j$ on $k^n$. So this form is not zero.
+
+\step{The missing partial.} For $j\geq1$, $\pp g{x_j}=\pp f{x_j}(1,x_1,\dots,x_n)$. Suppose $f(P)=0$ and $\pp f{x_j}(P)=0$ for all $j\geq1$. Euler's formula gives $x_0(P)\pp f{x_0}(P)=0$ and $x_0(P)\neq0$, so $\pp f{x_0}(P)=0$.
+
+Together: $P\in X$ is singular if and only if all $n+1$ partials vanish at $P$.
+\end{sol}
+\begin{rem}
+\emph{(a)} If $n\geq2$ and the partials have no common zero in $\P^n$, then $f$ automatically has no multiple factors: if $f=g^2h$ with $g$ not constant, then $\pp f{x_i}=g\,(2h\pp g{x_i}+g\pp h{x_i})$ vanishes on $\Zp(g)\neq\emptyset$. \emph{(b)} In characteristic $p>0$ the proof shows that the singular points of $X$ are the points of $X$ where all partials vanish. If $p\nmid d$, then (i) and (ii) hold without change. If the partials have no common zero at all, then $X$ is smooth in any characteristic.
+\end{rem}
+\begin{cex}
+For $p\mid d$, (i) fails: $f=x_0^p$ has all partials $0$, but $f(1:0)=1$.
+\end{cex}
+
+\begin{exo}{11.4.4}{The $27$ lines on the Fermat cubic}
+Let $X=\Zp(x_0^3+x_1^3+x_2^3+x_3^3)\subset\P^3$.
+\begin{parts}
+\item Prove that $X$ is smooth.
+\item Let $L\subset\P^3$ be a line. Up to permuting coordinates, $L=\Zp(x_0-(a_2x_2+a_3x_3),\,x_1-(b_2x_2+b_3x_3))$. Write down four polynomial equations in $a_i,b_i$ that hold if and only if $L\subset X$.
+\item Suppose $L\subset X$. Prove that $a_2,a_3,b_2,b_3$ cannot be all zero.
+\item Suppose $L\subset X$ and $a_2=0$. Solve for $a_3,b_2,b_3$, and deduce that $L=\Zp(x_0+\zeta^ix_3,x_1+\zeta^jx_2)$ lies on $X$ for $0\leq i,j\leq2$, with $\zeta$ a primitive third root of unity.
+\item Prove that $X$ contains exactly $27$ lines.
+\end{parts}
+\end{exo}
+\begin{idea}
+Substitute the parametrised line in the equation. The resulting cubic form in $x_2,x_3$ must vanish identically, and this gives four equations. The two mixed equations force one of the four unknowns to vanish.
+\end{idea}
+\begin{note}
+Part (iii) as printed follows at once from the first equation. What (v) needs is the stronger statement that the four numbers cannot all be \emph{non-zero}, which is probably what was meant. We prove both.
+\end{note}
+\begin{sol}
+\pt{i} The partials $3x_i^2$ have no common zero in $\P^3$. By \X{11.4.3}(ii) and the remark there, $X$ is smooth.
+
+\pt{ii} $L$ is the zero set of two independent linear forms, that is, the kernel of a $2\times4$ matrix of rank $2$. Some $2\times2$ minor is not zero. After a permutation of the coordinates it is the one of the first two columns. Row operations turn these columns into the identity matrix, which gives the stated form. The points of $L$ are $(a_2x_2+a_3x_3:b_2x_2+b_3x_3:x_2:x_3)$. So $L\subset X$ if and only if
+\[
+(a_2x_2+a_3x_3)^3+(b_2x_2+b_3x_3)^3+x_2^3+x_3^3=0
+\]
+for all $x_2,x_3\in k$, that is, as a polynomial. Comparing the coefficients of $x_2^3,x_3^3,x_2^2x_3,x_2x_3^2$ (and dividing by $3$ where possible):
+\[
+\begin{aligned}
+&(1)\ a_2^3+b_2^3+1=0,&\qquad&(2)\ a_3^3+b_3^3+1=0,\\
+&(3)\ a_2^2a_3+b_2^2b_3=0,&&(4)\ a_2a_3^2+b_2b_3^2=0 .
+\end{aligned}
+\]
+
+\pt{iii} If all four were $0$, (1) would read $1=0$. \emph{Stronger statement: at least one of them is $0$.} Suppose all are non-zero. Dividing (3) by (4) gives $a_2/a_3=b_2/b_3=:\lambda\neq0$. So $a_2=\lambda a_3$, $b_2=\lambda b_3$, and (3) becomes $\lambda^2(a_3^3+b_3^3)=0$. This contradicts (2).
+
+\pt{iv} Let $a_2=0$. Then (1) gives $b_2^3=-1$, and (3) gives $b_2^2b_3=0$, so $b_3=0$. Then (2) gives $a_3^3=-1$. So $a_3=-\zeta^i$ and $b_2=-\zeta^j$ with $0\leq i,j\leq2$, and
+\[
+L=\Zp(x_0+\zeta^ix_3,\ x_1+\zeta^jx_2).
+\]
+Conversely all four equations hold for these values, so these nine lines are on $X$.
+
+\pt{v} \step{List.} Let $L\subset X$ be a line in the form of (ii). By (iii) one of the numbers is $0$. If $a_2=0$, we are in (iv), with $b_3=0$. If $b_3=0$, then (2) gives $a_3\neq0$ and (4) gives $a_2=0$, so it is the same case. If $a_3=0$, then (2) gives $b_3^3=-1$, (4) gives $b_2=0$, and (1) gives $a_2^3=-1$, so $L=\Zp(x_0+\zeta^ix_2,x_1+\zeta^jx_3)$. If $b_2=0$, then (1) gives $a_2\neq0$ and (3) gives $a_3=0$, the previous case. Taking permutations of the coordinates into account, every line on $X$ is
+\[
+\Zp(x_p+\zeta^ix_q,\ x_r+\zeta^jx_s),\qquad\{p,q\}\sqcup\{r,s\}=\{0,1,2,3\},
+\]
+and all of these lie on $X$.
+
+\step{Count.} There are $3$ ways to split $\{0,1,2,3\}$ into two pairs, and for each of them $3\cdot3$ choices of $(i,j)$, if we fix $p<q$ and $r<s$. So we get at most $27$ lines. They are different: on $\Zp(x_p+\zeta^ix_q,x_r+\zeta^jx_s)$ a point with $x_p=0$ and $x_r\neq0$ has $x_q=0$ and no other zero coordinate. So the splitting into pairs is determined by the line, and then so are $\zeta^i=-x_p/x_q$ and $\zeta^j=-x_r/x_s$, evaluated at a point with no zero coordinate. So $X$ contains exactly $3\cdot9=27$ lines.
+\end{sol}
+
+\begin{exo}{11.4.5}{The concurrent case in Prop.~11.2.2}
+Finish the proof of Prop.~11.2.2 in the case that the lines $L,L_1,L_1'$ pass through one point.
+\end{exo}
+\begin{idea}
+In the proof one has to show that every root of the degree $5$ polynomial $\det\{a_{ij}(1,\lambda)\}$ is simple. For this we choose coordinates in which the root is $\lambda=0$ and compute the determinant modulo $x_3^2$. Smoothness at the common point gives the non-zero coefficient.
+\end{idea}
+\begin{sol}
+\step{Setting.} $X=\Zp(f)$ is a smooth cubic surface and $L=\Zp(x_2,x_3)$ is a line on it. We have
+\[
+f=a_{00}x_0^2+2a_{01}x_0x_1+a_{11}x_1^2+2a_{02}x_0+2a_{12}x_1+a_{22}
+\]
+with $a_{ij}\in k[x_2,x_3]$ homogeneous of degrees $1,1,1,2,2,3$. Suppose that the plane belonging to a root $\lambda_1$ cuts $X$ in three distinct lines $L,L_1,L_1'$ through one point $R$. Coordinate changes that preserve $L$ change the determinant only by a linear substitution in $x_2,x_3$ and a non-zero factor. So we may choose coordinates with plane $H=\{x_3=0\}$ and $L=\{x_2=x_3=0\}$, which corresponds to $\lambda_1=0$. We must show that $x_3$ divides $\det(a_{ij})$ exactly once.
+
+\step{Coordinates.} We can also take $R=(1:0:0:0)\in L$. In the plane $H$ with coordinates $x_0,x_1,x_2$, the lines through $R$ are given by linear forms in $x_1,x_2$. $L$ is $x_2=0$. We choose $x_1$ such that $L_1$ is $x_1=0$. Then $L_1'$ is $\mu x_1-\nu x_2=0$ with $\mu,\nu\neq0$, and we scale $x_1$ so that $L_1'$ is $x_1-x_2=0$. Since $X\cap H$ is the union of the three lines, $f|_{x_3=0}$ is a multiple of $x_1x_2(x_1-x_2)$. After scaling $f$,
+\[
+f=x_3F+x_1^2x_2-x_1x_2^2,\qquad F\text{ a quadratic form in }x_0,\dots,x_3 .
+\]
+Write $F=\alpha x_0^2+\beta x_0x_1+\gamma x_1^2+x_0\ell+x_1m+n$ with $\alpha,\beta,\gamma\in k$, $\ell,m\in k[x_2,x_3]$ linear and $n\in k[x_2,x_3]$ quadratic.
+
+\step{$\alpha\neq0$.} At $R=(1:0:0:0)$ we have $\pp f{x_3}(R)=F(R)=\alpha$, and the other partials of $f$ vanish at $R$. Since $X$ is smooth, $\alpha\neq0$ by \X{11.4.3}.
+
+\step{Determinant.} Comparing coefficients,
+\[
+(a_{ij})=\begin{pmatrix}
+\alpha x_3&\tfrac12\beta x_3&\tfrac12x_3\ell\\[2pt]
+\tfrac12\beta x_3&x_2+\gamma x_3&\tfrac12(x_3m-x_2^2)\\[2pt]
+\tfrac12x_3\ell&\tfrac12(x_3m-x_2^2)&x_3n
+\end{pmatrix}.
+\]
+Expand along the first row. The cofactors of the second and the third entry are divisible by $x_3$, since each of their terms contains $a_{01}$ or $a_{02}$ from the first column. So modulo $x_3^2$ only the first entry contributes:
+\[
+\det(a_{ij})\equiv\alpha x_3\Bigl(a_{11}a_{22}-a_{12}^2\Bigr)\equiv\alpha x_3\cdot\Bigl(-\frac{x_2^4}4\Bigr)\pmod{x_3^2}.
+\]
+So $\det(a_{ij})(1,\lambda)=-\frac\alpha4\lambda+O(\lambda^2)$ has a simple zero at $\lambda=0$.
+
+\step{Conclusion.} Together with the non-concurrent case in the lecture notes, all roots of the polynomial of degree $5$ are simple. So there are exactly $5$ singular conics.
+\end{sol}
+\begin{exa}
+The concurrent case does occur. On the Fermat cubic the plane $x_0+x_1=0$ cuts out $x_2^3+x_3^3=0$: three lines through $(1:-1:0:0)$. Such a point is called an \emph{Eckardt point}.
+\end{exa}
+
+\begin{exo}{11.4.6}{Three disjoint lines determine a quadric}
+Let $L,M,N\subset\P^3$ be three mutually disjoint lines.
+\begin{parts}
+\item Prove that there are infinitely many lines intersecting $L$, $M$ and $N$.
+\item Show that there are homogeneous coordinates with $L=\Zp(x_0,x_1)$ and $M=\Zp(x_2,x_3)$.
+\item Show that the coordinates can be chosen such that in addition $N=\Zp(x_0-x_2,x_1-x_3)$.
+\item Show that there is a unique quadric surface containing $L,M,N$, and that it is $Q=\Zp(x_0x_3-x_1x_2)$.
+\item Show that the union of all lines intersecting $L$, $M$ and $N$ is $Q$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Disjoint lines correspond to complementary planes in $k^4$, and a third complementary plane is the graph of an isomorphism between the first two. Linear algebra gives coordinates in which everything is explicit.
+\end{idea}
+\begin{sol}
+Let $L,M,N$ correspond to the $2$-dimensional subspaces $V_L,V_M,V_N\subset k^4$. Disjoint means that two of them intersect only in $0$.
+
+\pt{i} Let $P\in L$ and let $E$ be the plane spanned by $P$ and $M$ ($P\notin M$). $N\not\subset E$, because two lines in a plane meet and $N\cap M=\emptyset$. So $N\cap E$ is one point $R$, and $R\neq P$. The line $\ell_P=PR$ lies in $E$, so it meets $M$. It meets $L$ in $P$ and $N$ in $R$. If $\ell_P=\ell_{P'}$ with $P\neq P'$ in $L$, then $\ell_P=L$, which is impossible, because $\ell_P$ meets $M$. So the $\ell_P$, $P\in L$, are infinitely many different lines.
+
+\pt{ii} $k^4=V_M\oplus V_L$. Choose a basis $e_0,e_1$ of $V_M$ and a basis $e_2,e_3$ of $V_L$, and let $x_0,\dots,x_3$ be the coordinates for $e_0,\dots,e_3$. Then $V_L=\{x_0=x_1=0\}$ and $V_M=\{x_2=x_3=0\}$.
+
+\pt{iii} $V_N\cap V_L=0$, so the projection $V_N\to V_M$ along $V_L$ is injective, hence an isomorphism. Similarly the projection $V_N\to V_L$ is an isomorphism. Let $e_0,e_1$ be a basis of $V_M$, let $n_0,n_1\in V_N$ be the vectors that project to $e_0,e_1$, and let $e_2,e_3$ be the projections of $n_0,n_1$ to $V_L$, which form a basis of $V_L$. Then $n_0=e_0+e_2$ and $n_1=e_1+e_3$, and $V_N=\{(\lambda,\mu,\lambda,\mu)\}=\{x_0=x_2,\ x_1=x_3\}$.
+
+\pt{iv} Let $q=\sum_{i\leq j}q_{ij}x_ix_j$ be a non-zero quadratic form vanishing on $L$, $M$ and $N$. On $L$: $q(0,0,x_2,x_3)=0$, so $q_{22}=q_{23}=q_{33}=0$. On $M$: $q_{00}=q_{01}=q_{11}=0$. So $q=q_{02}x_0x_2+q_{03}x_0x_3+q_{12}x_1x_2+q_{13}x_1x_3$. On $N$:
+\[
+q(\lambda,\mu,\lambda,\mu)=q_{02}\lambda^2+(q_{03}+q_{12})\lambda\mu+q_{13}\mu^2=0,
+\]
+so $q_{02}=q_{13}=0$ and $q_{12}=-q_{03}$. Hence $q=q_{03}(x_0x_3-x_1x_2)$, and conversely this form vanishes on the three lines. So $Q$ is the only candidate. It is smooth: the partials are $x_3,-x_2,-x_1,x_0$, without common zero (\X{11.4.3}).
+
+\pt{v} \emph{Lines meeting $L,M,N$ lie in $Q$.} Let $\ell$ be such a line. It meets $L,M,N$ in three different points, and these are on $Q$. The restriction of $x_0x_3-x_1x_2$ to $\ell\cong\P^1$ is a binary quadratic form with at least $3$ zeros, so it is $0$.
+
+\emph{Every point of $Q$ is on such a line.} By \X{3.6.7}, $Q$ is the image of $\bigl((a_1:a_2),(b_1:b_2)\bigr)\mapsto(a_1b_1:a_1b_2:a_2b_1:a_2b_2)$. In these coordinates
+\[
+L=\{(0:1)\}\times\P^1,\qquad M=\{(1:0)\}\times\P^1,\qquad N=\{(1:1)\}\times\P^1 .
+\]
+The point with parameters $(A,B)$ lies on the line $\P^1\times\{B\}$, which meets all three.
+\end{sol}
+\begin{rem}
+So $L,M,N$ belong to one ruling of $Q$, and the lines meeting them are the other ruling.
+\end{rem}
+
+\begin{exo}{11.4.7}{Lines through a singular point of a cubic surface}
+Let $X=\Zp(f)\subset\P^3$ with $f$ homogeneous of degree $3$. Suppose $X$ is irreducible and singular at $P\in X$. Prove that there is a line $L$ with $P\in L\subset X$. \emph{Extra:} show that the maximal number of lines in $X$ through $P$ is $6$, and that this is the generic number.
+\end{exo}
+\begin{idea}
+Put $P$ at $(0:0:0:1)$. Because $P$ is singular, $f=x_3q+c$ with $q$ quadratic and $c$ cubic in $x_0,x_1,x_2$. Lines through $P$ on $X$ correspond to the common zeros of $q$ and $c$ in $\P^2$, and B\'ezout says that there are $2\cdot3=6$ of them, counted with multiplicity.
+\end{idea}
+\begin{note}
+The bound $6$ needs $q\neq0$. If $q=0$, then $X$ is a cone with vertex $P$ and contains infinitely many lines through $P$. An example is $x_0^3+x_1^3+x_2^3=0$ in $\P^3$. So the extra statement is to be read for singular cubic surfaces that are not cones.
+\end{note}
+\begin{sol}
+We take $f$ irreducible ($X=\Zp(f)$ is irreducible, and $f$ has no multiple factors).
+
+\step{Equation.} Choose coordinates with $P=(0:0:0:1)$ and order $f$ by powers of $x_3$: $f=e\,x_3^3+x_3^2\ell+x_3q+c$ with $e\in k$ and $\ell,q,c\in k[x_0,x_1,x_2]$ homogeneous of degrees $1,2,3$. $f(P)=0$ gives $e=0$. The partials at $P$ are $\pp f{x_i}(P)=\pp\ell{x_i}$ for $i\leq2$, and they vanish by \X{11.4.3}. So $\ell=0$ and
+\[
+f=x_3\,q(x_0,x_1,x_2)+c(x_0,x_1,x_2).
+\]
+
+\step{Lines through $P$.} A line through $P$ is $L_A=\{(sa_0:sa_1:sa_2:t)\}$ for a unique $A=(a_0:a_1:a_2)\in\P^2$. We have $f(sa,t)=s^2t\,q(a)+s^3c(a)$. So $L_A\subset X$ if and only if $q(a)=c(a)=0$. The lines in $X$ through $P$ correspond to the points of $\Zp(q)\cap\Zp(c)\subset\P^2$.
+
+\step{Existence.} $c\neq0$, since otherwise $x_3\mid f$. If $q=0$, every point of the curve $\Zp(c)$ gives a line. If $q\neq0$, the curves $\Zp(q)$ and $\Zp(c)$ meet.
+
+\step{At most $6$ lines if $q\neq0$.} $q$ and $c$ have no common factor, because $f$ is irreducible. Write $q=\prod q_i$ and $c=\prod c_j$ as products of irreducible forms, possibly with repetitions. Then $\Zp(q_i)\neq\Zp(c_j)$, and by B\'ezout
+\[
+\#\bigl(\Zp(q)\cap\Zp(c)\bigr)\leq\sum_{i,j}\Zp(q_i)\cdot\Zp(c_j)=\sum_{i,j}\deg q_i\deg c_j=2\cdot3=6 .
+\]
+
+\step{The bound is reached, generically.} Let $q=x_1^2-x_0x_2$ and $c=x_0^3-x_2^3$. The points of $\Zp(q)$ are $(s^2:st:t^2)$, and there $c=s^6-t^6$ has $6$ different zeros. So there are $6$ lines. ($f=x_3q+c$ is irreducible: it is linear in $x_3$, and $q$, which is irreducible, does not divide $c$.) More generally, let $q$ define a smooth conic, which we can write in this form. Then $c(s^2,st,t^2)$ is a binary form of degree $6$, and all such forms occur. It has $6$ different zeros if and only if its discriminant is not zero. So the cubics $c$ for which there are $6$ lines form a non-empty open subset of the space of all $c$. This is the meaning of ``generic''.
+\end{sol}
+\begin{exa}
+For $q=x_1^2-x_0x_2$ and $c=x_0^3$: $\Zp(q)\cap\Zp(c)=\{(0:0:1)\}$, so there is only one line through $P$.
+\end{exa}
+
+\begin{exo}{11.4.8}{Lines on cubic threefolds}
+Let $X=\Zp(f)\subset\P^4$ be smooth with $f$ homogeneous of degree $3$. Prove that for every $P\in X$ there is a line $L\subset X$ with $P\in L$.
+\end{exo}
+\begin{idea}
+The same computation as in \X{11.4.7} gives three equations, of degrees $1,2,3$, for a direction in $\P^3$. Three equations in $\P^3$ always have a solution.
+\end{idea}
+\begin{sol}
+Choose coordinates with $P=(0:0:0:0:1)$. Since $f(P)=0$,
+\[
+f=x_4^2\,\ell+x_4\,q+c,\qquad\ell,q,c\in k[x_0,x_1,x_2,x_3]\text{ homogeneous of degrees }1,2,3 .
+\]
+A line through $P$ is $L_A=\{(sa:t)\}$ with $A=(a_0:a_1:a_2:a_3)\in\P^3$, and
+\[
+f(sa,t)=s\bigl(t^2\ell(a)+st\,q(a)+s^2c(a)\bigr).
+\]
+So $L_A\subset X$ if and only if $\ell(a)=q(a)=c(a)=0$.
+
+Since $X$ is smooth at $P$, $\ell\neq0$: the partials of $f$ at $P$ are the coefficients of $\ell$. So $E=\Zp(\ell)\subset\P^3$ is a plane, $E\cong\P^2$. The restrictions $q|_E$ and $c|_E$ are forms of degrees $2$ and $3$, or zero. If both are non-zero, they define curves in $\P^2$, which meet. If one of them is zero, every zero of the other one is a common zero. So there is $A\in E$ with $q(a)=c(a)=0$, and $L_A\subset X$.
+\end{sol}
+\begin{rem}
+\emph{Number of lines.} If the intersection in $E$ is finite, there are $2\cdot3=6$ lines through $P$, counted with multiplicity. \emph{Comparison with surfaces.} For a smooth cubic surface the same method gives three equations in $\P^2$, which usually have no common solution. This is why only the points on the $27$ lines lie on a line. \emph{Connection with \X{11.4.7}.} The intersection of $X$ with the tangent space $\{\ell=0\}$ at $P$ is the cubic surface $x_4q+c=0$ in $\P^3$, which is singular at $P$.
+\end{rem}
+
+\begin{exo}{11.4.9}{From a cubic surface to $\P^1\times\P^1$}
+Let $X\subset\P^3$ be a (smooth) cubic surface and let $L,M\subset X$ be disjoint lines. For $P\in X\ms(L\cup M)$ let $N$ be the unique line through $P$ that meets $L$ and $M$, and put $\psi(P)=(N\cap L,N\cap M)\in L\times M\cong\P^1\times\P^1$.
+\begin{parts}
+\item Prove that $\psi$ extends to a morphism $\bar\psi\colon X\to L\times M$.
+\item Prove that there exist exactly $5$ lines in $X$ that are contracted to points by $\bar\psi$.
+\end{parts}
+\end{exo}
+\begin{idea}
+In coordinates adapted to $L$ and $M$, $\psi$ is $P\mapsto\bigl((x_2:x_3),(x_0:x_1)\bigr)$. Near $L$, where $x_0=x_1=0$, we use the equation $x_0G_0+x_1G_1=0$ of $X$ to replace $(x_0:x_1)$ by $(-G_1:G_0)$. The contracted lines are the lines $N$ that lie completely in $X$. They are the common zeros of two bihomogeneous equations of bidegrees $(2,1)$ and $(1,2)$, and $2\cdot2+1\cdot1=5$.
+\end{idea}
+\begin{note}
+The printed text says: take the plane $H$ containing $P$ and $L$; then there is a unique line $N\subset H$ intersecting $L$ and $M$. One has to add that $N$ passes through $P$. Every line in $H$ through the point $R=H\cap M$ meets both $L$ and $M$; the one through $P$ is $N=PR$.
+\end{note}
+\begin{sol}
+By \X{11.4.6}(ii) choose coordinates with $L=\Zp(x_0,x_1)$ and $M=\Zp(x_2,x_3)$. Since $f$ vanishes on $L$ and on $M$, it has no monomials in $x_2,x_3$ only, and none in $x_0,x_1$ only. So
+\[
+f=F_{21}+F_{12},
+\]
+where $F_{21}$ has degree $2$ in $(x_0,x_1)$ and degree $1$ in $(x_2,x_3)$, and $F_{12}$ has degrees $1$ and $2$.
+
+\step{Formula for $\psi$.} Let $P=(p_0:p_1:p_2:p_3)\notin L\cup M$. Then $(0:0:p_2:p_3)\in L$ and $(p_0:p_1:0:0)\in M$, and the line through them contains $P$. It is the only line through $P$ that meets $L$ and $M$: such a line lies in the plane $H$ spanned by $P$ and $L$, and meets $M$ in the single point $H\cap M$. ($M\not\subset H$, as $L\cap M=\emptyset$.) With the coordinates $(x_2:x_3)$ on $L$ and $(x_0:x_1)$ on $M$,
+\[
+\psi(P)=\bigl((p_2:p_3),(p_0:p_1)\bigr).
+\]
+
+\pt{i} By the universal property of the product it suffices to extend both components.
+
+\emph{Second component.} $(x_0:x_1)$ is a morphism on $X\ms L$. Since $f\in(x_0,x_1)$, write $f=x_0G_0+x_1G_1$ with quadratic forms $G_0,G_1$. At a point $R\in L$ we have $\pp f{x_0}(R)=G_0(R)$, $\pp f{x_1}(R)=G_1(R)$ and $\pp f{x_2}(R)=\pp f{x_3}(R)=0$. Since $X$ is smooth, $(G_0(R),G_1(R))\neq(0,0)$ by \X{11.4.3}. So
+\[
+W=\{R\in X:(G_0(R),G_1(R))\neq(0,0)\}
+\]
+is an open set containing $L$, and $(-G_1:G_0)\colon W\to\P^1$ is a morphism (\F{toPn}(b)). On $W\ms L$ the vectors $(x_0,x_1)$ and $(G_0,G_1)$ are non-zero and $x_0G_0+x_1G_1=0$. So $(x_0:x_1)=(-G_1:G_0)$. The two morphisms agree on $(X\ms L)\cap W$, and they glue to a morphism on $X=(X\ms L)\cup W$.
+
+\emph{First component.} The same argument with $L$ and $M$ exchanged: write $f=x_2G_2+x_3G_3$ and use $(-G_3:G_2)$ near $M$.
+
+\pt{ii} \step{Which lines are contracted?} For $\beta=(b_0:b_1)\in M$ and $\alpha=(a_2:a_3)\in L$ let $N_{\alpha\beta}=\{(sb_0:sb_1:ta_2:ta_3)\}$ be the line joining them. On it
+\[
+f=s^2t\,F_{21}(b;a)+st^2\,F_{12}(b;a).
+\]
+So $N_{\alpha\beta}\subset X$ if and only if $F_{21}(b;a)=F_{12}(b;a)=0$. In this case $\bar\psi=(\alpha,\beta)$ on $N_{\alpha\beta}\ms(L\cup M)$, hence on all of $N_{\alpha\beta}$, and the line is contracted. Conversely let $\ell\subset X$ be a line contracted to $(\alpha,\beta)$. Then $\ell\neq L$, because on $L$ the first component of $\bar\psi$ is $(x_2:x_3)$, which is not constant. Similarly $\ell\neq M$. So $\ell$ has infinitely many points outside $L\cup M$, and these lie on $N_{\alpha\beta}$ by definition of $\psi$. So $\ell=N_{\alpha\beta}$. Different $(\alpha,\beta)$ give different lines, since $N_{\alpha\beta}$ meets $L$ only in $\alpha$ and $M$ only in $\beta$. So we have to show that the system
+\[
+F_{21}(b;a)=0,\qquad F_{12}(b;a)=0\tag{$*$}
+\]
+has exactly $5$ solutions in $\P^1\times\P^1$ with coordinates $(b;a)$.
+
+\step{Every solution is a transversal intersection.} Let $(\beta,\alpha)$ be a solution. After linear changes of $(x_0,x_1)$ and of $(x_2,x_3)$ we may assume $\beta=(1:0)$ and $\alpha=(1:0)$. Then $N=N_{\alpha\beta}=\{x_1=x_3=0\}$. Since $F_{21}$ and $F_{12}$ vanish at this point, $F_{21}$ has no term $x_0^2x_2$ and $F_{12}$ has no term $x_0x_2^2$. Write
+\begin{align*}
+F_{21}&=A\,x_0x_1x_2+B\,x_0^2x_3+(\text{terms of degree}\geq2\text{ in }x_1,x_3),\\
+F_{12}&=C\,x_1x_2^2+D\,x_0x_2x_3+(\text{terms of degree}\geq2\text{ in }x_1,x_3).
+\end{align*}
+In the local coordinates $x_1,x_3$ of $\P^1\times\P^1$ (with $x_0=x_2=1$), the linear parts are $Ax_1+Bx_3$ and $Cx_1+Dx_3$. \emph{Claim:} $AD-BC\neq0$. At the point $(s:0:t:0)\in N$ the partials of $f$ are
+\[
+\pp f{x_0}=\pp f{x_2}=0,\qquad\pp f{x_1}=t\,(As+Ct),\qquad\pp f{x_3}=s\,(Bs+Dt).
+\]
+$X$ is smooth, so these never vanish simultaneously. The point $t=0$ gives $B\neq0$, and $s=0$ gives $C\neq0$. Suppose $AD-BC=0$. Then there is $(s,t)\neq(0,0)$ with $As+Ct=0$ and $Bs+Dt=0$, and all partials vanish at $(s:0:t:0)$. This is a contradiction.
+
+\step{Counting.} $F_{21}$ and $F_{12}$ are not zero: if $F_{21}=0$, then $f=F_{12}$, and all its partials vanish on $M$. The case $F_{12}=0$ is the same with $L$. Write $F_{21}=\prod g_i$ and $F_{12}=\prod h_j$ with irreducible bihomogeneous factors. (Factors of a bihomogeneous polynomial are bihomogeneous.) By \X{10.3.5}(iii), $D_1=\sum Z(g_i)$ and $D_2=\sum Z(h_j)$ are divisors on $\P^1\times\P^1$ with
+\[
+D_1\linsim2V+H,\qquad D_2\linsim V+2H,\qquad D_1\cdot D_2=(2V+H)\cdot(V+2H)=4\,V\cdot H+H\cdot V=5,
+\]
+using $V\cdot V=H\cdot H=0$ and $V\cdot H=1$.
+
+By the previous step, at every solution of $(*)$ the linear parts of $F_{21}$ and $F_{12}$ are linearly independent. So exactly one $g_i$ and exactly one $h_j$ vanish there, because a product of two vanishing factors has linear part $0$. These two have independent linear parts. It follows that no $Z(g_i)$ equals a $Z(h_j)$, and that each solution contributes exactly $1$ to $D_1\cdot D_2=\sum_{i,j}Z(g_i)\cdot Z(h_j)$ (Prop.~10.2.11). So there are exactly $5$ solutions, and $5$ contracted lines.
+\end{sol}
+\begin{rem}
+The contracted lines are exactly the lines on $X$ that meet both $L$ and $M$. In Section~11.2 these are $L_1,\dots,L_5$, which confirms the number $5$. Outside them $\bar\psi$ is injective. One can show that $X$ is the blow-up of $\P^1\times\P^1$ in the $5$ points. This agrees with $\Cl(X)\cong\Z^7$: $2$ from $\P^1\times\P^1$ and $1$ for each point.
+\end{rem}
+\begin{exa}
+On the Fermat cubic take $L=\Zp(x_0+x_1,\,x_2+x_3)$ and $M=\Zp(x_0+\zeta x_1,\,x_2+\zeta x_3)$. They are disjoint, because the equations give $x_0=x_1=0$ and $x_2=x_3=0$. Going through the list of \X{11.4.4}, the lines that meet both are
+\[
+\Zp(x_0+x_1,\,x_2+\zeta x_3),\quad\Zp(x_0+\zeta x_1,\,x_2+x_3),\quad\Zp(x_0+\zeta^ix_2,\,x_1+\zeta^ix_3)\ \ (i=0,1,2),
+\]
+which are indeed five.
+\end{exa}

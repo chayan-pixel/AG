@@ -1,0 +1,161 @@
+\chapter{Complex varieties and analytification}
+
+\begin{exo}{8.5.1}{Zariski open sets are compact and not Hausdorff}
+Let $n>0$ and let $U\subset\C^n$ be non-empty and open in the Zariski topology.
+\begin{parts}
+\item Prove that $U$ is compact.
+\item Prove that $U$ is not Hausdorff.
+\end{parts}
+\end{exo}
+\begin{idea}
+Zariski open sets are huge. There are so few closed sets that every open cover stops after finitely many steps, and two non-empty open sets always meet.
+\end{idea}
+\begin{sol}
+\pt{i} Let $U=\bigcup_{i\in I}U_i$ with $U_i$ open. Consider the set of finite unions of the $U_i$. The space $\C^n$ is Noetherian, which means that every non-empty set of closed subsets has a minimal element, or equivalently every non-empty set of open subsets has a maximal element. Let $W=U_{i_1}\cup\dots\cup U_{i_r}$ be maximal. Then $W\cup U_i=W$ for every $i\in I$, so $U_i\subset W$ and $W=U$.
+
+\pt{ii} $\C^n$ is irreducible, so any two non-empty open subsets of $U$ meet (\F{dense}). $U$ is dense in $\C^n$, and $\C^n$ is infinite, so $U$ contains two different points: a one-point set is closed and not dense. These two points have no disjoint open neighbourhoods.
+\end{sol}
+\begin{cex}
+In the Euclidean topology the opposite happens: a non-empty open $U\subset\C^n$, $n>0$, is Hausdorff and never compact, because a compact subset would be closed and open in the connected space $\C^n$, hence equal to $\C^n$, which is unbounded.
+\end{cex}
+
+\begin{exo}{8.5.2}{Zeros of holomorphic functions}
+Give an example of a holomorphic function on $\C$ whose zero set is not closed in the Zariski topology.
+\end{exo}
+\begin{idea}
+Non-constant polynomials in one variable have finitely many zeros. A periodic function can have infinitely many.
+\end{idea}
+\begin{sol}
+Take $f(z)=\sin z$. Its zero set is $\pi\Z$, which is infinite and not equal to $\C$. The Zariski closed subsets of $\C=\A^1(\C)$ are the finite sets and $\C$. So $\pi\Z$ is not Zariski closed.
+\end{sol}
+\begin{rem}
+It follows that $\sin$ agrees with no polynomial. Another example is $e^z-1$, with zero set $2\pi i\Z$.
+\end{rem}
+
+\begin{exo}{8.5.3}{Power series}
+Let $f\in\C[x]$ be a polynomial with $f(0)\neq0$.
+\begin{parts}
+\item Show that the image of $f$ in $\C[[x]]$ is a unit.
+\item Show that the formal inverse of $f$ has a positive radius of convergence.
+\item Show that $\C[[x]]$ is a local ring.
+\end{parts}
+\end{exo}
+\begin{idea}
+Solve $fg=1$ coefficient by coefficient. At each step we only divide by $f(0)$. The same recursion gives an exponential bound for the coefficients of $g$.
+\end{idea}
+\begin{sol}
+\pt{i} We show more: every $f=\sum_{n\geq0}a_nx^n\in\C[[x]]$ with $a_0\neq0$ is a unit. We look for $g=\sum b_nx^n$ with $fg=1$, that is
+\[
+a_0b_0=1,\qquad\sum_{i=0}^na_ib_{n-i}=0\quad(n\geq1).
+\]
+This has the unique solution $b_0=a_0\inv$ and $b_n=-a_0\inv\sum_{i=1}^na_ib_{n-i}$ for $n\geq1$.
+
+\pt{ii} Let $f$ be a polynomial. Only finitely many $a_i$ are non-zero, so there is $M\geq1$ with $|a_i/a_0|\leq M$ for all $i$. \emph{Claim:} $|b_n|\leq|b_0|(2M)^n$ for all $n\geq0$. This is clear for $n=0$. If it holds for smaller indices, then
+\[
+\begin{aligned}
+|b_n|&\leq\sum_{i=1}^nM\,|b_{n-i}|\leq M|b_0|\sum_{i=1}^n(2M)^{n-i}=M|b_0|(2M)^{n-1}\sum_{i=1}^n(2M)^{1-i}\\
+&\leq M|b_0|(2M)^{n-1}\cdot2=|b_0|(2M)^n,
+\end{aligned}
+\]
+since $(2M)\inv\leq\frac12$ and $\sum_{i\geq1}2^{1-i}=2$. So $g$ converges absolutely for $|x|<\frac1{2M}$. There the product of the two absolutely convergent series is $1$, so $g=1/f$ as functions.
+
+\pt{iii} If $a_0=0$, then $f$ is not a unit, because the constant term of $fg$ is $0$ for all $g$. So by (i) the set of non-units is $\{f:a_0=0\}=x\,\C[[x]]$, which is an ideal. A ring whose non-units form an ideal is local, and that ideal is its maximal ideal.
+\end{sol}
+\begin{exa}
+$1/(1-2x)=\sum2^nx^n$ has radius of convergence $\frac12$. In general the radius is the smallest absolute value of a zero of $f$.
+\end{exa}
+\begin{cex}
+(ii) is false for general power series: $f=\sum_{n\ge0}n!\,x^n$ has radius $0$. Its formal inverse also has radius $0$, because otherwise $f$ itself, the inverse of the inverse, would converge near $0$.
+\end{cex}
+
+\begin{exo}{8.5.4}{$\CP^1$ is a sphere}
+Show that the underlying topological space of $\CP^1$ is a sphere.
+\end{exo}
+\begin{idea}
+Project the sphere from the north pole to the plane $\C$, and from the south pole to another copy of $\C$. Up to a complex conjugation the two coordinates are related by $z'=1/z$, which is the glueing map of $\CP^1$.
+\end{idea}
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\draw[thick,blue] (0,0) circle(1);\draw[blue,dashed] (1,0) arc(0:180:1 and 0.28);\draw[blue] (-1,0) arc(180:360:1 and 0.28);
+\draw[gray] (-2.6,0)--(2.9,0) node[right]{$\C$};
+\fill (0,1) circle(1.4pt) node[above]{$N=(0,1)$};\fill (0,-1) circle(1.4pt) node[below]{$S=(0,-1)$};
+\draw[red,thick] (0,1)--(1.9,0);
+\pgfmathsetmacro{\zz}{1.9}
+\fill[red] ({2*\zz/(\zz*\zz+1)},{(\zz*\zz-1)/(\zz*\zz+1)}) circle(1.5pt) node[above right]{$(w,h)$};
+\fill[red] (1.9,0) circle(1.5pt) node[below]{$z=\frac w{1-h}$};
+\end{tikzpicture}
+\end{center}
+\begin{sol}
+$\CP^1$ is glued from two copies $X_1,X_2$ of $\C$ along $z\mapsto1/z$ on $\C\ms\{0\}$ (Example~8.2.3). Let
+\[
+S^2=\{(w,h)\in\C\times\R:|w|^2+h^2=1\},\qquad N=(0,1),\quad S=(0,-1).
+\]
+Define
+\[
+\alpha\colon S^2\ms\{N\}\to X_1=\C,\ (w,h)\mapsto\frac w{1-h},\qquad
+\beta\colon S^2\ms\{S\}\to X_2=\C,\ (w,h)\mapsto\frac{\bar w}{1+h}.
+\]
+
+\step{$\alpha$ and $\beta$ are homeomorphisms.} They are continuous. Continuous inverses are
+\[
+\alpha\inv(z)=\Bigl(\frac{2z}{|z|^2+1},\frac{|z|^2-1}{|z|^2+1}\Bigr),\qquad
+\beta\inv(z)=\Bigl(\frac{2\bar z}{|z|^2+1},\frac{1-|z|^2}{|z|^2+1}\Bigr).
+\]
+Check for $\alpha$: the point $\alpha\inv(z)$ is on $S^2$, because $4|z|^2+(|z|^2-1)^2=(|z|^2+1)^2$, and $1-h=\frac2{|z|^2+1}$ gives $\frac w{1-h}=z$. Conversely for $(w,h)\in S^2\ms\{N\}$ and $z=\frac w{1-h}$ we have $|z|^2=\frac{1-h^2}{(1-h)^2}=\frac{1+h}{1-h}$, so $|z|^2+1=\frac2{1-h}$ and $|z|^2-1=\frac{2h}{1-h}$. Hence $\alpha\inv(z)=(w,h)$. For $\beta$ use $\beta(w,h)=\alpha(\bar w,-h)$.
+
+\step{Compatibility.} On $S^2\ms\{N,S\}$,
+\[
+\alpha(w,h)\,\beta(w,h)=\frac{|w|^2}{1-h^2}=1 .
+\]
+So $\beta=1/\alpha$ there, and $\alpha$, $\beta$ glue to a well-defined map $F\colon S^2\to\CP^1$.
+
+\step{$F$ is a homeomorphism.} It is surjective, because $\alpha$ and $\beta$ are. It is injective: $\alpha$ and $\beta$ are injective, and $N$, the only point not in the domain of $\alpha$, is the only point with image $0\in X_2$, which is not in $X_1$. On the open cover $\{S^2\ms\{N\},S^2\ms\{S\}\}$ it restricts to homeomorphisms onto the open sets $X_1$, $X_2$ of $\CP^1$. So $F$ and $F\inv$ are continuous.
+\end{sol}
+
+\begin{exo}{8.5.5}{Separated and connected}
+Let $X$ be a complex variety.
+\begin{parts}
+\item Assume that $X$ is separated. Show that $X^\an$ is Hausdorff.
+\item Assume that $X^\an$ is connected. Show that $X$ is connected.
+\end{parts}
+\end{exo}
+\begin{idea}
+The analytic topology is finer than the Zariski topology, because polynomials are continuous. So Zariski closed implies analytically closed. Apply this to the diagonal. The important point is that $(X\times X)^\an$ carries the product topology of $X^\an\times X^\an$, although this is false for Zariski topologies.
+\end{idea}
+\begin{sol}
+\step{The analytic topology is finer.} Let $Z\subset X$ be Zariski closed. In a chart $\varphi\colon U\iso Z(I)\subset\A^n$, $\varphi(Z\cap U)$ is the zero set of polynomials, so it is closed in the Euclidean topology. By Prop.~8.3.1, $Z$ is closed in $X^\an$.
+
+\step{Products.} If $U\cong Z(I)\subset\A^n$ and $V\cong Z(J)\subset\A^m$ are affine opens of $X$, then $U\times V\cong Z(I)\times Z(J)\subset\A^{n+m}$ is an affine open of $X\times X$. The Euclidean topology on $Z(I)\times Z(J)\subset\C^{n+m}$ is the product of the Euclidean topologies. These $U\times V$ cover $X\times X$, so by Prop.~8.3.1, $(X\times X)^\an=X^\an\times X^\an$ as topological spaces.
+
+\pt{i} $\Delta_X\subset X\times X$ is Zariski closed, so it is closed in $(X\times X)^\an=X^\an\times X^\an$. A topological space $T$ is Hausdorff if and only if its diagonal is closed in $T\times T$: if $x\neq y$, then the open complement of the diagonal contains an open box $A\times B\ni(x,y)$, and $A\cap B=\emptyset$. So $X^\an$ is Hausdorff.
+
+\pt{ii} By the first step the identity map $X^\an\to X$ is continuous. It is surjective, and the continuous image of a connected space is connected.
+\end{sol}
+\begin{cex}
+For the line with two origins (\X{5.5.16}) over $\C$, $X^\an$ is not Hausdorff: small discs around the two origins always meet.
+\end{cex}
+
+\begin{exo}{8.5.6}{Two fundamental groups}
+Let $X$ be the complement of the origin in $\A^1_\C$.
+\begin{parts}
+\item Compute the fundamental group of $X^\an$.
+\item Compute the fundamental group of $X$ with the Zariski topology.
+\end{parts}
+\end{exo}
+\begin{idea}
+In the Euclidean topology, a loop can wind around the missing origin. In the Zariski topology almost every map is continuous: it is enough that the preimage of every point is closed. So every loop can be filled in, by a map that is as far from ordinary continuity as one likes.
+\end{idea}
+\begin{sol}
+\pt{i} $X^\an=\C\ms\{0\}$. The map $H(z,s)=(1-s)z+s\frac z{|z|}$, $0\leq s\leq1$, stays in $\C\ms\{0\}$, because $H(z,s)$ is a positive multiple of $z$. It is a deformation retraction onto the unit circle. So $\pi_1(X^\an)\cong\pi_1(S^1)\cong\Z$, generated by a loop that winds once around $0$.
+
+\pt{ii} The proper closed subsets of $X$ are the finite subsets.
+
+\step{Criterion.} Let $T$ be a topological space and $g\colon T\to X$ a map such that $g\inv(x)$ is closed for every $x\in X$. Then $g$ is continuous, because the preimage of a finite set is a finite union of closed sets. The converse holds because points are closed.
+
+\step{Every loop extends to a disc.} Let $D$ be the closed unit disc with boundary $S^1$ and interior $D^\circ$, with Euclidean topology, and let $g\colon S^1\to X$ be continuous. The sets $D^\circ$ and $X$ have the same cardinality, so there is an injective map $j\colon D^\circ\to X$. Let $G\colon D\to X$ be $g$ on $S^1$ and $j$ on $D^\circ$. For $x\in X$, $G\inv(x)$ is the union of $g\inv(x)$ and at most one point. The set $g\inv(x)$ is closed in $S^1$, hence in $D$. So $G\inv(x)$ is closed in $D$, and $G$ is continuous by the criterion.
+
+A loop that extends to the disc is trivial in the fundamental group. So $\pi_1(X)=\{1\}$, for every base point.
+\end{sol}
+\begin{rem}
+The same proof shows that $X$ is path connected and that $\pi_1$ of every irreducible complex curve with the Zariski topology is trivial. So the Zariski topology does not see loops. The étale fundamental group of $X$ is the profinite completion $\hat\Z$ of $\pi_1(X^\an)=\Z$, and comes from the coverings $z\mapsto z^n$.
+\end{rem}

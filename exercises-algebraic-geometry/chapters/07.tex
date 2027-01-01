@@ -1,0 +1,728 @@
+\chapter{Riemann--Roch and Serre duality}
+
+Throughout this chapter $v_P$ is the order of vanishing at $P$ and $v_P(0)=+\infty$. We write $h^i(X,D)=\dim_k\Hh^i(X,D)$.
+
+\begin{exo}{7.7.1}{Isolating a zero}
+Let $X$ be an irreducible curve, $P\in X$ and $0\neq f\in\OO_{X,P}$. Show that there is an open neighbourhood $U$ of $P$ such that $f$ is represented by a pair $(U,f)$ with $f(Q)\neq0$ for all $Q\in U\ms\{P\}$.
+\end{exo}
+\begin{idea}
+A non-zero function on an irreducible curve has finitely many zeros. Remove the unwanted ones.
+\end{idea}
+\begin{sol}
+Represent $f$ by $(V,f)$ with $V\ni P$ open. $V$ is an irreducible curve. Since $f\neq0$ in $\OO_{X,P}$, the function $f$ is not identically zero on $V$, so $Z=\{Q\in V:f(Q)=0\}$ is a proper closed subset of $V$. It is finite by \F{finite}. Then $U=V\ms(Z\ms\{P\})$ is open, contains $P$, and has the required property. The pairs $(U,f|_U)$ and $(V,f)$ represent the same germ.
+\end{sol}
+\begin{cex}
+Irreducibility matters. On $X=Z(xy)$ with $P=(0,0)$ the germ of $f=x$ is not zero, but $f$ vanishes on the whole line $x=0$.
+\end{cex}
+
+\begin{exo}{7.7.2}{Properties of $v_P$}
+Let $P$ be a smooth point on an irreducible curve $X$ and $f,g\in K(X)^\times$. Show:
+\begin{parts}
+\item $v_P(f)\geq0$ if and only if $f\in\OO_{X,P}$;
+\item $v_P(f)\geq1$ if and only if $f\in\m_{X,P}$;
+\item $v_P(f)=0$ if and only if $f\in\OO_{X,P}^\times$;
+\item $v_P(fg)=v_P(f)+v_P(g)$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Everything can be read off from $f=t^nu$, with $t$ a uniformizer, $u$ a unit and $n=v_P(f)$.
+\end{idea}
+\begin{sol}
+Let $t$ be a uniformizer at $P$, and write $f=t^nu$ and $g=t^mw$ with $u,w\in\OO_{X,P}^\times$, $n=v_P(f)$, $m=v_P(g)$ (Lemma~7.1.5).
+
+\pt{i} If $n\geq0$, then $f=t^nu\in\OO_{X,P}$. Conversely let $0\neq f\in\OO_{X,P}$. The first part of the proof of Lemma~7.1.5 gives $f=t^{n'}u'$ with $n'\geq0$ and $u'$ a unit. By uniqueness $n=n'\geq0$.
+
+\pt{ii} If $n\geq1$, then $f\in(t)=\m_{X,P}$. Conversely let $f\in\m_{X,P}$. Then $n\geq0$ by (i), and $n=0$ would make $f=u$ a unit, which is not in $\m_{X,P}$.
+
+\pt{iii} $\OO_{X,P}$ is local, so $\OO_{X,P}^\times=\OO_{X,P}\ms\m_{X,P}$. Combine (i) and (ii).
+
+\pt{iv} $fg=t^{n+m}uw$ and $uw$ is a unit.
+\end{sol}
+\begin{exa}
+On $\A^1$ at $P=0$: $v_0\bigl(\tfrac{x^2}{x-1}\bigr)=2$, $v_0(x-1)=0$ and $v_0(\tfrac1x)=-1$.
+\end{exa}
+
+\begin{exo}{7.7.3}{Orders at points of $\A^1$}
+Let $a\in k$ and $f=(x-a)^nu$, $g=(x-a)^mv$ in $k[x]=\OO_{\A^1}(\A^1)$ with $u(a)\neq0$ and $v(a)\neq0$. Show that $v_a(f/g)=n-m$.
+\end{exo}
+\begin{idea}
+Two steps: show that $x-a$ is a uniformizer at $a$, and that a polynomial with non-zero value at $a$ is a unit in the local ring.
+\end{idea}
+\begin{sol}
+$\m_a\subset\OO_{\A^1,a}$ is the set of fractions $p/q$ with $q(a)\neq0$ and $p(a)=0$, that is, $(x-a)\mid p$. So $\m_a=(x-a)$, and $x-a$ is a uniformizer. Since $u(a),v(a)\neq0$, $u$ and $v$ are units in $\OO_{\A^1,a}$. Hence $f/g=(x-a)^{n-m}\,u/v$ has order $n-m$.
+\end{sol}
+\begin{exa}
+Let $\charp k\neq2$ and $h=\dfrac{x^2-1}{(x-1)^3}$. Then $v_1(h)=1-3=-2$, $v_{-1}(h)=1$, and $v_a(h)=0$ for all other $a\in k$.
+\end{exa}
+
+\begin{exo}{7.7.4}{Orders at infinity}
+Let $\A^1\subset\P^1$ be the standard affine line and $\infty=(1:0)$, so $\P^1=\A^1\cup\{\infty\}$. For non-zero $g,h\in k[x]$ show that $v_\infty(g/h)=\deg(h)-\deg(g)$.
+\end{exo}
+\begin{idea}
+Near $\infty$ the coordinate is $z=1/x$. A polynomial of degree $d$ is $z^{-d}$ times a function with non-zero value at $z=0$.
+\end{idea}
+\begin{sol}
+With $x=x_0/x_1$, the chart $x_0\neq0$ has coordinate $z=x_1/x_0=1/x$, and $\infty$ is the point $z=0$. So $z$ is a uniformizer at $\infty$ (\X{7.7.3}). Let $g=\sum_{i=0}^da_ix^i$ with $a_d\neq0$. Then
+\[
+g=z^{-d}\,(a_d+a_{d-1}z+\dots+a_0z^d),
+\]
+and the bracket has value $a_d\neq0$ at $z=0$. So $v_\infty(g)=-\deg g$. By \X{7.7.2}(iv), $v_\infty(g/h)=\deg h-\deg g$.
+\end{sol}
+\begin{exa}
+For $h=\dfrac{x^2-1}{(x-1)^3}$ we get $v_\infty(h)=3-2=1$. Together with the orders $-2$ and $1$ found in \X{7.7.3} the sum of all orders is $0$.
+\end{exa}
+
+\begin{exo}{7.7.5}{Order of a sum}
+Let $P$ be a smooth point on an irreducible curve $X$, $n\in\Z$, and $f,g\in K(X)$ with $v_P(f)\geq n$ and $v_P(g)\geq n$. Show that $v_P(f+g)\geq n$.
+\end{exo}
+\begin{idea}
+Divide by $t^n$. Then the claim says that the local ring is closed under addition.
+\end{idea}
+\begin{sol}
+Let $t$ be a uniformizer. By \X{7.7.2}(i) and (iv), for $h\in K(X)$ we have $v_P(h)\geq n$ if and only if $t^{-n}h\in\OO_{X,P}$ (also for $h=0$). Since $t^{-n}f$ and $t^{-n}g$ are in the ring $\OO_{X,P}$, so is $t^{-n}(f+g)$.
+\end{sol}
+\begin{rem}
+If $v_P(f)<v_P(g)$, then $v_P(f+g)=v_P(f)$. Otherwise $v_P(f+g)\geq n:=v_P(f)+1$, and $f=(f+g)-g$ would have order $\geq n$, a contradiction. So for functions with pairwise distinct orders, the order of the sum is the minimum. We call this the \emph{strict form} and use it in \X{7.7.26}. For equal orders the inequality can be strict: $v_0(x+(x^2-x))=2$.
+\end{rem}
+
+\begin{exo}{7.7.6}{A coordinate as uniformizer}
+Let $f\in k[x,y]$, $X=Z(f)\subset\A^2$ and $P\in X$ with $\pp fx(P)\neq0$. Show that $y-y(P)$ is a uniformizer of $X$ at $P$:
+\begin{parts}
+\item Show that by a translation we may assume $P=(0,0)$. Assume this from now on.
+\item Write $f=ax+by+g$ with $g\in(x^2,xy,y^2)$ and $a\neq0$. Show
+\[
+\OO_X(X)/\m_P^2=k[x,y]/(f,x^2,xy,y^2)=k[x,y]/(ax+by,x^2,xy,y^2)=k[y]/(y^2),
+\]
+and conclude that the image of $y$ in $\OO_X(X)$ is not in $\m_P^2$.
+\end{parts}
+\end{exo}
+\begin{idea}
+If $\pp fx\neq0$, then by the implicit function theorem $x$ is a function of $y$ near $P$, so $y$ is a local coordinate. The algebraic version only needs the linear part of $f$, which is visible modulo $\m_P^2$.
+\end{idea}
+\begin{note}
+$\OO_X(X)$ is $k[x,y]/\sqrt{(f)}$, which can differ from $k[x,y]/(f)$ when $f$ has multiple factors elsewhere. Example: $f=x(y-1)^2$ at $P=(0,0)$. The first equality in (ii) is still true, and the proof below includes this case.
+\end{note}
+\begin{sol}
+\pt{i} Let $P=(p_1,p_2)$. The translation $\tau(x,y)=(x+p_1,y+p_2)$ is an automorphism of $\A^2$ with $\tau(0,0)=P$. It maps $X'=Z(f\circ\tau)$ isomorphically onto $X$. By the chain rule $\pp{(f\circ\tau)}x(0,0)=\pp fx(P)\neq0$, and $(y-p_2)\circ\tau=y$. So the claim for $(X,P)$ is equivalent to that for $(X',(0,0))$.
+
+\pt{ii} Since $f(0,0)=0$, $f$ has no constant term. Its linear part is $ax+by$ with $a=\pp fx(0,0)\neq0$. Let $\m=(x,y)\subset k[x,y]$, so $\m^2=(x^2,xy,y^2)$.
+
+\step{First equality.} Let $I(X)=\sqrt{(f)}=(r)$, where $r$ is the product of the distinct irreducible factors of $f$, and write $f=rs$. \emph{Claim: $s(0,0)\neq0$.} Otherwise some irreducible factor $p$ of $f$ with $p(0,0)=0$ occurs at least twice, $f=p^2h$, and then $\pp fx=p\,(2\pp pxh+p\pp hx)$ vanishes at $(0,0)$, a contradiction. In the ring $k[x,y]/\m^2$ every element with non-zero constant term is a unit: $(c+n)(c\inv-c^{-2}n)=1$ for $n\in\m/\m^2$. So $s$ is a unit in $k[x,y]/\m^2$, and the ideals generated there by $f=rs$ and $r$ coincide. Hence $(f)+\m^2=(r)+\m^2$ and
+\[
+\OO_X(X)/\m_P^2=k[x,y]/((r)+\m^2)=k[x,y]/(f,x^2,xy,y^2).
+\]
+
+\step{Second equality.} $f-(ax+by)=g\in(x^2,xy,y^2)$.
+
+\step{Third equality.} Modulo $ax+by$ we have $x=-\frac bay$. So $k[x,y]/(ax+by)\cong k[y]$, and $x^2,xy,y^2$ become $\frac{b^2}{a^2}y^2$, $-\frac bay^2$, $y^2$, which generate $(y^2)$.
+
+\step{Conclusion.} The image of $y$ in $k[y]/(y^2)$ is not zero, so $y\notin\m_P^2$ in $\OO_X(X)$. Let $M=\m_{X,P}$ be the maximal ideal of the local ring. Since $\OO_X(X)/\m_P^2$ is a local ring with maximal ideal $\m_P/\m_P^2$, localising at $P$ does not change it: $\OO_X(X)/\m_P^2=\OO_{X,P}/M^2$. So $y\in M\ms M^2$. The point $P$ is smooth on $X=Z(r)$, because $\pp fx(P)=s(P)\pp rx(P)$ shows $\pp rx(P)\neq0$ (\F{smooth}). So $y$ is a uniformizer by Def.~7.1.4.
+\end{sol}
+\begin{exa}
+On the parabola $f=x-y^2$: $\pp fx=1$, and $y$ is a uniformizer at $(0,0)$. The function $x=y^2$ has order $2$ there, in accordance with $\pp fy(0,0)=0$.
+\end{exa}
+
+\begin{exo}{7.7.7}{Laurent tails (Lemma 7.6.11)}
+Let $X$ be an irreducible curve, $P\in X$ a smooth point, $t$ a uniformizer at $P$, and $f\in K(X)^\times$ with $v_P(f)=-n<0$. Show that there are unique $a_{-n},\dots,a_{-1}\in k$ and $h\in\OO_{X,P}$ with
+\[
+f=a_{-n}t^{-n}+a_{-n+1}t^{-n+1}+\dots+a_{-1}t^{-1}+h .
+\]
+\end{exo}
+\begin{idea}
+Multiply by $t^n$ to get a regular function, take its Taylor expansion up to order $n$, and divide by $t^n$ again.
+\end{idea}
+\begin{sol}
+$t^nf\in\OO_{X,P}$, since $v_P(t^nf)=0$. By Prop.~7.1.3(ii) with $s=n$ there are unique $b_0,\dots,b_{n-1}\in k$ with $t^nf-\sum_{i=0}^{n-1}b_it^i\in\m^n=(t^n)$. Write this difference as $t^nh$ with $h\in\OO_{X,P}$, and divide by $t^n$: $f=\sum_{i=0}^{n-1}b_it^{i-n}+h$. Put $a_{i-n}=b_i$.
+
+\emph{Uniqueness:} multiplying any such expression by $t^n$ gives $t^nf\equiv\sum a_{i-n}t^i\bmod\m^n$. So the $a_{i-n}=b_i$ are determined, and then so is $h$.
+\end{sol}
+\begin{exa}
+On $\A^1$ at $P=0$ with $t=x$: $\dfrac1{x^2(1-x)}=\dfrac1{x^2}+\dfrac1x+\dfrac1{1-x}$. So $a_{-2}=a_{-1}=1$ and $h=\frac1{1-x}$.
+\end{exa}
+
+\begin{exo}{7.7.8}{Linearly equivalent divisors give isomorphic sheaves (Lemma 7.3.6)}
+Let $X$ be a smooth irreducible curve, $D$ a divisor, $g\in K(X)^\times$ and $D'=D+\dv(g)$. Show that $\varphi(U)(f)=f/g$ defines an isomorphism $\varphi\colon\OO_X(D)\iso\OO_X(D')$ of sheaves of $\OO_X$-modules.
+\end{exo}
+\begin{idea}
+Dividing by $g$ lowers every order by $v_P(g)$, and passing from $D$ to $D'$ relaxes the condition by exactly the same amount.
+\end{idea}
+\begin{sol}
+Let $U\neq\emptyset$ be open and $f\in K(X)$. For all $P\in U$,
+\[
+v_P(f/g)+D'(P)=v_P(f)-v_P(g)+D(P)+v_P(g)=v_P(f)+D(P).
+\]
+So $f\in\OO_X(D)(U)$ if and only if $f/g\in\OO_X(D')(U)$. Hence $\varphi(U)$ is a well-defined bijection with inverse $f'\mapsto gf'$. It is $\OO_X(U)$-linear. It commutes with the restriction maps, which are inclusions inside $K(X)$.
+\end{sol}
+\begin{exa}
+On $\P^1$ let $g=x-a$. Then $\dv(g)=a-\infty$, so $f\mapsto\frac f{x-a}$ is an isomorphism $\OO(\infty)\iso\OO(a)$. It maps the global sections $1,x$ to $\frac1{x-a},\frac x{x-a}$.
+\end{exa}
+
+\begin{exo}{7.7.9}{$\OO_X(D)$ is a sheaf of modules}
+Verify that $\OO_X(D)$ (Def.~7.3.1) is a sheaf of $\OO_X$-modules.
+\end{exo}
+\begin{idea}
+All sections are elements of the one field $K(X)$ and the condition is pointwise. So glueing means: local sections that agree are the same rational function.
+\end{idea}
+\begin{sol}
+\step{Modules.} Let $U\neq\emptyset$ be open. Let $f,g\in\OO_X(D)(U)$ and $h\in\OO_X(U)$, and let $P\in U$. Then $v_P(f+g)\geq-D(P)$ by \X{7.7.5}, and $v_P(hf)=v_P(h)+v_P(f)\geq0-D(P)$ by \X{7.7.2}. So $f+g$ and $hf$ are in $\OO_X(D)(U)$, which is therefore an $\OO_X(U)$-submodule of $K(X)$.
+
+\step{Presheaf.} For $\emptyset\neq V\subset U$ there are fewer conditions on $V$, so $\OO_X(D)(U)\subset\OO_X(D)(V)$. Restriction is this inclusion (and $0$ for $V=\emptyset$). It is compatible with the module structures.
+
+\step{Sheaf.} Let $U=\bigcup_iU_i$ with all $U_i\neq\emptyset$ (empty sets can be dropped), and let $f_i\in\OO_X(D)(U_i)$ agree on overlaps. $X$ is irreducible, so $U_i\cap U_j\neq\emptyset$ for all $i,j$, and ``agree on $U_i\cap U_j$'' means $f_i=f_j$ in $K(X)$. So all $f_i$ are equal to one $f\in K(X)$. Each $P\in U$ lies in some $U_i$, so $v_P(f)+D(P)\geq0$, and $f\in\OO_X(D)(U)$. This $f$ is clearly the unique glueing.
+\end{sol}
+\begin{cex}
+$\OO_X(D)$ is in general not a sheaf of rings. On $\P^1$ with $D=\infty$ the function $x$ is a global section, but $x^2$ is not, since $v_\infty(x^2)=-2$.
+\end{cex}
+
+\begin{exo}{7.7.10}{Finite-dimensionality of $\OO_X(D)(X)$}
+Let $X$ be a smooth and irreducible curve.
+\begin{parts}
+\item Let $D'\geq D$ be divisors. Show that there is an exact sequence of $k$-vector spaces
+\[
+0\to\OO_X(D)(X)\to\OO_X(D')(X)\to\bigoplus_{P\in X}\OO_{X,P}/\m_P^{D'(P)-D(P)}.
+\]
+\item Let $D$ be effective and $X$ projective. Show that $\dim_k\OO_X(D)(X)\leq\deg(D)+1$.
+\item Let $D$ be arbitrary and $X$ projective. Show that $\OO_X(D)(X)$ is finite-dimensional.
+\end{parts}
+\end{exo}
+\begin{idea}
+Allowing one more pole at one point adds at most one dimension, because there is only one new Laurent coefficient. Start from $\OO_X(0)(X)=k$.
+\end{idea}
+\begin{sol}
+\pt{i} For every $P\in X$ choose a uniformizer $t_P$ at $P$. If $f\in\OO_X(D')(X)$, then $v_P(t_P^{D'(P)}f)=D'(P)+v_P(f)\geq0$, so $t_P^{D'(P)}f\in\OO_{X,P}$. Define
+\[
+\rho(f)=\Bigl(t_P^{D'(P)}f\bmod\m_P^{D'(P)-D(P)}\Bigr)_P .
+\]
+Only the finitely many $P$ with $D'(P)\neq D(P)$ contribute, since $\OO_{X,P}/\m_P^0=0$. So $\rho$ maps to the direct sum. It is $k$-linear. We have
+\[
+\begin{aligned}
+\rho(f)=0&\iff v_P(f)+D'(P)\geq D'(P)-D(P)\text{ for all }P\\
+&\iff v_P(f)+D(P)\geq0\text{ for all }P\iff f\in\OO_X(D)(X).
+\end{aligned}
+\]
+So the sequence with the inclusion $\OO_X(D)(X)\subset\OO_X(D')(X)$ and $\rho$ is exact.
+
+\pt{ii} Apply (i) to $D\geq0$. We have $\OO_X(0)(X)=\OO_X(X)=k$ by Prop.~7.3.3 and Cor.~5.3.5. By Prop.~7.1.3(iv), $\dim\OO_{X,P}/\m_P^{D(P)}=D(P)$. So
+\[
+\dim\OO_X(D)(X)\leq1+\sum_PD(P)=1+\deg D .
+\]
+
+\pt{iii} Let $D^+(P)=\max(D(P),0)$. Then $D\leq D^+$ and $D^+$ is effective, so $\OO_X(D)(X)\subset\OO_X(D^+)(X)$ is finite-dimensional by (ii).
+\end{sol}
+\begin{exa}
+Equality holds in (ii) for $X=\P^1$ (\X{7.7.12}). For affine $X$ finiteness fails: $\OO_{\A^1}(0)(\A^1)=k[x]$.
+\end{exa}
+
+\begin{exo}{7.7.11}{Divisors on $\P^1$}
+Show, without using Section~7.6:
+\begin{parts}
+\item $\deg\dv(f)=0$ for all $f\in K(\P^1)^\times$.
+\item For every $P\in\P^1$ there is $f\in K(\P^1)^\times$ with $\dv(f)=P-\infty$.
+\item $\Cl(\P^1)\to\Z$, $[D]\mapsto\deg(D)$ is a well-defined isomorphism.
+\end{parts}
+\end{exo}
+\begin{idea}
+A rational function on $\P^1$ is a product of powers of linear factors. Each factor $x-a$ has one zero, at $a$, and one pole, at $\infty$. Everything follows from this.
+\end{idea}
+\begin{sol}
+\pt{i} $K(\P^1)=k(x)$, and $k$ is algebraically closed, so $f=c\prod_{i=1}^r(x-a_i)^{n_i}$ with $c\in k^\times$, distinct $a_i\in k$ and $n_i\in\Z$. By \X{7.7.3}, $v_{a_i}(f)=n_i$ and $v_a(f)=0$ for other $a\in\A^1$. By \X{7.7.4}, $v_\infty(f)=-\sum n_i$. So $\deg\dv(f)=0$.
+
+\pt{ii} If $P=a\in\A^1$, take $f=x-a$, by the formula in (i). If $P=\infty$, take $f=1$.
+
+\pt{iii} By (i), $\deg$ vanishes on principal divisors, so the map is well defined. It is a homomorphism, and it is surjective because $\deg(n\infty)=n$. \emph{Injective:} let $\deg D=0$. Then $D=\sum_PD(P)P=\sum_PD(P)(P-\infty)$. By (ii) each $P-\infty$ is principal, so $D$ is principal.
+\end{sol}
+\begin{exa}
+Over $\C$ let $f=\frac{x^2+1}x$. Then $\dv(f)=(i)+(-i)-(0)-(\infty)$, of degree $2-2=0$. On curves of genus $1$ part (iii) fails: there $P-Q$ has degree $0$ but is not principal for $P\neq Q$ (\X{7.7.27}).
+\end{exa}
+
+\begin{exo}{7.7.12}{Cohomology of divisors on $\P^1$}
+Show that the dimensions of $\Hh^0(\P^1,D)$ and $\Hh^1(\P^1,D)$ depend only on the degree of $D$. Give formulas, and verify that the genus of $\P^1$ is $0$.
+\end{exo}
+\begin{idea}
+By \X{7.7.11} we may replace $D$ by $n\infty$. On the standard cover all spaces have bases of monomials $x^i$, so we only have to compare sets of exponents.
+\end{idea}
+\begin{sol}
+Let $n=\deg D$. By \X{7.7.11}, $D\linsim n\infty$. By \X{7.7.14} (whose solution is independent of this one), $h^i(D)=h^i(n\infty)$. So the dimensions depend only on $n$.
+
+Let $U_1=\P^1\ms\{\infty\}=\A^1$ and $U_2=\P^1\ms\{0\}$. By Prop.~7.3.3, since $n\infty$ restricts to $0$ on $U_1$,
+\[
+\OO(n\infty)(U_1)=k[x],\ \text{ basis }x^i,\ i\geq0;\qquad\OO(n\infty)(U_1\cap U_2)=k[x,x\inv],\ \text{ basis }x^i,\ i\in\Z.
+\]
+An element of $\OO(n\infty)(U_2)$ is an $f=\sum a_ix^i\in k[x,x\inv]$ with $v_\infty(f)\geq-n$. By \X{7.7.4}, $v_\infty(f)=-\max\{i:a_i\neq0\}$. So $\OO(n\infty)(U_2)$ has the basis $x^i$, $i\leq n$.
+
+The map $\delta(f_1,f_2)=f_1-f_2$ has kernel $\OO(U_1)\cap\OO(U_2)$ and image $\OO(U_1)+\OO(U_2)$. So
+\[
+\Hh^0\text{ has basis }x^i,\ 0\leq i\leq n;\qquad\Hh^1\text{ has basis }\overline{x^i},\ n<i<0 .
+\]
+\[
+\boxed{\,h^0(\P^1,D)=\max(0,n+1),\qquad h^1(\P^1,D)=\max(0,-n-1),\qquad n=\deg D\,}
+\]
+The genus is $h^1(\P^1,0)=0$. As a check, $h^0-h^1=n+1$ in all cases, which is Riemann--Roch with $g=0$.
+\end{sol}
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\node[left] at (-4.4,0.7){$U_1$:};\node[left] at (-4.4,0){$U_2$:};
+\foreach \i in {-4,...,4} \node[below,font=\scriptsize] at (\i,-0.25){$\i$};
+\foreach \i in {0,...,4} \fill[blue] (\i,0.7) circle(3pt);
+\foreach \i in {-4,...,2} \fill[red] (\i,0) circle(3pt);
+\draw[thick,rounded corners] (-0.35,-0.28) rectangle (2.35,1.0);
+\node at (0,-1.5){\small $n=2$: overlap $0,1,2$, so $h^0=3$, $h^1=0$};
+\end{scope}
+\begin{scope}[xshift=12cm]
+\node[left] at (-4.4,0.7){$U_1$:};\node[left] at (-4.4,0){$U_2$:};
+\foreach \i in {-4,...,4} \node[below,font=\scriptsize] at (\i,-0.25){$\i$};
+\foreach \i in {0,...,4} \fill[blue] (\i,0.7) circle(3pt);
+\foreach \i in {-4,-3} \fill[red] (\i,0) circle(3pt);
+\draw[thick,rounded corners,dashed] (-2.35,-0.28) rectangle (-0.65,1.0);
+\node at (0,-1.5){\small $n=-3$: gap $-2,-1$, so $h^0=0$, $h^1=2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{exo}{7.7.13}{Genus of a plane curve}
+Let $X\subset\P^2$ be given by $x_1^n=x_2x_0^{n-1}-x_2^n$ (see \X{6.7.4}) and assume that $X$ is smooth. Show that the genus of $X$ is $(n-1)(n-2)/2$.
+\end{exo}
+\begin{idea}
+The two affine charts of \X{6.7.4} cover $X$. Their coordinate rings, and that of the intersection, have bases of monomials. So the cokernel of $\delta$ is found by counting lattice points that belong to neither chart.
+\end{idea}
+\begin{sol}
+$X=V_2\cup V_0$ with $V_i=X\cap\{x_i\neq0\}$ (\X{6.7.4}), and $X$ is irreducible. Put $x=x_0/x_2$ and $y=x_1/x_2$ on $V_2$, and $u=x_1/x_0$ and $w=x_2/x_0$ on $V_0$. Then
+\[
+u=y/x,\qquad w=1/x .
+\]
+By \F{dehom}, $\OO_X(V_2)=k[x,y]/(y^n-x^{n-1}+1)$ and $\OO_X(V_0)=k[u,w]/(u^n-w+w^n)$.
+
+\step{Bases.} The first equation is monic in $y$ of degree $n$. So $\OO_X(V_2)$ is a free $k[x]$-module with basis $1,y,\dots,y^{n-1}$, and it has the $k$-basis $y^jx^m$ with $0\leq j<n$, $m\geq0$. The second equation is monic in $u$, so $\OO_X(V_0)$ has the $k$-basis $u^jw^i$ with $0\leq j<n$, $i\geq0$. Now $u^jw^i=y^jx^{-i-j}$. So this is the set of all $y^jx^m$ with $0\leq j<n$, $m\leq-j$. Finally $V_0\cap V_2=V_2\cap D(x)$, so $\OO_X(V_0\cap V_2)=\OO_X(V_2)[1/x]$ has the basis $y^jx^m$ with $0\leq j<n$, $m\in\Z$.
+
+\step{Kernel and cokernel.} All three spaces are spanned by subsets of one basis. So
+\[
+\ker\delta:\ m\geq0\text{ and }m\leq-j,\text{ that is, }j=m=0;\qquad\coker\delta:\ -j<m<0 .
+\]
+The kernel is $k\cdot1$, as it should be. The cokernel $\Hh^1(X,0)$ has the basis $\overline{y^jx^m}$ with $1\leq j\leq n-1$ and $-j<m<0$. For each $j$ there are $j-1$ values of $m$. So
+\[
+g=\sum_{j=1}^{n-1}(j-1)=\frac{(n-1)(n-2)}2 .
+\]
+\end{sol}
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\draw[->,gray] (-6.5,0)--(4.8,0) node[right]{$m$};\draw[->,gray] (0,-0.5)--(0,4.9) node[above]{$j$};
+\foreach \j in {0,...,4}{
+ \foreach \m in {0,...,4} \fill[blue] (\m,\j) circle(3pt);
+ \foreach \m in {-6,...,4}{\pgfmathtruncatemacro{\t}{ifthenelse(\m<=-\j,1,0)}\ifnum\t=1 \draw[red,thick] (\m,\j) circle(4.6pt);\fi
+ \pgfmathtruncatemacro{\s}{ifthenelse(and(\m<0,\m>-\j),1,0)}\ifnum\s=1 \node[rectangle,fill=black,inner sep=2.1pt] at (\m,\j){};\fi}}
+\node[blue,right] at (5.2,3.4){\small dots: $\OO_X(V_2)$};
+\node[red,right] at (5.2,2.6){\small circles: $\OO_X(V_0)$};
+\node[right] at (5.2,1.8){\small squares: basis of $\Hh^1(X,0)$};
+\end{tikzpicture}
+
+\small Exponents of $y^jx^m$ for $n=5$: six squares, so $g=6$. Only $(0,0)$ is both a dot and a circle.
+\end{center}
+\begin{rem}
+$n=2$ gives $g=0$ (a conic), $n=3$ gives $g=1$ (an elliptic curve), $n=4$ gives $g=3$.
+\end{rem}
+
+\begin{exo}{7.7.14}{Cohomology depends only on the divisor class}
+Let $X$ be a smooth and irreducible curve. Show (without Serre duality) that the dimensions of $\Hh^0(X,D)$ and $\Hh^1(X,D)$ depend only on the class of $D$ in $\Cl(X)$.
+\end{exo}
+\begin{idea}
+Cohomology is the kernel and the cokernel of the difference map $\delta$ of a cover. An isomorphism of sheaves carries one difference map to the other.
+\end{idea}
+\begin{sol}
+Let $D'=D+\dv(g)$ and let $\varphi\colon\OO_X(D)\iso\OO_X(D')$ be the isomorphism $f\mapsto f/g$ of \X{7.7.8}. Let $X=U_1\cup U_2$ be an affine open cover. Since $\varphi$ commutes with restriction, the square
+\[
+\begin{array}{ccc}
+\OO_X(D)(U_1)\oplus\OO_X(D)(U_2)&\xto{\ \delta\ }&\OO_X(D)(U_1\cap U_2)\\[2pt]
+\downarrow{\scriptstyle\varphi\oplus\varphi}&&\downarrow{\scriptstyle\varphi}\\[2pt]
+\OO_X(D')(U_1)\oplus\OO_X(D')(U_2)&\xto{\ \delta'\ }&\OO_X(D')(U_1\cap U_2)
+\end{array}
+\]
+commutes, and its vertical maps are isomorphisms. So $\varphi$ induces isomorphisms $\ker\delta\cong\ker\delta'$ and $\coker\delta\cong\coker\delta'$.
+\end{sol}
+\begin{cex}
+The dimensions do not determine the class. Let $g(X)=1$ and $P\neq Q$. Then $-P$ and $-Q$ have different classes by \X{7.7.27}. But $h^0=0$ for both, because the degree is negative, and so $h^1=1$ for both by Riemann--Roch.
+\end{cex}
+
+\begin{exo}{7.7.15}{Principal divisors have degree $0$}
+Let $X$ be smooth, projective and irreducible. Use Riemann--Roch and \X{7.7.14} to show that $\deg\dv(f)=0$ for every $f\in K(X)^\times$.
+\end{exo}
+\begin{idea}
+Riemann--Roch expresses $\deg D$ through $h^0(D)-h^1(D)$ and $g$, and these numbers only see the class of $D$.
+\end{idea}
+\begin{sol}
+$0$ and $\dv(f)$ have the same class, so $h^i(X,\dv(f))=h^i(X,0)$ for $i=0,1$ by \X{7.7.14}. Riemann--Roch for both divisors gives
+\[
+1-g+\deg\dv(f)=h^0(X,\dv f)-h^1(X,\dv f)=h^0(X,0)-h^1(X,0)=1-g .
+\]
+\end{sol}
+\begin{cex}
+Projectivity is essential: on $\A^1$, $\deg\dv(x)=1$. The zero of $x$ is compensated by the pole at $\infty$, which is missing.
+\end{cex}
+
+\begin{exo}{7.7.16}{Functions with one pole}
+Let $X$ be a smooth projective irreducible curve and $P\in X$. Use Riemann--Roch to show that $\OO_X(X\ms\{P\})$ is infinite-dimensional.
+\end{exo}
+\begin{idea}
+Allow poles of higher and higher order at $P$. Riemann--Roch forces the number of functions to grow.
+\end{idea}
+\begin{sol}
+Let $n\geq0$. An element of $\OO_X(nP)(X)$ has order $\geq0$ at all points of $X\ms\{P\}$, so it is in $\OO_X(0)(X\ms\{P\})=\OO_X(X\ms\{P\})$ (Prop.~7.3.3). Hence
+\[
+\dim\OO_X(X\ms\{P\})\geq h^0(X,nP)\geq h^0(X,nP)-h^1(X,nP)=1-g+n
+\]
+for every $n$.
+\end{sol}
+\begin{exa}
+For $X=\P^1$ and $P=\infty$ this is the ring $\OO(\A^1)=k[x]$, in which $x^n$ has a pole of order exactly $n$ at $\infty$.
+\end{exa}
+
+\begin{exo}{7.7.17}{Curves are unions of two affine opens}
+Let $X\subset\P^n$ be a closed curve. Show that there are hyperplanes $H_1,H_2$ in $\P^n$ with $H_1\cap H_2\cap X=\emptyset$. More generally, for a quasi-projective curve $X\subset\P^n$ show that there are hypersurfaces $Z(f_1)$, $Z(f_2)$ with $Z(f_1)\cap Z(f_2)\cap X=\emptyset$ and $X\cap D(f_i)$ closed in $D(f_i)$ for $i=1,2$. Deduce that $X$ is the union of two open affine subsets.
+\end{exo}
+\begin{idea}
+A hyperplane that contains no component of $X$ meets $X$ in finitely many points, and a second hyperplane can avoid these. For quasi-projective $X$ the closure adds finitely many boundary points. The hypersurfaces should pass through all boundary points, so that the boundary is invisible in $D(f_i)$. We build them as products of hyperplanes, one for each boundary point.
+\end{idea}
+\begin{sol}
+Let $X_1,\dots,X_r$ be the irreducible components of $X$, and choose $P_j\in X_j$ for each $j$.
+
+\step{Closed case.} By \F{avoid}(a) there is a linear form $\ell_1$ with $\ell_1(P_j)\neq0$ for all $j$. Let $H_1=Z(\ell_1)$. Then $H_1\cap X_j$ is a proper closed subset of $X_j$, so it is finite (\F{finite}), and $S=H_1\cap X$ is finite. By \F{avoid}(a) again there is a linear form $\ell_2$ that vanishes at no point of $S$. With $H_2=Z(\ell_2)$ we get $H_1\cap H_2\cap X=\emptyset$.
+
+\step{Quasi-projective case.} $X$ is open in its closure $\bar X\subset\P^n$. The irreducible components of $\bar X$ are the closures $\bar X_j$, which are irreducible projective curves. The set $B=\bar X\ms X$ is closed, and $B\cap\bar X_j$ does not contain $P_j$. So $B\cap\bar X_j$ is a proper closed subset of $\bar X_j$, and $B$ is finite. If $B=\emptyset$, we are in the closed case. Let $B\neq\emptyset$.
+
+For each $b\in B$ we have $b\notin\{P_1,\dots,P_r\}$. By \F{avoid}(b) there is a linear form $\ell_b$ with $\ell_b(b)=0$ and $\ell_b(P_j)\neq0$ for all $j$. Put $f_1=\prod_{b\in B}\ell_b$. Then $B\subset Z(f_1)$, and $f_1(P_j)\neq0$ for all $j$, so $S=Z(f_1)\cap X$ is finite as before. Since $S\subset X$, $S$ is disjoint from $B$. By \F{avoid}(b) there are linear forms $\ell_b'$ with $\ell'_b(b)=0$ that vanish at no point of $S$. Put $f_2=\prod_{b\in B}\ell'_b$. Then $B\subset Z(f_2)$ and $Z(f_1)\cap Z(f_2)\cap X=S\cap Z(f_2)=\emptyset$.
+
+Since $B\subset Z(f_i)$, we have $X\cap D(f_i)=\bar X\cap D(f_i)$, which is closed in $D(f_i)$.
+
+\step{Two affine opens.} In all cases $X=(X\cap D(f_1))\cup(X\cap D(f_2))$, and $f_i$ is a product of $m\geq1$ linear forms. Let $\ell$ be one of them. Then $D(f_i)\subset D(\ell)\cong\A^n$, and $D(f_i)$ is the principal open subset of $\A^n$ where the regular function $f_i/\ell^m$ does not vanish. So $D(f_i)$ is affine by Cor.~5.1.5, and its closed subvariety $X\cap D(f_i)$ is affine as well.
+\end{sol}
+\begin{cex}
+For surfaces two affine opens need not suffice. $\P^2$ is not a union of two affine opens: if it were, the two complements would be disjoint closed sets, non-empty because $\P^2$ is not affine (\X{5.5.1}), and curves (the complement of an affine open subset of $\P^2$ has all its components of dimension $1$), but two curves in $\P^2$ always meet.
+\end{cex}
+
+\begin{exo}{7.7.18}{Morphisms to $\P^1$ and automorphisms of $\P^1$}
+Let $X$ be a smooth, projective and irreducible curve and $f\colon X\to\P^1$ a morphism.
+\begin{parts}
+\item Show that $f$ is either constant or surjective.
+\item Let $U=X\ms f\inv\{(1:0)\}$ and assume $U\neq\emptyset$. Show that $f|_U$, seen as a map to $\A^1=k$, defines an element $\tilde f$ of $K(X)$.
+\item Show that $f\mapsto\tilde f$ is a bijection between the set of morphisms $X\to\P^1$ with image not $\{(1:0)\}$ and $K(X)$.
+\item Let $X=\P^1$ and let $f$ be an isomorphism. Show that $f^*\colon K(\P^1)\to K(\P^1)$ sends $x$ to $\tilde f$.
+\item Show that $\tilde f=(ax+b)/(cx+d)$ for some $a,b,c,d\in k$. Deduce that $\PGL_2(k)$ is the group of automorphisms of the variety $\P^1$.
+\end{parts}
+\end{exo}
+\begin{idea}
+A rational function on a smooth curve has at every point a well-defined value in $k\cup\{\infty\}$, because near each point either $h$ or $1/h$ is regular. This gives (iii). For (v): an automorphism pulls $x$ back to a function with one simple zero and one simple pole, and a function on $\P^1$ is determined by its divisor up to a constant.
+\end{idea}
+\begin{sol}
+\pt{i} Suppose $Q\in\P^1$ is not in the image. A projective transformation moves $Q$ to $(1:0)$ (Theorem~3.3.2), so we may assume $Q=(1:0)$. Then $f$ is a morphism $X\to\P^1\ms\{Q\}\cong\A^1$, that is, a regular function on $X$. It is constant by Cor.~5.3.5.
+
+\pt{ii} $U$ is open and non-empty, and $f|_U\colon U\to\A^1$ is a morphism, hence a regular function on $U$ (Cor.~4.3.10). The pair $(U,f|_U)$ represents an element $\tilde f\in K(X)$.
+
+\pt{iii} \emph{Injective.} If $\tilde f=\tilde g$, then $f$ and $g$ agree on a non-empty open subset of $X$. The set $\{P:f(P)=g(P)\}=(f,g)\inv(\Delta_{\P^1})$ is closed, because $\P^1$ is separated (\X{5.5.13}). It contains a dense subset, so it is $X$.
+
+\emph{Surjective.} Let $h\in K(X)$. If $h=0$, take the constant morphism $(0:1)$. Let $h\neq0$, and let $U_1$ be the complement of the set of poles of $h$ and $U_2$ the complement of the set of zeros. These are open and $X=U_1\cup U_2$. By Prop.~7.3.3, $h\in\OO_X(U_1)$ and $1/h\in\OO_X(U_2)$. By \F{toPn}(a) we have morphisms
+\[
+U_1\to\P^1,\ P\mapsto(h(P):1),\qquad U_2\to\P^1,\ P\mapsto(1:(1/h)(P)).
+\]
+On $U_1\cap U_2$ they agree, since $(h:1)=(1:1/h)$. So they glue to a morphism $f\colon X\to\P^1$ (\X{4.7.5}), with $f\inv(1:0)=X\ms U_1\neq X$ and $\tilde f=h$.
+
+\pt{iv} $f$ is an isomorphism, so composition with $f$ induces an isomorphism $f^*$ of $K(\P^1)$. The coordinate $x$ is the function $(a:1)\mapsto a$ on $\A^1$. So $f^*x=x\circ f$ is the function on $f\inv(\A^1)=U$ that sends $P$ to $f(P)\in\A^1=k$. This is $\tilde f$.
+
+\pt{v} Since $f$ is an isomorphism, it maps uniformizers at $f(P)$ to uniformizers at $P$, and $v_P(f^*h)=v_{f(P)}(h)$. From $\dv(x)=0-\infty$ we get $\dv(\tilde f)=p-q$ with $p=f\inv(0)$ and $q=f\inv(\infty)$, $p\neq q$. Let
+\[
+h=\frac{x-p}{x-q}\ \ (p,q\neq\infty),\qquad h=x-p\ \ (q=\infty),\qquad h=\frac1{x-q}\ \ (p=\infty).
+\]
+By \X{7.7.11}, $\dv(h)=p-q$ in all cases. So $\dv(\tilde f/h)=0$, hence $\tilde f/h\in\OO(\P^1)=k$ is a constant. So $\tilde f=\dfrac{ax+b}{cx+d}$ with $a,b,c,d\in k$, and $ad-bc\neq0$ because $\tilde f$ is not constant.
+
+Now $(x_0:x_1)\mapsto(ax_0+bx_1:cx_0+dx_1)$ is a projective transformation that corresponds to the same rational function $\frac{ax+b}{cx+d}$. By the injectivity in (iii) it is equal to $f$. So every automorphism of the variety $\P^1$ is in $\PGL_2(k)$. Conversely projective transformations are morphisms (\F{toPn}), and so are their inverses, so they are automorphisms of $\P^1$. Since $\PGL_2(k)$ is by definition a group of maps $\P^1\to\P^1$, we get $\PGL_2(k)=\operatorname{Aut}(\P^1)$.
+\end{sol}
+\begin{cex}
+Smoothness is needed in (iii). On the projective cusp, $h=y/x$ extends continuously to the singular point, but neither $h$ nor $1/h$ is regular there, and no morphism to $\P^1$ has $\tilde f=h$. Dimension $1$ is needed too: $x/y$ on $\P^2$ defines no morphism to $\P^1$ (\X{10.3.2}).
+\end{cex}
+
+\begin{exo}{7.7.19}{Orders on the cusp}
+Let $X\subset\A^2$ be the curve defined by $x^3-y^2$.
+\begin{parts}
+\item Show that $X$ is irreducible.
+\item Show that $X$ is not smooth.
+\item Let $P=(0,0)$. Show that there is no pair $(U,f)$ with $P\in U\subset X$ open affine, $f\in\OO_X(U)$ and $v_P(f)=1$.
+\item Use $\varphi\colon\A^1\to X$, $a\mapsto(a^2,a^3)$ to show that $\varphi^*$ induces an isomorphism from $k[x,y]/(y^2-x^3)=\OO_X(X)$ to $k[t^2,t^3]\subset k[t]$, and that $\OO_X(0)(X)=k[t]$.
+\end{parts}
+\end{exo}
+\begin{idea}
+Via $\varphi$ the function field of $X$ is $k(t)$, and we show that $v_P$ of the singular point is the ordinary order of vanishing at $t=0$. The function $t=y/x$ has order $1$ but is not regular at $P$. This is why $\OO_X(0)$ is larger than $\OO_X$.
+\end{idea}
+\begin{sol}
+\pt{i} $\varphi$ is a surjective morphism $\A^1\to X$: for $(x,y)\in X$ with $x\neq0$ take $a=y/x$; then $a^2=y^2/x^2=x$ and $a^3=y$. The point $(0,0)$ is $\varphi(0)$. A continuous image of an irreducible space is irreducible. Moreover $y^2-x^3$ is irreducible: as in \X{6.7.3}, a factorisation would make $x^3$ a square in $k[x]$. So $I(X)=(y^2-x^3)$ by \F{hyper}.
+
+\pt{ii} The equation has no linear term at $P$, so $\dim T_X(P)=2>1=\dim X$, and $X$ is not smooth at $P$ (Prop.~6.2.4).
+
+\pt{iii} Suppose $v_P(f)=1$, that is, $\dim\OO_{X,P}/(f)=1$. Then $f$ is not a unit, so $(f)\subset\m_P$. Since $\dim\OO_{X,P}/\m_P=1$, we get $(f)=\m_P$. So $\m_P/\m_P^2$ is spanned by the class of $f$ and has dimension $\leq1$. But with $\m=(x,y)$,
+\[
+\OO_{X,P}/\m_P^2=k[x,y]/(y^2-x^3,\m^2)=k[x,y]/\m^2
+\]
+has dimension $3$, so $\dim\m_P/\m_P^2=2$, a contradiction.
+
+\pt{iv} \step{Functions.} $\varphi^*\colon\OO_X(X)=k[x,y]/(y^2-x^3)\to k[t]$ sends $x\mapsto t^2$, $y\mapsto t^3$. It is injective, because $\varphi$ is surjective. Its image is $k[t^2,t^3]$.
+
+\step{Function fields.} $\varphi^*$ extends to an embedding $K(X)\to k(t)$. Its image contains $t=\varphi^*(y/x)$, so $K(X)=k(t)$ with $t=y/x$. The restriction $\A^1\ms\{0\}\to X\ms\{P\}$ of $\varphi$ is an isomorphism with inverse $y/x$. So $v_{\varphi(a)}=v_a$ on $k(t)^\times$ for $a\neq0$.
+
+\step{At $P$: $v_P=v_0$.} Both are homomorphisms $k(t)^\times\to\Z$ that vanish on $k^\times$. So it suffices to compare them on $t$ and on $t-a$ with $a\in k^\times$. We use Theorem~7.2.1 and Lemma~7.2.4.
+
+$x$ and $y$ vanish only at $P$, so
+\begin{align*}
+v_P(x)&=\dim k[x,y]/(y^2-x^3,x)=\dim k[y]/(y^2)=2,\\
+v_P(y)&=\dim k[x,y]/(y^2-x^3,y)=\dim k[x]/(x^3)=3 .
+\end{align*}
+Hence $v_P(t)=3-2=1=v_0(t)$.
+
+For $a\neq0$, $t-a=(y-ax)/x$. Substituting $y=ax$,
+\[
+k[x,y]/(y^2-x^3,\,y-ax)=k[x]/\bigl(x^2(a^2-x)\bigr).
+\]
+So $y-ax$ vanishes at $P$ and at the point with $x=a^2$. We remove the second zero by passing to $U=X\cap D(x-a^2)$, which means inverting $x-a^2$: $\OO_X(U)/(y-ax)=k[x]/(x^2)$. So $v_P(y-ax)=2$ and $v_P(t-a)=2-2=0=v_0(t-a)$.
+
+\step{Conclusion.} Let $h\in k(t)$. Then $h\in\OO_X(0)(X)$ if and only if $v_Q(h)\geq0$ for all $Q\in X$, that is, if and only if $v_a(h)\geq0$ for all $a\in\A^1$. By Prop.~7.3.3 for $\A^1$ this means $h\in k[t]$.
+\end{sol}
+
+\begin{exo}{7.7.20}{Powers of distinct maximal ideals are comaximal (Lemma 7.5.2)}
+Let $\m_1\neq\m_2$ be maximal ideals in a ring $R$ and $n_1,n_2$ positive integers. Show that $\m_1^{n_1}+\m_2^{n_2}=R$.
+\end{exo}
+\begin{idea}
+Start from $1=a+b$ with $a\in\m_1$, $b\in\m_2$ and raise it to a high power. Every term of the binomial expansion contains a high power of $a$ or of $b$.
+\end{idea}
+\begin{sol}
+Since $\m_1\neq\m_2$ are maximal, $\m_1+\m_2=R$. Write $1=a+b$ with $a\in\m_1$, $b\in\m_2$, and put $N=n_1+n_2-1$. Then
+\[
+1=(a+b)^N=\sum_{i=0}^N\binom Nia^ib^{N-i}.
+\]
+If $i\geq n_1$, the term is in $\m_1^{n_1}$. If $i\leq n_1-1$, then $N-i\geq n_2$ and the term is in $\m_2^{n_2}$. So $1\in\m_1^{n_1}+\m_2^{n_2}$.
+\end{sol}
+\begin{exa}
+In $\Z$: $(2)^2+(3)^3=(4)+(27)=\Z$, since $1=7\cdot4-27$.
+\end{exa}
+
+\begin{exo}{7.7.21}{Residues are well defined in characteristic $0$}
+Let $X$ be a smooth irreducible curve over a field $k$ of characteristic $0$, and $P\in X$.
+\begin{parts}
+\item Show that every $\omega\in\Om_{K(X)}$ can be written as $\omega=a\dfrac{dt}t+df+\theta$ with $a\in k$, $f\in K(X)$ and $\theta$ a rational $1$-form with $v_P(\theta)\geq0$. ($t$ is a uniformizer at $P$.)
+\item Show that $\res_P(df)=0$ for every $f\in K(X)^\times$.
+\item Let $t$ and $t'$ be uniformizers at $P$. Show that the residue of $dt'/t'$, computed with respect to $t$, is $1$.
+\item Show that the residue of a rational $1$-form at $P$ does not depend on the choice of the uniformizer.
+\end{parts}
+\end{exo}
+\begin{idea}
+All terms $t^{-i}dt$ with $i\geq2$ have a primitive, and only $dt/t$ has none. So the residue is the obstruction to integrating $\omega$, and this description does not mention $t$.
+\end{idea}
+\begin{sol}
+Write $\res_{P,t}$ for the residue computed with $t$. From the definition, $\res_{P,t}$ is additive and $k$-linear (Laurent tails add up by uniqueness in \X{7.7.7}), and $\res_{P,t}(\theta)=0$ if $v_P(\theta)\geq0$.
+
+\pt{i} Write $\omega=g\,dt$ with $g=\sum_{i=1}^na_{-i}t^{-i}+h$ and $h\in\OO_{X,P}$ (\X{7.7.7}; if $v_P(g)\geq0$, take all $a_{-i}=0$). For $i\geq2$,
+\[
+t^{-i}dt=d\Bigl(\frac{t^{1-i}}{1-i}\Bigr),
+\]
+where we divide by $1-i\neq0$, using characteristic $0$. So $\omega=a_{-1}\frac{dt}t+df+h\,dt$ with $f=\sum_{i=2}^na_{-i}\frac{t^{1-i}}{1-i}$ and $v_P(h\,dt)=v_P(h)\geq0$.
+
+\pt{ii} Let $t$ be any uniformizer and $f=\sum_{i=1}^na_{-i}t^{-i}+h$ with $h\in\OO_{X,P}$. Then
+\[
+df=\sum_{i=1}^n(-i)a_{-i}t^{-i-1}dt+dh .
+\]
+By Prop.~7.6.1(ii), $dh\in\OO_{X,P}dt$. The exponents $-i-1$ are $\leq-2$, so the coefficient of $t\inv$ is $0$.
+
+\pt{iii} Write $t'=ut$ with $u\in\OO_{X,P}^\times$. Then $dt'=u\,dt+t\,du$ and
+\[
+\frac{dt'}{t'}=\frac{dt}t+\frac{du}u .
+\]
+By Prop.~7.6.1(ii) $du\in\OO_{X,P}dt$, and $u\inv\in\OO_{X,P}$. So $\frac{du}u=h\,dt$ with $h\in\OO_{X,P}$, and the residue is $1+0=1$.
+
+\pt{iv} Let $t,t'$ be uniformizers and write $\omega=a\frac{dt}t+df+\theta$ as in (i). Then $\res_{P,t}(\omega)=a+0+0=a$ by (ii). With respect to $t'$: $\res_{P,t'}(dt/t)=1$ by (iii) with the roles exchanged, $\res_{P,t'}(df)=0$ by (ii), and $\res_{P,t'}(\theta)=0$, because $v_P(\theta)$ does not depend on the uniformizer (Lemma~7.6.3). So $\res_{P,t'}(\omega)=a$ too.
+\end{sol}
+\begin{cex}
+In characteristic $p$, (i) fails for $t^{-p-1}dt$, because $d(t^{-p})=0$. The result of (iv) remains true in characteristic $p$, but it needs another proof; see Serre, \emph{Algebraic Groups and Class Fields}, II, no.~11.
+\end{cex}
+
+\begin{exo}{7.7.22}{Genus $0$}
+\begin{parts}
+\item Prove that $g(\P^1)=0$.
+\item Let $X$ be an irreducible smooth projective curve with $g(X)=0$. Use Riemann--Roch to show that there is $f\in K(X)^\times$ with a pole of order $1$, a zero of order $1$, and no further poles and zeros.
+\end{parts}
+\end{exo}
+\begin{idea}
+On a curve of genus $0$, Riemann--Roch gives a non-zero section for every divisor of degree $0$. Apply this to $P-Q$.
+\end{idea}
+\begin{sol}
+\pt{i} This is \X{7.7.12}: $g(\P^1)=h^1(\P^1,0)=0$.
+
+\pt{ii} $X$ is infinite (\F{finite}), so choose $P\neq Q$ in $X$, and let $D=P-Q$, of degree $0$. By Riemann--Roch $h^0(X,D)\geq h^0(X,D)-h^1(X,D)=1-0+0=1$. So there is $f\in K(X)^\times$ with $E:=\dv(f)+P-Q\geq0$. By \X{7.7.15}, $\deg E=0+1-1=0$. An effective divisor of degree $0$ is $0$. So $\dv(f)=Q-P$: a simple zero at $Q$, a simple pole at $P$, and nothing else.
+\end{sol}
+\begin{cex}
+For $g\geq1$ there is never such an $f$. If $\dv(f)=Q-P$ with $P\neq Q$, then $P\linsim Q$, which is impossible for $g=1$ by \X{7.7.27}. For general $g$, $f$ would give an isomorphism $X\cong\P^1$, as remarked in the lecture notes.
+\end{cex}
+
+\begin{exo}{7.7.23}{The form $dx/x$}
+Consider the rational $1$-form $x\inv dx$ on $\P^1$. Compute its order and residue at all $P\in\P^1$.
+\end{exo}
+\begin{idea}
+Rewrite the form in a uniformizer at each point. Only $0$ and $\infty$ need attention.
+\end{idea}
+\begin{sol}
+\emph{At $a\in k^\times$:} $t=x-a$ is a uniformizer, $dx=dt$, and $x\inv$ is a unit at $a$. So the order is $0$ and the residue is $0$.
+
+\emph{At $0$:} $t=x$ and $\omega=t\inv dt$. The order is $-1$ and the residue is $1$.
+
+\emph{At $\infty$:} $z=1/x$ is a uniformizer, $dx=-z^{-2}dz$, so $\omega=z\cdot(-z^{-2})dz=-z\inv dz$. The order is $-1$ and the residue is $-1$.
+
+So $\dv(\omega)=-0-\infty$ has degree $-2=2g-2$, and the sum of the residues is $1-1=0$.
+\end{sol}
+
+\begin{exo}{7.7.24}{Residue theorem on $\P^1$}
+Prove that $\sum_{P\in\P^1}\res_P(\omega)=0$ for all rational $1$-forms $\omega$ on $\P^1$.
+\end{exo}
+\begin{idea}
+The statement is linear in $\omega$. By partial fractions it suffices to check it for $x^idx$ and $(x-a)^{-l}dx$.
+\end{idea}
+\begin{sol}
+By Prop.~7.6.1, $\omega=f\,dx$ with $f\in k(x)$. We compute residues with the uniformizers $x-a$ at $a\in\A^1$ and $z=1/x$ at $\infty$; by Lemma~7.6.13 the choice does not matter.
+
+\step{Partial fractions.} $k(x)$ is spanned over $k$ by the functions $x^i$ ($i\geq0$) and $(x-a)^{-l}$ ($a\in k$, $l\geq1$). Indeed, let $f\in k(x)$ have poles $a_1,\dots,a_r\in\A^1$. By \X{7.7.7} there is for each $i$ a combination $p_i$ of powers $(x-a_i)^{-l}$, $l\geq1$, such that $f-p_i$ is regular at $a_i$. Since $p_i$ is regular at all other points of $\A^1$, $f-\sum p_i$ has no poles on $\A^1$, so it is a polynomial.
+
+Both sides of the claim are $k$-linear in $f$. So it suffices to treat the two types of functions.
+
+\step{$f=x^i$, $i\geq0$.} $x^idx$ is regular on $\A^1$. At $\infty$: $x^idx=-z^{-i-2}dz$. The only exponent is $-i-2\leq-2$, so the residue is $0$. The sum is $0$.
+
+\step{$f=(x-a)^{-l}$, $l\geq1$.} The form is regular at the points of $\A^1\ms\{a\}$. At $a$, with $t=x-a$, it is $t^{-l}dt$: the residue is $1$ if $l=1$ and $0$ if $l\geq2$. At $\infty$, $x-a=z\inv(1-az)$, so
+\[
+(x-a)^{-l}dx=-z^{l-2}(1-az)^{-l}dz,
+\]
+and $(1-az)^{-l}$ is a unit at $z=0$ with value $1$. For $l\geq2$ the form is regular at $\infty$ and the residue is $0$. For $l=1$ it is $-z\inv(1+z\cdot(\text{regular}))dz$, with residue $-1$. So the sum is $1-1=0$ for $l=1$ and $0$ for $l\geq2$.
+\end{sol}
+\begin{exa}
+Let $\omega=\dfrac{dx}{x(x-1)}=\dfrac{dx}{x-1}-\dfrac{dx}x$. The residues are $-1$ at $0$ and $1$ at $1$. At infinity, $\omega=-\dfrac{dz}{1-z}$ with $z=\frac1x$ is regular. The sum is $0$.
+\end{exa}
+
+\begin{exo}{7.7.25}{$\Om_X(D)\cong\Om_X\otimes\OO_X(D)$ (Prop.~7.6.6)}
+Let $X$ be a smooth irreducible curve and $D$ a divisor on $X$. Show that $\Om_X(D)\cong\Om_X\otimes\OO_X(D)$ as sheaves of $\OO_X$-modules.
+\end{exo}
+\begin{idea}
+The map is multiplication $\theta\otimes f\mapsto f\theta$. Locally both sides are free of rank one, and the map sends a generator to a generator.
+\end{idea}
+\begin{sol}
+\step{Regular forms inside rational forms.} $\Om_X$ is invertible (Prop.~6.6.7), so its sections over a non-empty open $U$ embed in $\Om_{K(X)}$. \emph{Claim:} $\Om_X(U)=\{\theta\in\Om_{K(X)}:v_P(\theta)\geq0\ \forall P\in U\}$, that is, $\Om_X=\Om_X(0)$. The inclusion ``$\subset$'' holds because the stalk at $P$ is $\OO_{X,P}dt$ for a uniformizer $t$ at $P$ (Prop.~7.6.1). For ``$\supset$'' it suffices to work locally, so let $\eta$ be a generator of $\Om_X|_U$. At each $P\in U$, $\eta$ generates the stalk $\OO_{X,P}dt$, so $\eta$ is a unit times $dt$, and $v_P(\eta)=0$. Write $\theta=h\eta$ with $h\in K(X)$. Then $v_P(h)=v_P(\theta)\geq0$ for all $P\in U$, so $h\in\OO_X(U)$ and $\theta\in\Om_X(U)$.
+
+\step{The map.} For $U\neq\emptyset$ open let
+\[
+\mu_U\colon\Om_X(U)\otimes_{\OO_X(U)}\OO_X(D)(U)\to\Om_X(D)(U),\qquad\theta\otimes f\mapsto f\theta .
+\]
+It is well defined: the map $(\theta,f)\mapsto f\theta$ is bilinear, and $v_P(f\theta)+D(P)=v_P(\theta)+(v_P(f)+D(P))\geq0$. The $\mu_U$ form a morphism of presheaves $\mu\colon\Om_X\otimes^p\OO_X(D)\to\Om_X(D)$.
+
+\step{Local isomorphism.} Every $P\in X$ has an open neighbourhood $U$ with a generator $\eta$ of $\Om_X|_U$ and $g\in K(X)^\times$ with $D|_U=\dv(g)|_U$ (proof of Prop.~7.3.7). For non-empty open $W\subset U$:
+\begin{itemize}
+\item $\OO_X(D)(W)=\{f:v_Q(fg)\geq0\ \forall Q\in W\}=g\inv\OO_X(W)$, free with generator $g\inv$;
+\item $\Om_X(W)=\OO_X(W)\eta$, free with generator $\eta$;
+\item $\Om_X(D)(W)=\{\theta:v_Q(g\theta)\geq0\ \forall Q\in W\}=g\inv\Om_X(W)$, free with generator $g\inv\eta$.
+\end{itemize}
+So the tensor product is free with generator $\eta\otimes g\inv$, and $\mu_W$ maps this to the generator $g\inv\eta$. Hence $\mu_W$ is an isomorphism.
+
+\step{Conclusion.} By \X{6.7.19}(iii) (Lemma~6.6.11), $\mu$ induces an isomorphism of the sheafifications, $\Om_X\otimes\OO_X(D)\iso\Om_X(D)$. It is $\OO_X$-linear because the $\mu_U$ are.
+\end{sol}
+
+\begin{exo}{7.7.26}{Regular 1-forms on a plane curve}
+Let $n\geq2$ with $n(n-1)\in k^\times$ and $X=Z(-x_1^n+x_0^{n-1}x_2-x_2^n)\subset\P^2$, smooth and irreducible. Let $U=X\cap\A^2=Z(f)$ with $f=-y^n+x^{n-1}-1$.
+\begin{parts}
+\item Show that in $\Om(U)$ we have $(n-1)x^{n-2}dx=ny^{n-1}dy$.
+\item Let $\omega_0=\dfrac{dx}{ny^{n-1}}=\dfrac{dy}{(n-1)x^{n-2}}$. Show that $\omega_0$ has no poles on $U$.
+\item Show that for all $P\in U\cap D(x)$, $y-y(P)$ is a uniformizer at $P$.
+\item Show that for all $P\in U\cap D(y)$, $x-x(P)$ is a uniformizer at $P$.
+\item Show that $\omega_0$ has order $0$ at all $P\in U$.
+\item Let $Q=X\cap Z(x_2)$ be the point at infinity. Give a uniformizer at $Q$.
+\item Compute $v_Q(x)$ and $v_Q(y)$.
+\item Compute $v_Q(\omega_0)$.
+\item Show that the $x^iy^j$ with $0\leq i$ and $0\leq j<n$ form a $k$-basis of $\OO(U)$, and that the $v_Q(x^iy^j)$ are all distinct.
+\item For $n\in\{2,3,4\}$ give a basis of $\Om(X)$.
+\end{parts}
+\end{exo}
+\begin{idea}
+$\omega_0$ has neither zeros nor poles on the affine part, so every regular form on $U$ is $h\omega_0$ with $h\in\OO(U)$. Regularity at the single point $Q$ then becomes a bound on the pole order of $h$ at $Q$. By (ix) this can be checked monomial by monomial.
+\end{idea}
+\begin{sol}
+Here $x=x_0/x_2$, $y=x_1/x_2$.
+
+\pt{i} $0=df=-ny^{n-1}dy+(n-1)x^{n-2}dx$.
+
+\pt{ii} By (i) the two expressions agree in $\Om_{K(X)}$. ($x$ and $y$ are non-zero in $K(X)$.) $U=(U\cap D(x))\cup(U\cap D(y))$, because $f(0,0)=-1\neq0$. On $U\cap D(y)$ the first expression shows that $\omega_0$ is regular, since $ny^{n-1}$ is invertible there. On $U\cap D(x)$ the second one does.
+
+\pt{iii} For $P\in U\cap D(x)$, $\pp fx(P)=(n-1)x(P)^{n-2}\neq0$. By \X{7.7.6}, $y-y(P)$ is a uniformizer.
+
+\pt{iv} For $P\in U\cap D(y)$, $\pp fy(P)=-ny(P)^{n-1}\neq0$. By \X{7.7.6} with $x$ and $y$ exchanged, $x-x(P)$ is a uniformizer.
+
+\pt{v} If $P\in U\cap D(x)$, then $t=y-y(P)$ is a uniformizer, $dt=dy$, and $\omega_0=\frac1{(n-1)x^{n-2}}dt$ with a unit as coefficient. If $P\in U\cap D(y)$, then $t=x-x(P)$ and $\omega_0=\frac1{ny^{n-1}}dt$, again with a unit as coefficient. So $v_P(\omega_0)=0$.
+
+\pt{vi} If $x_2=0$ on $X$, then $x_1^n=0$, so $Q=(1:0:0)$. In the chart $x_0\neq0$ with $u=x_1/x_0$ and $w=x_2/x_0$ the curve is $G=-u^n+w-w^n=0$ and $Q=(0,0)$. Since $\pp Gw(Q)=1$, \X{7.7.6} shows that $u=x_1/x_0=y/x$ is a uniformizer at $Q$.
+
+\pt{vii} From $w(1-w^{n-1})=u^n$ and $w(Q)=0$ we see that $1-w^{n-1}$ is a unit at $Q$. (For $n=2$ it is $1-w$.) So $v_Q(w)=n$. Since $x=1/w$ and $y=u/w$,
+\[
+v_Q(x)=-n,\qquad v_Q(y)=1-n .
+\]
+
+\pt{viii} Differentiating $w-w^n=u^n$ gives $(1-nw^{n-1})dw=nu^{n-1}du$, and $1-nw^{n-1}$ is a unit at $Q$. So $v_Q(dw)=n-1$, and $dx=-w^{-2}dw$ gives $v_Q(dx)=n-1-2n=-n-1$. Hence
+\[
+v_Q(\omega_0)=v_Q(dx)-(n-1)v_Q(y)=-n-1+(n-1)^2=n(n-3).
+\]
+\emph{Check:} $\deg\dv(\omega_0)=n(n-3)=(n-1)(n-2)-2=2g-2$ with $g$ from \X{7.7.13}.
+
+\pt{ix} The basis was proved in \X{7.7.13}: $\OO(U)=k[x,y]/(f)$, and $f$ is, up to sign, monic of degree $n$ in $y$. The orders are
+\[
+v_Q(x^iy^j)=-\bigl(ni+(n-1)j\bigr).
+\]
+If $ni+(n-1)j=ni'+(n-1)j'$ with $0\leq j,j'<n$, then modulo $n$ we get $-j\equiv-j'$, so $j=j'$, and then $i=i'$.
+
+\pt{x} By (v), a rational form $h\omega_0$ is regular on $U$ if and only if $v_P(h)\geq0$ for all $P\in U$, that is, $h\in\OO(U)$. It is regular at $Q$ if and only if $v_Q(h)\geq-n(n-3)$. Write $h=\sum c_{ij}x^iy^j$. The orders of the monomials are distinct, so by the strict form in \X{7.7.5}, $v_Q(h)$ is the minimum of the $v_Q(x^iy^j)$ with $c_{ij}\neq0$. So
+\[
+\Om(X)\text{ has the basis }x^iy^j\omega_0\text{ with }0\leq j<n,\ i\geq0,\ ni+(n-1)j\leq n(n-3).
+\]
+\begin{itemize}
+\item $n=2$: $2i+j\leq-2$ has no solutions, so $\Om(X)=0$.
+\item $n=3$: $3i+2j\leq0$, so $\Om(X)=k\,\omega_0$, of dimension $1$.
+\item $n=4$: $4i+3j\leq4$, so $\Om(X)$ has the basis $\omega_0,x\omega_0,y\omega_0$, of dimension $3$.
+\end{itemize}
+This agrees with $g=(n-1)(n-2)/2$.
+\end{sol}
+\begin{rem}
+For every $n$ the condition is equivalent to $i+j\leq n-3$. Indeed $ni+(n-1)j=n(i+j)-j$. If $i+j\leq n-3$, this is $\leq n(n-3)$. If $i+j=n-3+m$ with $m\geq1$, the condition would require $j\geq nm\geq n$. So $\Om(X)=\{h\omega_0:h\in k[x,y],\ \deg h\leq n-3\}$, of dimension $\binom{n-1}2=g$.
+\end{rem}
+
+\begin{exo}{7.7.27}{Elliptic curves}
+Let $X$ be an elliptic curve, that is, an irreducible smooth projective curve with $g(X)=1$.
+\begin{parts}
+\item Show that $\Om_X\cong\OO_X$.
+\item Let $O\in X$. Show that the Abel--Jacobi map $X\to J(X)$, $P\mapsto[P]-[O]$ is a bijection.
+\end{parts}
+\end{exo}
+\begin{idea}
+(i) There is a non-zero regular form, and its divisor is effective of degree $2g-2=0$. (ii) For $\deg D=0$, Riemann--Roch gives exactly one function up to scalars in $\Hh^0(X,D+O)$, and its divisor of zeros is a single point.
+\end{idea}
+\begin{sol}
+\pt{i} $\dim\Om_X(X)=g=1$ (Cor.~7.6.19), so there is $0\neq\omega\in\Om_X(X)$. Its divisor is effective, because $\omega$ is regular, and $\deg\dv(\omega)=2g-2=0$ (Prop.~7.6.21). So $\dv(\omega)=0$. By Prop.~7.6.8, $\Om_X\cong\OO_X(\dv\omega)=\OO_X(0)=\OO_X$. The form $\omega$ vanishes nowhere.
+
+\pt{ii} \step{Surjective.} Let $[D]\in J(X)$, so $\deg D=0$. Then $\deg(D+O)=1>0=2g-2$, and by Prop.~7.6.21(iii) $h^0(X,D+O)=1+1-g=1$. Take $0\neq f\in\Hh^0(X,D+O)$. Then $\dv(f)+D+O$ is effective of degree $0+0+1=1$, so it is a point $P$. Hence $D+O\linsim P$, and $[D]=[P]-[O]$.
+
+\step{Injective.} Suppose $[P]-[O]=[Q]-[O]$ with $P\neq Q$. Then there is $f\in K(X)^\times$ with $\dv(f)=Q-P$. The functions $1$ and $f$ both lie in $\Hh^0(X,P)$. They are linearly independent, because $\dv(f)\neq0$ shows that $f$ is not constant. So $h^0(X,P)\geq2$. But $\deg P=1>2g-2$ gives $h^0(X,P)=1+1-1=1$, a contradiction.
+\end{sol}
+\begin{exa}
+The group law on $X$ obtained from $J(X)$ has neutral element $O$, and $P\oplus Q$ is the unique point $R$ with $P+Q\linsim R+O$. For a smooth plane cubic $X$ the intersection divisors of two lines $\ell,\ell'$ with $X$ are linearly equivalent, via the function $\ell/\ell'$. Let the line through $P,Q$ meet $X$ in the third point $S$, and the line through $S$ and $O$ in the third point $R$. Then $P+Q+S\linsim S+O+R$, so $P\oplus Q=R$. This is the chord--tangent construction:
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[gray,->](-2.4,0)--(3,0);\draw[gray,->](0,-3)--(0,3);
+\draw[blue,thick,domain=-1.5214:-1.45,samples=25] plot(\x,{sqrt(max(0,\x*\x*\x-\x+2))});
+\draw[blue,thick,domain=-1.45:1.9,samples=90] plot(\x,{sqrt(max(0,\x*\x*\x-\x+2))});
+\draw[blue,thick,domain=-1.5214:-1.45,samples=25] plot(\x,{-sqrt(max(0,\x*\x*\x-\x+2))});
+\draw[blue,thick,domain=-1.45:1.9,samples=90] plot(\x,{-sqrt(max(0,\x*\x*\x-\x+2))});
+\draw[red] (-2.2,1.4142)--(2.4,1.4142);
+\fill (-1,1.4142) circle(2pt) node[above left]{$P$};
+\fill (0,1.4142) circle(2pt) node[above left]{$Q$};
+\fill (1,1.4142) circle(2pt) node[below right]{$S$};
+\draw[orange!80!black,dashed] (1,-2.6)--(1,2.8) node[right]{\small line to $O$ at infinity};
+\fill (1,-1.4142) circle(2pt) node[right]{$\ R=P\oplus Q$};
+\node[blue] at (-2.2,-1.8){$y^2=x^3-x+2$};
+\end{tikzpicture}
+\end{center}
+\end{exa}
